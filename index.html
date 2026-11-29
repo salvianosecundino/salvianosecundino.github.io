@@ -433,7 +433,7 @@ footer li a:hover{color:var(--laranja)}
 .temas-topo svg{width:20px;height:20px}
 .carrossel-temas{--margem:max(24px,calc((100vw - var(--max))/2 + 24px));
   width:100vw;margin-left:calc(50% - 50vw);padding:4px var(--margem) 10px;scroll-padding-inline:var(--margem);
-  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+  display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
 .carrossel-temas::-webkit-scrollbar{display:none}
 .carrossel-temas.arrastando{cursor:grabbing;scroll-snap-type:none}
 .carrossel-temas.arrastando a{pointer-events:none}
@@ -452,6 +452,14 @@ footer li a:hover{color:var(--laranja)}
 .card-video .desc{position:absolute;left:24px;right:24px;bottom:56px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease);text-align:center}
 .card-video:hover .desc,.card-video:focus-visible .desc{opacity:.92;transform:none}
 @media (max-width:760px){ .temas-topo{margin:-8px 0 18px} .card-video{flex-basis:72vw} }
+
+/* citação com o retrato de Tebas à direita */
+.citacao-grade{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:64px;align-items:center}
+.retrato-tebas{margin:0;justify-self:end;width:100%;max-width:420px}
+.retrato-tebas img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 30px 60px -34px rgba(26,25,22,.45)}
+.retrato-tebas figcaption{margin-top:14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.retrato-tebas figcaption em{font-style:italic;color:inherit}
+@media (max-width:900px){ .citacao-grade{grid-template-columns:1fr;gap:40px} .retrato-tebas{justify-self:start;max-width:360px} }
 </style>
 </head>
 <body>
@@ -562,26 +570,6 @@ footer li a:hover{color:var(--laranja)}
       </div>
     </section>
 
-    <section class="bloco" id="explorar">
-      <div class="wrap">
-        <div class="cabeca">
-          <h2 class="revelar">Uma cidade de ideias</h2>
-          <p class="revelar atraso-1">Cada ponto é um verbete, e o seu tamanho mostra quantas conexões ele tem: quanto mais ligado, maior. Os nove grandes temas, que reúnem bairros inteiros, aparecem com nome. As linhas tracejadas ligam ideias de temas diferentes, como ruas que atravessam bairros. Clique em um ponto para abrir o diretório ou a futura postagem.</p>
-        </div>
-        <div class="grafo-area revelar atraso-2">
-          <div id="grafo"><div id="tooltip"></div><div class="dica">o tamanho de cada ponto mostra quantas conexões ele tem · arraste, aproxime e clique</div></div>
-          <aside class="painel" id="painel">
-            <div class="rotulo">Escolha um ponto</div>
-            <h3>Comece por qualquer lugar</h3>
-            <p>Clique em um tema ou assunto para ver as conexões e acessar o conteúdo.</p>
-            <div class="conexoes"></div>
-            <div class="acoes"><a href="#temas" class="btn btn-linha">Ver todos os temas <span class="seta">→</span></a></div>
-          </aside>
-        </div>
-        <div class="legenda" id="legenda"></div>
-        <div class="revelar" style="margin-top:28px"><a class="btn btn-claro" href="#cidade">abrir a cidade de ideias em tela cheia <span class="seta">→</span></a></div>
-      </div>
-    </section>
 
     <section class="bloco">
       <div class="wrap">
@@ -596,8 +584,17 @@ footer li a:hover{color:var(--laranja)}
 
     <section class="citacao">
       <div class="wrap">
-        <blockquote class="revelar">Em tupi, <em>teba</em> quer dizer forte, hábil, desembaraçado. Foi também o nome de Joaquim Pinto de Oliveira, construtor negro escravizado que ergueu a São Paulo do século 18, conquistou a liberdade e seguiu trabalhando.</blockquote>
-        <cite class="revelar atraso-1">Ele foi reconhecido como arquiteto em 2018, mais de 200 anos depois.</cite>
+        <div class="citacao-grade">
+          <div>
+            <blockquote class="revelar">Em tupi, <em>“teba”</em> quer dizer forte, hábil, desembaraçado. Foi também o nome de Joaquim Pinto de Oliveira, construtor negro escravizado que ergueu a São Paulo do século 18, conquistou a liberdade e seguiu trabalhando.</blockquote>
+            <cite class="revelar atraso-1">Ele foi reconhecido como arquiteto em 2018, mais de 200 anos depois.</cite>
+          </div>
+          <figure class="retrato-tebas revelar atraso-2">
+            <img src="imagens/tebas-portinari.jpg" width="820" height="1230" loading="lazy" decoding="async"
+                 alt="Retrato em tons de sépia de um homem negro de perfil, com camiseta clara, diante de uma rua de terra com postes e cercas.">
+            <figcaption>Adaptação da pintura <em>Cabeça de negro</em>, de Candido Portinari. Não existem representações oficiais de Tebas: esta imagem é uma evocação, não um retrato dele.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -8138,7 +8135,7 @@ function cardTema(t,i){
    [arquivo, segundo inicial, ponto de foco, zoom] */
 const VIDEO_DO_TEMA = [["videos/temas-rv",0,"50% 50%",1],["videos/temas-torre",0,"50% 50%",1],["videos/temas-eolica",0,"50% 50%",1],
                        ["videos/temas-material",0,"50% 50%",1],["videos/temas-vlt",0,"50% 50%",1],["videos/temas-praca",0,"50% 50%",1],
-                       ["videos/temas-igreja",0,"50% 50%",1],["videos/temas-agua",0,"50% 50%",1],["videos/temas-lixozero",0,"50% 50%",1]];
+                       ["videos/temas-igreja",0,"50% 50%",1],["videos/temas-agua",0,"50% 50%",1],["videos/temas-vernacular",0,"50% 50%",1]];
 function cardTemaVideo(t,i){
   const [src,ini,pos,zoom]=VIDEO_DO_TEMA[i%VIDEO_DO_TEMA.length];
   return `<a href="${linkTema(t)}" class="card-video">
@@ -8148,25 +8145,53 @@ function cardTemaVideo(t,i){
     <p class="desc">${esc(t.desc)}</p>
     <div class="rodape-card"><span>${VERBETES.filter(v=>v.tema===t.n).length} verbetes</span><span class="seta">→</span></div></a>`;
 }
-document.getElementById("gradeTemas").innerHTML = temas.map(cardTemaVideo).join("");
+{ const cards=temas.map(cardTemaVideo).join("");
+  /* a segunda cópia permite o deslizar contínuo, sem fim; fica oculta para leitores de tela */
+  document.getElementById("gradeTemas").innerHTML = cards + cards.replace(/<a href=/g,'<a aria-hidden="true" tabindex="-1" data-copia href='); }
 (function(){
   const trilho=document.getElementById("gradeTemas"), ant=document.getElementById("temasAnterior"), prox=document.getElementById("temasProximo");
   const passo=()=>{const c=trilho.querySelector(".card-video"); return c?c.getBoundingClientRect().width+20:300;};
-  ant.addEventListener("click",()=>trilho.scrollBy({left:-passo(),behavior:"smooth"}));
-  prox.addEventListener("click",()=>trilho.scrollBy({left:passo(),behavior:"smooth"}));
-  const estado=()=>{ant.disabled=trilho.scrollLeft<4; prox.disabled=trilho.scrollLeft+trilho.clientWidth>=trilho.scrollWidth-4;};
-  trilho.addEventListener("scroll",estado,{passive:true}); estado();
-  if(window.ResizeObserver) new ResizeObserver(estado).observe(trilho); else window.addEventListener("resize",estado);
+  /* largura de uma volta completa (distância entre o 1º cartão e a sua cópia) */
+  const volta=()=>{const a=trilho.querySelector(".card-video"), b=trilho.querySelector(".card-video[data-copia]"); return a&&b?b.offsetLeft-a.offsetLeft:0;};
+  const VEL=26;                                   // px por segundo: deslizar lento para a esquerda
+  let pos=0, ultimo=0, escrito=-1, pausaAte=0, sobre=false, emTela=false, arrastandoAgora=false, anim=null;
+  const parado=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const normalizar=()=>{const v=volta(); if(!v) return; while(pos>=v) pos-=v; while(pos<0) pos+=v;};
+  const aplicar=()=>{normalizar(); escrito=Math.round(pos); trilho.scrollLeft=escrito;};
+  const segurar=ms=>{pausaAte=performance.now()+ms;};
+  function quadro(ts){
+    anim=null;
+    if(!emTela||document.hidden||parado) return;
+    const dt=ultimo?Math.min(.1,(ts-ultimo)/1000):0; ultimo=ts;
+    if(!sobre&&!arrastandoAgora&&ts>pausaAte){ pos+=VEL*dt; aplicar(); }
+    anim=requestAnimationFrame(quadro);
+  }
+  const iniciar=()=>{ if(!anim&&!parado){ ultimo=0; anim=requestAnimationFrame(quadro);} };
+  /* se a pessoa rolar por conta própria (toque, trackpad, botões), o deslizar continua dali */
+  trilho.addEventListener("scroll",()=>{ if(Math.abs(trilho.scrollLeft-escrito)>1){ pos=trilho.scrollLeft; if(!arrastandoAgora) segurar(2500); const v=volta(); if(v&&(pos>=v||pos<1)){ aplicar(); } } },{passive:true});
+  /* para quando o cursor passa por cima; volta a deslizar quando sai */
+  trilho.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") sobre=true; });
+  trilho.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse") sobre=false; });
+  trilho.addEventListener("focusin",()=>{sobre=true;}); trilho.addEventListener("focusout",()=>{sobre=false;});
+  trilho.addEventListener("touchstart",()=>segurar(4000),{passive:true});
+  const irPara=d=>{ segurar(2500); normalizar(); const p=passo(), alvo=Math.round((pos+d*p)/p)*p;
+    const ini=pos, t0=performance.now(), dur=550;
+    const anda=ts=>{ const k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3); pos=ini+(alvo-ini)*e; aplicar(); if(k<1) requestAnimationFrame(anda); else segurar(2500); };
+    if(alvo<0){ pos+=volta(); return irPara(d); } requestAnimationFrame(anda); };
+  ant.addEventListener("click",()=>irPara(-1));
+  prox.addEventListener("click",()=>irPara(1));
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ emTela=es[0].isIntersecting; if(emTela) iniciar(); }).observe(trilho);
+  else { emTela=true; iniciar(); }
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) iniciar(); });
   /* arrastar com o mouse (no toque, a rolagem nativa já funciona) */
   trilho.addEventListener("dragstart",e=>e.preventDefault());
   let x0=0,s0=0,arrastou=false,ativo=false;
-  trilho.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; ativo=true; arrastou=false; x0=e.clientX; s0=trilho.scrollLeft; });
-  window.addEventListener("pointermove",e=>{ if(!ativo) return; const dx=e.clientX-x0; if(Math.abs(dx)>5){arrastou=true; trilho.classList.add("arrastando");} if(arrastou) trilho.scrollLeft=s0-dx; });
-  window.addEventListener("pointerup",()=>{ if(!ativo) return; ativo=false; trilho.classList.remove("arrastando");
-    if(arrastou){ const p=passo(); trilho.scrollTo({left:Math.round(trilho.scrollLeft/p)*p,behavior:"smooth"}); } });
+  trilho.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; ativo=true; arrastou=false; x0=e.clientX; s0=pos; });
+  window.addEventListener("pointermove",e=>{ if(!ativo) return; const dx=e.clientX-x0; if(Math.abs(dx)>5){arrastou=true; arrastandoAgora=true; trilho.classList.add("arrastando");} if(arrastou){ pos=s0-dx; aplicar(); } });
+  window.addEventListener("pointerup",()=>{ if(!ativo) return; ativo=false; trilho.classList.remove("arrastando"); arrastandoAgora=false;
+    if(arrastou){ const p=passo(); irPara(0); } });
   trilho.addEventListener("click",e=>{ if(arrastou){ e.preventDefault(); arrastou=false; } },true);
   /* vídeos: só tocam quando o cartão está visível; com "reduzir movimento", fica a imagem parada */
-  const parado=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const videos=[...trilho.querySelectorAll("video")];
   videos.forEach(v=>v.addEventListener("loadedmetadata",()=>{ const i=+v.dataset.inicio||0; if(i&&v.duration) v.currentTime=i%v.duration; },{once:true}));
   if(!parado && "IntersectionObserver" in window){
@@ -8480,9 +8505,8 @@ function mostrar(){
   const ativo = pagina==="tema" ? "temas" : (pagina==="post" ? "arquivo" : pagina);
   document.querySelectorAll(".pilula[data-pagina]").forEach(a=>a.classList.toggle("ativo",a.dataset.pagina===ativo));
   fecharTelas(); fecharSuspenso();
-  if(h==="explorar"){ setTimeout(()=>document.getElementById("explorar").scrollIntoView({behavior:"smooth"}),50); }
+  if(h==="explorar"){ setTimeout(()=>{ const e=document.getElementById("explorar"); if(e) e.scrollIntoView({behavior:"smooth"}); },50); }
   else window.scrollTo(0,0);
-  if(pagina==="inicio") iniciarGrafo();
   if(pagina==="cidade") iniciarGrafo({caixa:"grafoCidade",tip:"tooltipCidade",painel:"painelCidade",legenda:"legendaCidade",grande:true});
   observarRevelar();
 }
