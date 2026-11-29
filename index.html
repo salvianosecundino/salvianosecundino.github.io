@@ -9282,108 +9282,191 @@ A["Archicad"]=c=>fundo
 
 return A;
 })();
-const ilustracoes=[
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <path d="M115 72 Q200 8 285 72" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="5 6"/>
-  <circle cx="115" cy="72" r="6" fill="${P}" stroke="${K}" stroke-width="2"/><circle cx="285" cy="72" r="6" fill="${c}" stroke="${K}" stroke-width="2"/>
-  <rect x="48" y="112" width="40" height="78" fill="${c}" stroke="${K}" stroke-width="2"/>
-  <rect x="94" y="80" width="44" height="110" fill="${tr(c,.55)}" stroke="${K}" stroke-width="2"/>
-  <rect x="144" y="128" width="34" height="62" fill="${c}" stroke="${K}" stroke-width="2"/>
-  <g fill="${P}"><rect x="104" y="96" width="8" height="10"/><rect x="120" y="96" width="8" height="10"/><rect x="104" y="118" width="8" height="10"/><rect x="120" y="118" width="8" height="10"/><rect x="58" y="128" width="8" height="10"/><rect x="72" y="128" width="8" height="10"/></g>
-  <g fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 4"><rect x="218" y="112" width="40" height="78"/><rect x="264" y="80" width="44" height="110"/><rect x="314" y="128" width="34" height="62"/>
-  <path d="M218 151 H258 M264 117 H308 M264 153 H308 M314 159 H348 M238 112 V190 M286 80 V190"/></g>
-  <line x1="30" y1="190" x2="370" y2="190" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <circle cx="200" cy="118" r="74" fill="${tr(c,.85)}"/>
-  <g fill="${K}" opacity=".28">${Array.from({length:60},(_,i)=>`<circle cx="${40+(i%12)*29}" cy="${40+Math.floor(i/12)*40}" r="2.2"/>`).join("")}</g>
-  <path d="M40 186 L98 150 L150 168 L206 98 L258 122 L330 56" fill="none" stroke="${K}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <g fill="${P}" stroke="${K}" stroke-width="2"><circle cx="98" cy="150" r="6"/><circle cx="150" cy="168" r="6"/><circle cx="206" cy="98" r="7"/><circle cx="258" cy="122" r="6"/></g>
-  <circle cx="330" cy="56" r="9" fill="${c}" stroke="${K}" stroke-width="2"/>
-  <path d="M188 210 h24 M200 198 v24" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <circle cx="300" cy="72" r="34" fill="#D9A441" stroke="${K}" stroke-width="2"/>
-  <g stroke="${K}" stroke-width="2" stroke-linecap="round"><path d="M300 22v-10M346 72h10M300 122v10M254 72h-10M333 39l7-7M267 39l-7-7"/></g>
-  <path d="M0 182 Q50 166 100 182 T200 182 T300 182 T400 182 V240 H0Z" fill="${tr("#5B7B8C",.35)}"/>
-  <g fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"><path d="M0 182 Q50 166 100 182 T200 182 T300 182 T400 182"/><path d="M20 206 Q70 192 120 206 T220 206 T320 206" opacity=".6"/></g>
-  <line x1="112" y1="176" x2="112" y2="112" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
-  <path d="M112 132 L92 112 M112 146 L134 124" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-  <ellipse cx="112" cy="90" rx="40" ry="36" fill="${c}" stroke="${K}" stroke-width="2"/>
-  <ellipse cx="190" cy="150" rx="22" ry="20" fill="${tr(c,.6)}" stroke="${K}" stroke-width="2"/><line x1="190" y1="170" x2="190" y2="180" stroke="${K}" stroke-width="2"/>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <g stroke="${K}" stroke-width="2">
-   <rect x="60" y="160" width="46" height="30" fill="${c}"/><rect x="106" y="160" width="46" height="30" fill="${tr(c,.55)}"/><rect x="152" y="160" width="46" height="30" fill="${c}"/><rect x="198" y="160" width="46" height="30" fill="${tr(c,.55)}"/>
-   <rect x="60" y="130" width="34" height="30" fill="${tr(c,.55)}"/><rect x="60" y="100" width="34" height="30" fill="${c}"/>
-   <rect x="210" y="130" width="34" height="30" fill="${c}"/><rect x="210" y="100" width="34" height="30" fill="${tr(c,.55)}"/>
-   <path d="M60 100 Q152 20 244 100 L210 100 Q152 50 94 100 Z" fill="${c}"/>
-  </g>
-  <line x1="30" y1="190" x2="370" y2="190" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-  <g fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M332 190 V140 L300 98 L262 104"/></g>
-  <rect x="316" y="178" width="32" height="12" fill="${K}"/>
-  <g fill="${P}" stroke="${K}" stroke-width="2"><circle cx="332" cy="140" r="7"/><circle cx="300" cy="98" r="7"/></g>
-  <path d="M262 104 l-10 -6 M262 104 l-8 9" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <path d="M-10 178 C90 118 190 230 410 132" fill="none" stroke="${c}" stroke-width="26" stroke-linecap="round"/>
-  <path d="M-10 178 C90 118 190 230 410 132" fill="none" stroke="${P}" stroke-width="2" stroke-dasharray="10 10"/>
-  <path d="M70 -10 C120 70 150 150 240 250" fill="none" stroke="${K}" stroke-width="2"/>
-  <path d="M260 -10 C250 60 300 90 410 70" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="3 6"/>
-  <g fill="${P}" stroke="${K}" stroke-width="2"><circle cx="102" cy="40" r="7"/><circle cx="136" cy="110" r="7"/><circle cx="196" cy="196" r="7"/><circle cx="268" cy="62" r="6"/><circle cx="350" cy="74" r="6"/></g>
-  <g transform="translate(250 128) rotate(-16)"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="${K}"/><rect x="-18" y="-6" width="10" height="8" fill="${P}"/><rect x="-4" y="-6" width="10" height="8" fill="${P}"/><rect x="10" y="-6" width="10" height="8" fill="${P}"/></g>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <circle cx="330" cy="58" r="22" fill="#D9A441" stroke="${K}" stroke-width="2"/>
-  <g stroke="${K}" stroke-width="2" stroke-linejoin="round">
-   <path d="M48 190 V128 L82 98 L116 128 V190Z" fill="${c}"/>
-   <path d="M116 190 V108 L158 72 L200 108 V190Z" fill="${P}"/>
-   <path d="M200 190 V136 L232 108 L264 136 V190Z" fill="${tr(c,.55)}"/>
-   <path d="M264 190 V118 L302 86 L340 118 V190Z" fill="${c}"/>
-  </g>
-  <g fill="${P}" stroke="${K}" stroke-width="1.5"><rect x="72" y="140" width="20" height="18"/><rect x="284" y="128" width="16" height="16"/><rect x="306" y="128" width="16" height="16"/><rect x="222" y="160" width="20" height="30"/></g>
-  <g fill="${c}" stroke="${K}" stroke-width="1.5"><rect x="136" y="118" width="16" height="16"/><rect x="164" y="118" width="16" height="16"/><rect x="136" y="146" width="16" height="16"/><rect x="164" y="146" width="16" height="16"/></g>
-  <line x1="30" y1="190" x2="370" y2="190" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-  <path d="M150 214 Q200 200 250 214" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <g stroke="${tr(c,.75)}" stroke-width="1.5" stroke-dasharray="4 5" fill="none"><path d="M352 46 L130 92 M352 46 L270 92 M352 46 L130 190 M352 46 L270 190 M352 46 L200 56"/></g>
-  <g stroke="${K}" stroke-width="2" stroke-linejoin="round">
+const ilustracoes=(()=>{
+const AZ="#6F9AAB", AZ2="#A9C3CC", VD="#6E8F55", VD2="#A3B98A", AM="#D9A441", TE="#B8864E", TE2="#D8B98F", VM="#B0573A", CZ="#8F877A";
+const s=(w=2)=>` stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const fundo=`<rect class="fundo" width="400" height="240" fill="${F}"/>`;
+const rc=(x,y,w,h,f=P,rx=0,w2=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx?` rx="${rx}"`:""} fill="${f}"${s(w2)}/>`;
+const ci=(x,y,r,f=P,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s(w)}/>`;
+const el=(x,y,rx,ry,f=P,w=2)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${s(w)}/>`;
+const pa=(d,f="none",w=2)=>`<path d="${d}" fill="${f}"${s(w)}/>`;
+const ln=(x1,y1,x2,y2,w=2,op=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${s(w)}${op<1?` opacity="${op}"`:""}/>`;
+const tx=(x,y,t,sz=16,f=K,an="middle",wt=700)=>`<text x="${x}" y="${y}" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="${sz}" font-weight="${wt}" fill="${f}" text-anchor="${an}">${t}</text>`;
+const chao=(y=196,x1=30,x2=370)=>ln(x1,y,x2,y,2);
+const pontos=(n=5,y1=24,y2=70)=>{let o="";for(let i=0;i<n;i++){o+=`<circle cx="${40+((i*97)%320)}" cy="${y1+((i*37)%(y2-y1))}" r="${1.6+(i%3)*.8}" fill="${K}" opacity=".35"/>`;}return o;};
+const casa=(x,b,w,h,f,ft=P,porta=true)=>rc(x,b-h,w,h,f)+pa(`M${x-6} ${b-h} L${x+w/2} ${b-h-w*.45} L${x+w+6} ${b-h}Z`,ft)+(porta?rc(x+w/2-w*.12,b-h*.5,w*.24,h*.5,ft,0,1.6):"");
+const predio=(x,b,w,h,f,cols=2,rows=4,jf=P)=>{let o=rc(x,b-h,w,h,f);const gx=w/(cols+1),gy=(h-14)/(rows+.5);for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)o+=rc((x+gx*(i+1)-gx*.22).toFixed(1),(b-h+10+gy*j).toFixed(1),(gx*.44).toFixed(1),(gy*.5).toFixed(1),jf,0,1.3);return o;};
+const arvore=(x,b,sz=40,f=VD)=>ln(x,b,x,b-sz*.75,2.6)+ci(x,b-sz*.95,sz*.42,f);
+const pinheiro=(x,b,sz=40,f=VD)=>ln(x,b,x,b-sz*.3,2.4)+pa(`M${x-sz*.32} ${b-sz*.3} L${x} ${b-sz*1.15} L${x+sz*.32} ${b-sz*.3}Z`,f);
+const pessoa=(x,b,sz=40,f=K,cab=P)=>pa(`M${x-sz*.22} ${b} L${x-sz*.18} ${b-sz*.62} Q${x} ${b-sz*.74} ${x+sz*.18} ${b-sz*.62} L${x+sz*.22} ${b}Z`,f)+ci(x,b-sz*.86,sz*.15,cab);
+const sol=(x,y,r=18)=>{let o="";for(let i=0;i<8;i++){const a=i*Math.PI/4;o+=ln((x+Math.cos(a)*(r+5)).toFixed(1),(y+Math.sin(a)*(r+5)).toFixed(1),(x+Math.cos(a)*(r+12)).toFixed(1),(y+Math.sin(a)*(r+12)).toFixed(1),2);}return o+ci(x,y,r,AM);};
+const nuvem=(x,y,k=1,f=P)=>pa(`M${x} ${y} q${-22*k} 0 ${-18*k} ${-16*k} q${2*k} ${-16*k} ${22*k} ${-12*k} q${8*k} ${-18*k} ${30*k} ${-10*k} q${22*k} ${-6*k} ${26*k} ${14*k} q${18*k} ${2*k} ${12*k} ${24*k}Z`,f);
+const gota=(x,y,k=1,f=AZ)=>pa(`M${x} ${y-18*k} Q${x+13*k} ${y-2*k} ${x+11*k} ${y+6*k} A${11*k} ${11*k} 0 0 1 ${x-11*k} ${y+6*k} Q${x-13*k} ${y-2*k} ${x} ${y-18*k}Z`,f);
+const agua=(y,f=AZ2,x1=0,x2=400,yb=240)=>{let d=`M${x1} ${y}`;for(let x=x1;x<x2;x+=40)d+=` q10 -7 20 0 t20 0`;return pa(d+` L${x2} ${yb} L${x1} ${yb}Z`,f);};
+const onda=(y,x1=40,x2=360,w=2)=>{let d=`M${x1} ${y}`;for(let x=x1;x<x2;x+=40)d+=` q10 -7 20 0 t20 0`;return pa(d,"none",w);};
+const tela=(x,y,w,h,f=P)=>rc(x,y,w,h,f,6)+pa(`M${x+w/2-14} ${y+h} l-6 16 h40 l-6 -16`,P);
+const pino=(x,y,k=1,f=VM)=>pa(`M${x} ${y} C${x-14*k} ${y-16*k} ${x-12*k} ${y-34*k} ${x} ${y-34*k} C${x+12*k} ${y-34*k} ${x+14*k} ${y-16*k} ${x} ${y}Z`,f)+ci(x,y-23*k,4.5*k,P,1.5);
+const grade=(x,y,w,h,nx,ny,op=.35,wd=1)=>{let o=`<g opacity="${op}">`;for(let i=0;i<=nx;i++)o+=ln(x+w*i/nx,y,x+w*i/nx,y+h,wd);for(let j=0;j<=ny;j++)o+=ln(x,y+h*j/ny,x+w,y+h*j/ny,wd);return o+"</g>";};
+const seta=(x1,y1,x2,y2,w=2)=>{const a=Math.atan2(y2-y1,x2-x1),k=9;return ln(x1,y1,x2,y2,w)+pa(`M${(x2-k*Math.cos(a-.5)).toFixed(1)} ${(y2-k*Math.sin(a-.5)).toFixed(1)} L${x2} ${y2} L${(x2-k*Math.cos(a+.5)).toFixed(1)} ${(y2-k*Math.sin(a+.5)).toFixed(1)}`,"none",w);};
+const painel=(x,y,w,h,f=AZ)=>rc(x,y,w,h,f,0)+grade(x,y,w,h,4,2,.7,1.2);
+const folha=(x,y,k=1,rot=0,f=VD)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${pa(`M0 0 Q${12*k} ${-14*k} 0 ${-30*k} Q${-12*k} ${-14*k} 0 0Z`,f,1.8)}${ln(0,0,0,-26*k,1.2,.7)}</g>`;
+const tijolos=(x,y,w,h,lin=4,f=TE2)=>{let o=rc(x,y,w,h,f);const dh=h/lin;for(let j=1;j<lin;j++)o+=ln(x,y+dh*j,x+w,y+dh*j,1.2,.7);for(let j=0;j<lin;j++)for(let i=(j%2?14:28);i<w;i+=28)o+=ln(x+i,y+dh*j,x+i,y+dh*(j+1),1.2,.7);return o;};
+const rede=(pts,arestas,f=P,r=7)=>arestas.map(([a,b])=>ln(pts[a][0],pts[a][1],pts[b][0],pts[b][1],1.8)).join("")+pts.map((p,i)=>ci(p[0],p[1],p[2]||r,p[3]||f,1.8)).join("");
+const livro=(x,y,w=110,h=80,f)=>pa(`M${x+w} ${y+8} Q${x+w/2} ${y-6} ${x} ${y+4} V${y+h} Q${x+w/2} ${y+h-10} ${x+w} ${y+h+4}Z`,P)+pa(`M${x+w} ${y+8} Q${x+w*1.5} ${y-6} ${x+w*2} ${y+4} V${y+h} Q${x+w*1.5} ${y+h-10} ${x+w} ${y+h+4}Z`,f)+`<g opacity=".55">${[0,1,2,3,4].map(i=>ln(x+14,y+20+i*11,x+w-14,y+22+i*11,1.3)).join("")}</g>`;
+const balao=(x,y,w,h,f=P)=>pa(`M${x} ${y} h${w} v${h} h${-w*.6} l-12 12 v-12 h${-w*.4+12}Z`,f);
+const engrenagem=(x,y,r=22,f=CZ)=>{let d="";const n=8;for(let i=0;i<n*2;i++){const a=i*Math.PI/n,rr=i%2?r:r+7;d+=(i?"L":"M")+(x+Math.cos(a)*rr).toFixed(1)+" "+(y+Math.sin(a)*rr).toFixed(1);}return pa(d+"Z",f)+ci(x,y,r*.4,P);};
+const trilha=(d,w=8,f=TE2)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round"/>`;
+const nuvemPontos=(x1,x2,yTopo,yb,f,passo=7)=>{let o="";for(let x=x1;x<=x2;x+=passo)for(let y=yTopo(x);y<=yb;y+=passo)o+=`<circle cx="${(x+((x*7+y*3)%3)-1).toFixed(1)}" cy="${(y+((x*5+y)%3)-1).toFixed(1)}" r="1.5" fill="${f}"/>`;return o;};
+return [
+/* 1 · Cidades Inteligentes e Gêmeos Digitais: a cidade real e sua cópia digital */
+c=>fundo+pontos(4)
+ +nuvem(250,40,.8,P)+[[222,30],[236,24],[250,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="${c}"/>`).join("")
+ +`<g stroke-dasharray="5 6">${pa("M118 74 Q200 2 290 70")}</g>`+ci(118,74,6,P)+ci(290,70,6,c)
+ +predio(30,190,40,80,c,2,4)+predio(76,190,46,116,tr(c,.55),2,6)+predio(128,190,36,70,c,1,3)+predio(170,190,26,50,P,1,2)
+ +ln(56,110,56,96,1.6)+rc(50,90,12,8,AM,2,1.2)+[1,2].map(i=>pa(`M${56-i*6} ${88-i*3} A${i*7} ${i*7} 0 0 1 ${56+i*6} ${88-i*3}`,"none",1.2)).join("")
+ +ln(186,190,186,120,2)+pa("M186 120 Q186 112 196 112 H202","none",2)+rc(198,108,12,6,AM,2,1.2)+[1,2].map(i=>pa(`M${186-i*6} ${130-i*3} A${i*7} ${i*7} 0 0 1 ${186+i*6} ${130-i*3}`,"none",1.2)).join("")
+ +arvore(112,190,30,VD)
+ +rc(40,176,58,16,AM,5,1.6)+ci(52,193,4,K,1)+ci(86,193,4,K,1)+rc(46,180,10,6,P,0,1)+rc(62,180,10,6,P,0,1)+rc(78,180,10,6,P,0,1)
+ +`<g fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 4"><rect x="222" y="110" width="40" height="80"/><rect x="268" y="74" width="46" height="116"/><rect x="320" y="120" width="36" height="70"/><path d="M222 150 H262 M268 112 H314 M268 152 H314 M320 155 H356 M242 110 V190 M291 74 V190 M338 120 V190"/></g>`
+ +grade(214,60,152,130,8,6,.18)
+ +[[242,130],[291,94],[338,140],[252,170],[300,170]].map(([x,y])=>ci(x,y,3.5,c,1.2)).join("")
+ +rede([[372,96],[380,130],[364,160]],[[0,1],[1,2]],P,3.5)
+ +ln(20,190,380,190,2)+`<g stroke-dasharray="12 10" opacity=".5">${ln(20,206,380,206,1.6)}</g>`
+ +ln(204,40,204,214,1.2,.35),
+
+/* 2 · Dados, IA e Arquitetura Computacional: gráfico, rede neural e código */
+c=>fundo
+ +ci(200,112,74,tr(c,.85),0)
+ +`<g fill="${K}" opacity=".26">${Array.from({length:60},(_,i)=>`<circle cx="${40+(i%12)*29}" cy="${32+Math.floor(i/12)*34}" r="2"/>`).join("")}</g>`
+ +rede([[150,70],[150,104],[150,138],[200,60],[200,92],[200,124],[200,156],[250,86],[250,130]],[[0,3],[0,4],[1,4],[1,5],[2,5],[2,6],[0,5],[1,3],[2,4],[3,7],[4,7],[5,8],[6,8],[4,8],[5,7]],P,6)
+ +ci(250,86,7,c)+ci(250,130,7,AM)
+ +pa("M30 180 L70 150 L110 164 L150 120","none",2.4)+[[70,150],[110,164]].map(([x,y])=>ci(x,y,5,P)).join("")
+ +pa("M250 86 L300 70 L340 44","none",2.4)+ci(300,70,5,P)+ci(340,44,8,c)
+ +rc(270,148,110,70,K,6)+rc(270,148,110,12,CZ,6)+[[282,174,40,AM],[290,186,64,P],[290,198,48,AZ2],[282,210,30,VD2]].map(([x,y,w,f])=>`<rect x="${x}" y="${y}" width="${w}" height="4" rx="2" fill="${f}" opacity=".9"/>`).join("")
+ +[0,1,2,3].map(i=>rc(28+i*18,232-[18,30,24,40][i],12,[18,30,24,40][i],i==3?c:tr(c,.5),0,1.4)).join("")+ln(22,232,104,232,1.6)
+ +pa("M200 206 h24 M212 194 v24","none",2)
+ +[[330,110,10],[356,128,6]].map(([x,y,r])=>pa(`M${x} ${y-r*2} Q${x} ${y} ${x+r*2} ${y} Q${x} ${y} ${x} ${y+r*2} Q${x} ${y} ${x-r*2} ${y} Q${x} ${y} ${x} ${y-r*2}Z`,AM,1.4)).join(""),
+
+/* 3 · Clima, Sustentabilidade e Resiliência: sol, chuva, verde e água */
+c=>fundo
+ +sol(312,60,26)
+ +nuvem(150,46,1,P)+`<g opacity=".7">${[110,128,146,164].map(x=>ln(x,58,x-5,74,1.5)).join("")}</g>`
+ +[0,1].map(i=>pa(`M${40+i*30} ${44+i*10} q5 -5 10 0 q5 -5 10 0`,"none",1.4)).join("")
+ +predio(196,156,30,64,P,1,3)+pa("M192 92 Q211 82 230 92Z",VD)+predio(232,156,36,84,tr(c,.4),2,4)+pa("M228 72 Q250 60 272 72Z",VD)+predio(274,156,28,52,P,1,2)
+ +ln(352,156,352,84,2)+[0,120,240].map(a=>`<g transform="translate(352 84) rotate(${a+15})">${pa("M0 0 Q5 -12 0 -30 Q-3 -12 0 0Z",P,1.4)}</g>`).join("")+ci(352,84,3,c,1.2)
+ +rc(-4,156,408,34,VD2,0)
+ +pa("M0 182 Q50 166 100 182 T200 182 T300 182 T400 182 V240 H0Z",tr("#5B7B8C",.35))
+ +onda(206,20,320,1.6)
+ +ln(112,176,112,112,3)+pa("M112 132 L92 112 M112 146 L134 124","none",2)+el(112,90,40,36,c)
+ +el(176,140,20,18,tr(c,.6))+ln(176,158,176,166,2)
+ +[60,72,84,320,332,380].map(x=>ln(x,166,x-2,144,1.5)+ln(x+3,166,x+6,148,1.3)).join("")
+ +rc(26,104,14,56,P,7)+ci(33,160,9,VM)+rc(30,124,6,36,VM,3,0)
+ +[0,1,2].map(i=>gota(130+i*20,212,.35,AZ)).join(""),
+
+/* 4 · Construção do Futuro e Novos Materiais: do cinzel ao robô */
+c=>fundo+pontos(3)
+ +ln(370,190,370,28,2.6)+ln(250,32,386,32,2.6)+`<g opacity=".7">${[0,1,2,3,4,5,6].map(i=>ln(366,184-i*22,374,170-i*22,1.2)).join("")}</g>`+ln(280,32,280,58,1.4)+rc(266,58,28,12,TE,0,1.4)+ln(266,64,294,64,1,.6)
+ +`<g stroke="${K}" stroke-width="2">
+   <rect x="40" y="160" width="46" height="30" fill="${c}"/><rect x="86" y="160" width="46" height="30" fill="${tr(c,.55)}"/><rect x="132" y="160" width="46" height="30" fill="${c}"/><rect x="178" y="160" width="46" height="30" fill="${tr(c,.55)}"/>
+   <rect x="40" y="130" width="34" height="30" fill="${tr(c,.55)}"/><rect x="40" y="100" width="34" height="30" fill="${c}"/>
+   <rect x="190" y="130" width="34" height="30" fill="${c}"/><rect x="190" y="100" width="34" height="30" fill="${tr(c,.55)}"/>
+   <path d="M40 100 Q132 20 224 100 L190 100 Q132 50 74 100 Z" fill="${c}"/></g>`
+ +`<g fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M312 190 V140 L280 98 L242 104"/></g>`
+ +rc(296,178,32,12,K,0,2)+ci(312,140,7,P)+ci(280,98,7,P)+pa("M242 104 l-10 -6 M242 104 l-8 9","none",2)
+ +[0,1,2,3].map(i=>trilha(`M240 ${186-i*8} H284`,5,TE2)).join("")
+ +`<g transform="translate(110 210) rotate(-18)">${rc(0,-3,28,6,CZ,1,1.4)}${pa("M28 -3 L36 0 L28 3","none",1.4)}</g>`+`<g transform="translate(150 214) rotate(20)">${rc(0,-3,24,6,TE,1,1.4)}${rc(-10,-7,12,14,CZ,2,1.4)}</g>`
+ +[0,1,2].map(i=>rc(20,204-i*8,60,8,i%2?TE2:TE,0,1.4)).join("")
+ +`<g transform="translate(330 70)">${rc(-12,-3,24,8,CZ,3)}${ln(-22,-5,-6,-5,1.4)}${ln(6,-5,22,-5,1.4)}${el(-22,-7,8,2.5,"none",1)}${el(22,-7,8,2.5,"none",1)}</g>`
+ +ln(10,190,390,190,2),
+
+/* 5 · Mobilidade e Infraestrutura: rua, trilho, bicicleta e rotas */
+c=>fundo
+ +`<path d="M-10 178 C90 118 190 230 410 132" fill="none" stroke="${c}" stroke-width="30" stroke-linecap="round"/>`
+ +`<path d="M-10 178 C90 118 190 230 410 132" fill="none" stroke="${P}" stroke-width="2" stroke-dasharray="10 10"/>`
+ +`<path d="M-10 206 C90 146 190 258 410 160" fill="none" stroke="${tr(VM,.55)}" stroke-width="9" stroke-linecap="round"/>`
+ +`<g stroke-dasharray="10 10">${pa("M-10 192 C90 132 190 244 410 146","none",1.2)}</g>`
+ +pa("M70 -10 C120 70 150 150 240 250","none",2)+[[90,24],[110,60],[128,96],[146,132],[168,168],[198,206]].map(([x,y])=>ln(x-8,y+4,x+8,y-4,1.4)).join("")
+ +pa("M70 -10 C120 70 150 150 240 250","none",2).replace('d="M70','transform="translate(10 0)" d="M70')
+ +[[102,40],[138,112],[200,200]].map(([x,y])=>ci(x,y,7,P)).join("")
+ +`<g stroke-dasharray="3 6">${pa("M260 -10 C250 60 300 90 410 70")}</g>`+[[268,62],[350,74]].map(([x,y])=>ci(x,y,6,P)).join("")
+ +`<g transform="translate(250 128) rotate(-16)">${rc(-30,-13,60,26,K,6,0)}${[0,1,2,3].map(i=>rc(-22+i*12,-6,9,8,P,0,1)).join("")}</g>`
+ +`<g transform="translate(116 150) rotate(-22)">${rc(-20,-9,40,18,AM,5,1.6)}${rc(-14,-4,10,6,P,0,1)}${rc(2,-4,10,6,P,0,1)}</g>`
+ +`<g transform="translate(320 186) rotate(-14)">${ci(-12,0,8,"none",1.6)}${ci(12,0,8,"none",1.6)}${pa("M-12 0 L-4 -12 H8 L12 0 M-4 -12 L-6 -18","none",1.6)}${ci(2,-26,4,P,1.2)}${pa("M2 -22 L2 -12","none",2)}</g>`
+ +[0,1,2,3,4].map(i=>rc(40+i*14,214-i*6,8,20,P,0,1.2)).join("")+pessoa(30,236,28,c)
+ +pino(320,46,.9,VM)+`<g transform="translate(200 40)">${rc(-12,-3,24,8,CZ,3)}${ln(-22,-5,-6,-5,1.4)}${ln(6,-5,22,-5,1.4)}${el(-22,-7,8,2.5,"none",1)}${el(22,-7,8,2.5,"none",1)}${ln(0,5,0,12,1.2)}${rc(-7,12,14,10,TE,1,1.4)}</g>`
+ +arvore(360,236,40,VD)+arvore(40,96,34,VD2),
+
+/* 6 · Habitação de Interesse Social, Território e Justiça Urbana: casas, prédio e mutirão */
+c=>fundo
+ +sol(340,48,18)
+ +pa("M0 150 Q80 100 160 120 L160 190 H0Z",tr(TE2,.7))+[[14,150],[44,138],[74,128],[30,170],[62,160],[100,146],[128,134]].map(([x,b],i)=>rc(x,b-14,22,14,[tr(c,.6),P,c,TE2][i%4],0,1.4)+rc(x+5,b-10,5,5,F,0,1)).join("")
+ +`<g stroke="${K}" stroke-width="2" stroke-linejoin="round">
+   <path d="M150 190 V128 L182 100 L214 128 V190Z" fill="${c}"/>
+   <path d="M214 190 V112 L254 78 L294 112 V190Z" fill="${P}"/>
+   <path d="M294 190 V136 L322 112 L350 136 V190Z" fill="${tr(c,.55)}"/></g>`
+ +rc(170,140,20,18,P,0,1.5)+[[234,122],[260,122],[234,150],[260,150]].map(([x,y])=>rc(x,y,16,16,c,0,1.5)).join("")+rc(312,160,18,30,P,0,1.5)
+ +ln(294,108,350,96,1.2)+[0,1,2].map(i=>rc(302+i*14,98-i*2,8,12,[AM,VM,AZ2][i],0,1)).join("")
+ +ln(214,190,214,60,1.6)+ln(234,190,234,60,1.6)+[0,1,2,3].map(i=>ln(214,170-i*28,234,170-i*28,1.4)).join("")+pessoa(224,88,22,AM)
+ +rc(356,150,30,40,P)+grade(356,150,30,40,2,3,.6)
+ +pessoa(110,214,34,c)+pessoa(140,214,26,K)+pessoa(260,214,32,AM)+pessoa(286,214,24,c)
+ +rc(70,196,28,12,TE,1,1.4)
+ +ln(10,190,390,190,2)+pa("M150 226 Q200 212 250 226","none",2),
+
+/* 7 · Memória, Patrimônio, Ética e Governança: igreja, cantaria, escaneamento e arquivo */
+c=>fundo
+ +`<g stroke="${tr(c,.75)}" stroke-width="1.5" stroke-dasharray="4 5" fill="none"><path d="M352 46 L130 92 M352 46 L270 92 M352 46 L130 190 M352 46 L270 190 M352 46 L200 56"/></g>`
+ +`<g stroke="${K}" stroke-width="2" stroke-linejoin="round">
    <rect x="130" y="92" width="140" height="98" fill="${P}"/>
    <path d="M122 92 Q200 30 278 92Z" fill="${tr(c,.5)}"/>
    <rect x="186" y="36" width="28" height="30" fill="${P}"/><path d="M186 36 L200 18 L214 36Z" fill="${c}"/>
    <path d="M180 190 V146 Q200 120 220 146 V190Z" fill="${c}"/>
-   <circle cx="155" cy="128" r="10" fill="${tr(c,.4)}"/><circle cx="245" cy="128" r="10" fill="${tr(c,.4)}"/>
-  </g>
-  <line x1="40" y1="190" x2="360" y2="190" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-  <rect x="340" y="34" width="24" height="24" rx="4" fill="${K}"/><circle cx="352" cy="46" r="5" fill="${c}"/>
-  <path d="M60 214 h60 M280 214 h60" stroke="${K}" stroke-width="2" stroke-linecap="round" opacity=".5"/>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <path d="M0 196 Q60 184 120 196 T240 196 T360 196 T480 196 V240 H0Z" fill="${tr(c,.35)}"/>
-  <path d="M0 196 Q60 184 120 196 T240 196 T360 196" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-  <g stroke="${K}" stroke-width="2" stroke-linejoin="round">
-   <path d="M232 128 L332 98 L352 132 L252 162Z" fill="${c}"/>
-   <path d="M257 120 L277 148 M282 113 L302 141 M307 106 L327 134 M242 145 L342 115" fill="none"/>
-  </g>
-  <line x1="292" y1="147" x2="292" y2="196" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="330" cy="50" r="20" fill="#D9A441" stroke="${K}" stroke-width="2"/>
-  <path d="M120 54 C120 54 86 98 86 120 A34 34 0 0 0 154 120 C154 98 120 54 120 54Z" fill="${tr(c,.6)}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M104 122 Q106 138 122 142" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/>
-  <path d="M40 176 H96 V160 H150 V176 H200" fill="none" stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M40 176 H96 V160 H150 V176 H200" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/>
-  <g fill="${P}" stroke="${K}" stroke-width="1.8"><circle cx="96" cy="168" r="5"/><circle cx="150" cy="168" r="5"/></g>`,
- c=>`<rect class="fundo" width="400" height="240" fill="${F}"/>
-  <circle cx="320" cy="56" r="22" fill="#D9A441" stroke="${K}" stroke-width="2"/>
-  <g stroke="${K}" stroke-width="2" stroke-linejoin="round">
+   <circle cx="155" cy="128" r="10" fill="${tr(c,.4)}"/><circle cx="245" cy="128" r="10" fill="${tr(c,.4)}"/></g>`
+ +[0,1,2,3,4].map(i=>ln(130,104+i*18,148,104+i*18,1,.4)+ln(252,104+i*18,270,104+i*18,1,.4)).join("")+ci(200,48,5,AM,1.2)
+ +rc(340,34,24,24,K,4,0)+ci(352,46,5,c,0)+ln(352,58,352,74,1.6)+pa("M352 74 L340 90 M352 74 L364 90 M352 74 V90","none",1.6)
+ +ln(90,190,90,110,2.2)+pa("M80 110 h20 l-4 -12 h-12Z",P)+ci(90,104,4,AM,1)
+ +tijolos(30,164,44,26,2,TE2)+`<g transform="translate(58 150) rotate(30)">${rc(-3,-20,6,20,CZ,1,1.2)}${pa("M-3 0 L0 6 L3 0Z",K,1)}</g>`
+ +livro(286,152,40,34,tr(c,.5))
+ +pessoa(118,214,30,K)+pessoa(296,214,30,c)
+ +[40,70,100,130,160,190,220,250,280,310,340].map((x,i)=>pa(`M${x} 200 l${12+i%3*2} -2 l2 8 l-14 2Z`,tr(CZ,.5),1.2)).join("")
+ +ln(30,190,370,190,2),
+
+/* 8 · Água e Energia, Saneamento e Metabolismo Urbano: gota, rede, sol e vento */
+c=>fundo
+ +sol(330,46,18)+nuvem(80,46,.8,P)+`<g opacity=".7">${[60,74,88].map(x=>ln(x,56,x-4,70,1.4)).join("")}</g>`
+ +pa("M0 196 Q60 184 120 196 T240 196 T360 196 T480 196 V240 H0Z",tr(c,.35))+pa("M0 196 Q60 184 120 196 T240 196 T360 196","none",2)+onda(218,30,330,1.2)
+ +pa("M120 54 C120 54 86 98 86 120 A34 34 0 0 0 154 120 C154 98 120 54 120 54Z",tr(c,.6))+pa("M104 122 Q106 138 122 142","none",0)+`<path d="M104 122 Q106 138 122 142" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/>`
+ +`<path d="M20 176 H96 V160 H150 V176 H210" fill="none" stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 176 H96 V160 H150 V176 H210" fill="none" stroke="${c}" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/>`
+ +ci(96,168,5,P,1.8)+ci(150,168,5,P,1.8)
+ +rc(196,150,40,26,P,4)+el(216,150,20,6,tr(c,.5),1.6)
+ +`<g stroke="${K}" stroke-width="2" stroke-linejoin="round"><path d="M232 128 L332 98 L352 132 L252 162Z" fill="${c}"/><path d="M257 120 L277 148 M282 113 L302 141 M307 106 L327 134 M242 145 L342 115" fill="none"/></g>`
+ +ln(292,147,292,196,3)
+ +ln(376,196,376,96,2)+[0,120,240].map(a=>`<g transform="translate(376 96) rotate(${a+10})">${pa("M0 0 Q5 -12 0 -30 Q-3 -12 0 0Z",P,1.4)}</g>`).join("")
+ +ln(20,96,20,176,2)+ln(10,104,30,104,1.6)+pa("M20 104 Q60 120 96 112","none",1.2)
+ +rc(40,128,30,48,P)+pa("M36 128 L55 112 L74 128Z",tr(c,.5))+rc(48,148,12,12,AM,0,1.2)
+,
+
+/* 9 · Ecologia e Modos de Habitar: casa de terra, quintal e floresta */
+c=>fundo
+ +sol(320,52,20)
+ +pa("M0 140 Q60 100 120 124 Q200 90 280 118 Q340 96 400 120 V190 H0Z",tr(VD2,.45),1.4)
+ +[0,1].map(i=>pa(`M${200+i*40} ${44+i*8} q5 -5 10 0 q5 -5 10 0`,"none",1.4)).join("")
+ +`<g stroke="${K}" stroke-width="2" stroke-linejoin="round">
    <path d="M120 190 V132 H230 V190Z" fill="#C9A07A"/>
    <path d="M104 134 L175 78 L246 134Z" fill="${tr(c,.55)}"/>
    <path d="M118 124 L175 86 M134 128 L175 98 M232 124 L175 86 M216 128 L175 98" fill="none" opacity=".6"/>
    <rect x="160" y="150" width="28" height="40" fill="${P}"/>
-   <rect x="134" y="146" width="16" height="16" fill="${P}"/><rect x="202" y="146" width="16" height="16" fill="${P}"/>
-  </g>
-  <g stroke="${K}" stroke-width="1" opacity=".45"><path d="M124 150 h22 M124 170 h30 M200 170 h26 M196 182 h30"/></g>
-  <line x1="300" y1="190" x2="300" y2="128" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
-  <ellipse cx="300" cy="112" rx="34" ry="30" fill="${c}" stroke="${K}" stroke-width="2"/>
-  <ellipse cx="62" cy="138" rx="24" ry="40" fill="${tr(c,.75)}" stroke="${K}" stroke-width="2"/>
-  <line x1="62" y1="176" x2="62" y2="190" stroke="${K}" stroke-width="2.5"/>
-  <g fill="${c}" stroke="${K}" stroke-width="1.5"><path d="M256 190 q6 -18 12 0Z"/><path d="M272 190 q6 -22 12 0Z"/><path d="M332 190 q6 -18 12 0Z"/></g>
-  <line x1="30" y1="190" x2="370" y2="190" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-  <path d="M150 214 Q200 200 250 214" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`
+   <rect x="134" y="146" width="16" height="16" fill="${P}"/><rect x="202" y="146" width="16" height="16" fill="${P}"/></g>`
+ +`<g stroke="${K}" stroke-width="1" opacity=".45"><path d="M124 150 h22 M124 170 h30 M200 170 h26 M196 182 h30"/></g>`
+ +ln(300,190,300,128,3)+el(300,112,34,30,c)+ci(288,104,4,VM,1.2)+ci(312,118,4,AM,1.2)
+ +el(62,138,24,40,tr(c,.75))+ln(62,176,62,190,2.5)
+ +[0,1,2,3].map(i=>ln(26+i*7,190,24+i*8,110+i*6,3)+ln(26+i*7,190,24+i*8,110+i*6,1)).join("")
+ +rc(246,168,18,22,AZ2,3)+el(255,168,9,3,AZ2,1.2)+pa("M230 140 Q246 140 246 168","none",1.4)
+ +rc(330,172,56,18,TE,3)+[0,1,2,3].map(i=>folha(338+i*14,176,.5,i%2?20:-20,VD)).join("")
+ +`<g fill="${c}" stroke="${K}" stroke-width="1.5"><path d="M86 190 q6 -18 12 0Z"/><path d="M100 190 q6 -22 12 0Z"/><path d="M262 190 q6 -18 12 0Z"/></g>`
+ +ln(10,190,390,190,2)
+ +pa("M150 214 Q200 200 250 214","none",2)+pa("M174 190 Q170 204 150 214 M188 190 Q196 204 250 214","none",1.2)
 ];
+})();
 
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
 temas.forEach((t,i)=>{ t.id = slug(t.nome); t.n = i+1; const d = ilustracoes[i](t.cor); t.arte = `<svg class="desenho" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do tema ${t.nome}"><rect width="400" height="240" fill="${F}" filter="url(#papel)"/><g class="cor" filter="url(#lapis)">${d}</g><g class="hachura" filter="url(#lapis2)">${d}</g><g class="traco" filter="url(#lapis2)" transform="translate(1.3 -0.9)">${d}</g></svg>`; });
