@@ -373,6 +373,10 @@ section.bloco{padding:110px 0;border-top:1px solid var(--line)}
 .sobre-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;margin-top:60px;align-items:start}
 .foto{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#E6DCCB,#D4C5AD);display:flex;align-items:center;justify-content:center;color:var(--soft);overflow:hidden;position:sticky;top:100px}
 .foto img{width:100%;height:100%;object-fit:cover}
+/* sobre: a foto acompanha a altura do texto ao lado */
+.sobre-grid{align-items:stretch}
+.sobre-grid .foto{aspect-ratio:auto;height:100%;min-height:420px;position:static}
+.sobre-grid .foto img{object-position:center top}
 .sobre-texto h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 14px}
 .sobre-texto h2:not(:first-child){margin-top:48px}
 .sobre-texto p{font-size:18px;color:#2D2B27;margin-bottom:16px}
@@ -401,6 +405,7 @@ footer li a:hover{color:var(--laranja)}
   .hero-acoes{justify-content:flex-start}
   .rodape-topo{grid-template-columns:1fr 1fr}
   .foto{position:static;max-width:380px}
+  .sobre-grid .foto{aspect-ratio:4/5;height:auto;min-height:0}
 }
 @media (max-width:680px){
   body{font-size:16px}
@@ -679,7 +684,6 @@ footer li a:hover{color:var(--laranja)}
             <p class="revelar">meu nome é guilherme salviano secundino. sou estudante do bacharelado interdisciplinar em ciências e humanidades da ufscar, campus são josé do rio preto, e pretendo seguir no segundo ciclo em arquitetura, com ênfase em habitação de interesse social.</p>
             <h2 class="revelar">Por que este site existe</h2>
             <p class="revelar">criei este portal para divulgar os trabalhos que desenvolvo ao longo da graduação e também correlacionar os temas que acho pertinentes na minha formação. ressalto que ainda não sou arquiteto formado e que o site não tem a intenção de sugerir o contrário: ele é dedicado ao arquiteto tebas e à visibilidade que sua trajetória carrega.</p>
-            <p class="revelar">o nome homenageia joaquim pinto de oliveira, o tebas, mestre da cantaria, a arte de talhar e assentar a pedra, com a qual ergueu obras fundamentais da são paulo do século 18.</p>
             <div class="destaque revelar">se tebas trabalhasse hoje, sua cantaria teria outros nomes: modelagem bim e paramétrica, programação e análise de dados urbanos, simulação de clima, luz e energia, fabricação digital e robótica.</div>
             <h2 class="revelar">Contato</h2>
             <div class="contatos revelar">
