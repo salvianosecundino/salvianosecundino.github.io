@@ -424,6 +424,34 @@ footer li a:hover{color:var(--laranja)}
 .hero-ascii{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 86%,transparent 100%);
           mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 86%,transparent 100%)}
+
+/* ===== carrossel dos nove temas com vídeo de fundo ===== */
+.temas-topo{display:flex;justify-content:flex-end;gap:12px;margin:-28px 0 26px}
+.temas-topo button{width:52px;height:52px;border-radius:50%;border:0;background:#E5DCCC;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .3s var(--ease),opacity .3s}
+.temas-topo button:hover{background:#D9CDB9;transform:scale(1.06)}
+.temas-topo button:disabled{opacity:.35;cursor:default;transform:none}
+.temas-topo svg{width:20px;height:20px}
+.carrossel-temas{--margem:max(24px,calc((100vw - var(--max))/2 + 24px));
+  width:100vw;margin-left:calc(50% - 50vw);padding:4px var(--margem) 10px;scroll-padding-inline:var(--margem);
+  display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.carrossel-temas::-webkit-scrollbar{display:none}
+.carrossel-temas.arrastando{cursor:grabbing;scroll-snap-type:none}
+.carrossel-temas.arrastando a{pointer-events:none}
+.card-video{position:relative;flex:0 0 clamp(240px,25vw,340px);aspect-ratio:9/16;max-height:78vh;border-radius:28px;overflow:hidden;scroll-snap-align:start;
+  color:#FAF7F1;text-decoration:none;isolation:isolate;background:#2b2824;transform:translateZ(0)}
+.card-video video,.card-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(var(--zoom,1));transition:transform 1.2s var(--ease)}
+.card-video::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,25,22,.42) 0%,rgba(26,25,22,.28) 45%,rgba(26,25,22,.62) 100%);transition:background .6s var(--ease)}
+.card-video:hover video{transform:scale(calc(var(--zoom,1)*1.05))}
+.card-video:hover::after{background:linear-gradient(180deg,rgba(26,25,22,.3) 0%,rgba(26,25,22,.16) 45%,rgba(26,25,22,.55) 100%)}
+.card-video h3{position:absolute;left:24px;right:24px;top:27%;margin:0;text-align:center;font-family:var(--sans);font-weight:600;
+  font-size:clamp(23px,2.05vw,30px);line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.card-video .num{position:absolute;top:22px;left:24px;font-size:14px;opacity:.85}
+.card-video .rodape-card{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
+.card-video .rodape-card .seta{transition:transform .4s var(--ease)}
+.card-video:hover .rodape-card .seta{transform:translateX(4px)}
+.card-video .desc{position:absolute;left:24px;right:24px;bottom:56px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease);text-align:center}
+.card-video:hover .desc,.card-video:focus-visible .desc{opacity:.92;transform:none}
+@media (max-width:760px){ .temas-topo{margin:-8px 0 18px} .card-video{flex-basis:72vw} }
 </style>
 </head>
 <body>
@@ -526,7 +554,11 @@ footer li a:hover{color:var(--laranja)}
           <h2 class="revelar">Nove temas para os próximos cinquenta anos</h2>
           <p class="revelar atraso-1">Nove caminhos para entender o que está mudando no jeito de projetar, construir e viver as cidades, do gêmeo digital à habitação social, do cinzel de Tebas ao robô no canteiro. Escolha um e siga as conexões.</p>
         </div>
-        <div class="grade" id="gradeTemas"></div>
+        <div class="temas-topo revelar">
+          <button type="button" id="temasAnterior" aria-label="tema anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="temasProximo" aria-label="próximo tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="carrossel-temas revelar atraso-1" id="gradeTemas" tabindex="0" aria-label="nove temas"></div>
       </div>
     </section>
 
@@ -8102,7 +8134,47 @@ function cardTema(t,i){
     <h3>${esc(t.nome)}</h3><p>${esc(t.desc)}</p>
     <div class="rodape-card"><span>${VERBETES.filter(v=>v.tema===t.n).length} verbetes</span><span class="seta">→</span></div></a>`;
 }
-document.getElementById("gradeTemas").innerHTML = temas.map(cardTema).join("");
+/* Nove temas na página inicial: cartões verticais com vídeo ao fundo, um vídeo por tema (pasta videos/).
+   [arquivo, segundo inicial, ponto de foco, zoom] */
+const VIDEO_DO_TEMA = [["videos/temas-rv",0,"50% 50%",1],["videos/temas-torre",0,"50% 50%",1],["videos/temas-eolica",0,"50% 50%",1],
+                       ["videos/temas-material",0,"50% 50%",1],["videos/temas-vlt",0,"50% 50%",1],["videos/temas-praca",0,"50% 50%",1],
+                       ["videos/temas-igreja",0,"50% 50%",1],["videos/temas-agua",0,"50% 50%",1],["videos/temas-lixozero",0,"50% 50%",1]];
+function cardTemaVideo(t,i){
+  const [src,ini,pos,zoom]=VIDEO_DO_TEMA[i%VIDEO_DO_TEMA.length];
+  return `<a href="${linkTema(t)}" class="card-video">
+    <video muted loop playsinline preload="none" poster="${src}.jpg" data-inicio="${ini}" style="--zoom:${zoom};transform-origin:${pos}"><source src="${src}.mp4" type="video/mp4"></video>
+    <span class="num">${String(t.n).padStart(2,"0")}</span>
+    <h3>${esc(t.nome.toLowerCase())}</h3>
+    <p class="desc">${esc(t.desc)}</p>
+    <div class="rodape-card"><span>${VERBETES.filter(v=>v.tema===t.n).length} verbetes</span><span class="seta">→</span></div></a>`;
+}
+document.getElementById("gradeTemas").innerHTML = temas.map(cardTemaVideo).join("");
+(function(){
+  const trilho=document.getElementById("gradeTemas"), ant=document.getElementById("temasAnterior"), prox=document.getElementById("temasProximo");
+  const passo=()=>{const c=trilho.querySelector(".card-video"); return c?c.getBoundingClientRect().width+20:300;};
+  ant.addEventListener("click",()=>trilho.scrollBy({left:-passo(),behavior:"smooth"}));
+  prox.addEventListener("click",()=>trilho.scrollBy({left:passo(),behavior:"smooth"}));
+  const estado=()=>{ant.disabled=trilho.scrollLeft<4; prox.disabled=trilho.scrollLeft+trilho.clientWidth>=trilho.scrollWidth-4;};
+  trilho.addEventListener("scroll",estado,{passive:true}); estado();
+  if(window.ResizeObserver) new ResizeObserver(estado).observe(trilho); else window.addEventListener("resize",estado);
+  /* arrastar com o mouse (no toque, a rolagem nativa já funciona) */
+  trilho.addEventListener("dragstart",e=>e.preventDefault());
+  let x0=0,s0=0,arrastou=false,ativo=false;
+  trilho.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") return; ativo=true; arrastou=false; x0=e.clientX; s0=trilho.scrollLeft; });
+  window.addEventListener("pointermove",e=>{ if(!ativo) return; const dx=e.clientX-x0; if(Math.abs(dx)>5){arrastou=true; trilho.classList.add("arrastando");} if(arrastou) trilho.scrollLeft=s0-dx; });
+  window.addEventListener("pointerup",()=>{ if(!ativo) return; ativo=false; trilho.classList.remove("arrastando");
+    if(arrastou){ const p=passo(); trilho.scrollTo({left:Math.round(trilho.scrollLeft/p)*p,behavior:"smooth"}); } });
+  trilho.addEventListener("click",e=>{ if(arrastou){ e.preventDefault(); arrastou=false; } },true);
+  /* vídeos: só tocam quando o cartão está visível; com "reduzir movimento", fica a imagem parada */
+  const parado=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const videos=[...trilho.querySelectorAll("video")];
+  videos.forEach(v=>v.addEventListener("loadedmetadata",()=>{ const i=+v.dataset.inicio||0; if(i&&v.duration) v.currentTime=i%v.duration; },{once:true}));
+  if(!parado && "IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+      if(e.isIntersecting){ if(v.preload!=="auto") v.preload="auto"; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); }),{threshold:.25});
+    videos.forEach(v=>io.observe(v));
+  }
+})();
 document.getElementById("gradeTemas2").innerHTML = temas.map(cardTema).join("");
 document.getElementById("listaTemasMenu").innerHTML = `<a href="#temas"><i style="background:var(--ink)"></i>todos os temas</a><a href="#arquivo"><i style="background:var(--accent)"></i>arquivo de verbetes</a>` + temas.map(t=>`<a href="${linkTema(t)}"><i style="background:${t.cor}"></i>${esc(t.nome.split(",")[0])}</a>`).join("");
 document.getElementById("menuTemasTela").innerHTML = temas.map(t=>`<a class="chip" href="${linkTema(t)}">${esc(t.nome.split(",")[0])}</a>`).join("");
