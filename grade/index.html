@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Grade 2027/1 — BIA · BICH · BICTI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bia:#b4467a;--bich:#2f7a5b;--bicti:#2d5fa8;--bg:#f7f6f2;--ink:#1d1d1b;--mut:#6b6a66;--line:#dcdad3}
+*{box-sizing:border-box}body{margin:0;font:14px/1.35 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 24px 8px}h1{margin:0;font-size:20px}p.sub{margin:4px 0 0;color:var(--mut)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:8px 24px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:12px;height:12px;border-radius:3px}
+.legend label{margin-left:12px;color:var(--mut)}
+.wrap{overflow-x:auto;padding:8px 24px 24px}
+table{border-collapse:collapse;min-width:1300px;width:100%;background:#fff}
+th,td{border:1px solid var(--line);vertical-align:top;padding:4px}
+th.day{background:#ecebe5;font-size:15px;padding:8px}th.sub{font-size:11px;font-weight:600;color:#fff;padding:3px}
+th.slot{background:#ecebe5;width:70px;font-size:12px;white-space:nowrap}
+td{width:1%}
+.c{border-radius:6px;padding:6px 7px;margin-bottom:4px;cursor:pointer;border:2px solid transparent;background:#fafaf8;transition:.1s}
+.c:hover{filter:brightness(.97)}
+.c .n{font-weight:600;font-size:12.5px}.c .m{font-size:11px;color:var(--mut);margin-top:2px}
+.c[data-k=BIA]{border-left:5px solid var(--bia)}.c[data-k=BICH]{border-left:5px solid var(--bich)}.c[data-k=BICTI]{border-left:5px solid var(--bicti)}
+.c.sel{background:#fff7d1;border-color:#d9a400}.c.conf{background:#ffe3e0;border-color:#d8432f}
+.c.dim{opacity:.35}
+aside{margin:0 24px 32px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+aside h2{margin:0 0 8px;font-size:16px}aside li{margin:3px 0}.warn{color:#c0392b;font-weight:600}
+button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+</style></head><body>
+<header><h1>Grade horária 2027/1 — BIA · BICH · BICTI</h1>
+<p class="sub">Clique numa disciplina para selecionar. Choques de horário ficam em vermelho. "1º"/"3º" = período da oferta. Horários sujeitos a alteração.</p></header>
+<div class="legend">
+<span><i class="dot" style="background:var(--bia)"></i>BIA (Artes)</span>
+<span><i class="dot" style="background:var(--bich)"></i>BICH (Ciências e Humanidades)</span>
+<span><i class="dot" style="background:var(--bicti)"></i>BICTI (Ciência, Tecnologia e Inovação)</span>
+<label><input type="checkbox" id="onlySel"> esmaecer não selecionadas</label>
+<button id="clr">Limpar seleção</button>
+</div>
+<div class="wrap"><table id="t"></table></div>
+<aside><h2>Minhas escolhas</h2><div id="sum">Nenhuma disciplina selecionada.</div></aside>
+<script>
+const D=[
+// BIA 1º
+["BIA","1º","Cultura e Artes afrobrasileiras e indígenas","Seg","19:00","23:00","Andrea Martini",60],
+["BIA","1º","História da Arte Geral (Antiga, Moderna e Contemporânea)","Ter","19:00","23:00","Ednaldo C. M. Gomes / Joana P. Wildhagen",60],
+["BIA","1º","Oficinas de Projetos Culturais I","Qua","19:00","21:00","Sabrina T. L. da Silva",30],
+["BIA","1º","Políticas Públicas de Cultura","Qua","21:00","23:00","Alexandre Falcão de Araújo",30],
+["BIA","1º","Arte e Educação Ambiental","Qui","19:00","23:00","Alexandre Falcão de Araújo",60],
+["BIA","1º","Introdução do Bacharelado Interdisciplinar","Sex","19:00","21:00","Otávio Santos Costa",30],
+["BIA","1º","Jogos e Improvisação","Sex","21:00","23:00","Carolina Vieira Silva",30],
+// BIA 3º
+["BIA","3º","História do Teatro Brasileiro I","Ter","16:00","18:00","Pedro A. H. Serra Pinto",60],
+["BIA","3º","História do Teatro Brasileiro I","Qui","16:00","18:00","Pedro A. H. Serra Pinto",0],
+["BIA","3º","Economia Criativa","Seg","19:00","23:00","Sabrina T. L. da Silva",60],
+["BIA","3º","Artes do Corpo II","Ter","19:00","23:00","Adriana Moreira Silva",60],
+["BIA","3º","Comunicação e Cultura","Ter","19:00","23:00","Ricardo de Jesus Machado",60],
+["BIA","3º","Produção de Eventos Culturais I","Qua","19:00","23:00","Alexsander Jorge Duarte",60],
+["BIA","3º","Iniciação à Pesquisa em Artes","Qui","19:00","23:00","Joana Pinto Wildhagen",60],
+["BIA","3º","Mediação Cultural","Sex","19:00","23:00","Fernando José Ciello",60],
+// BICH 1º
+["BICH","1º","Estado e Relações de Poder","Seg","19:00","21:00","Rosangela da Silva",30],
+["BICH","1º","Meio Ambiente e Sociedade","Seg","21:00","23:00","Priscila S. da Conceição",30],
+["BICH","1º","Inovação e Criatividade","Ter","19:00","23:00","Tatiane F. Olivatto",60],
+["BICH","1º","Meios de Expressão e Representação Visual","Qua","19:00","23:00","Tássia R. D. da Silva Pereira / Marília Solfa",60],
+["BICH","1º","Fundamentos de Filosofia","Qui","19:00","21:00","Patrícia T. Nakagome",30],
+["BICH","1º","Comunicação e Linguagem","Qui","21:00","23:00","Patrícia T. Nakagome",30],
+["BICH","1º","Introdução do Bacharelado Interdisciplinar","Sex","19:00","21:00","Otávio Santos Costa",30],
+["BICH","1º","Direitos Humanos e Relações Étnico Raciais","Sex","21:00","23:00","Ana Beatriz O. Reis",30],
+// BICH 3º
+["BICH","3º","Projeto de Arquitetura I","Seg","19:00","23:00","Marília Solfa",60],
+["BICH","3º","Indicadores Sociais","Seg","19:00","21:00","Amanda B. G. Milani",30],
+["BICH","3º","Fundamentos de Sociologia","Ter","19:00","21:00","Rosangela da Silva",30],
+["BICH","3º","Fundamentos de Estatística","Ter","21:00","23:00","Amanda B. G. Milani",30],
+["BICH","3º","Raça e Classe na Sociedade Brasileira","Qua","19:00","21:00","Fernando José Ciello",30],
+["BICH","3º","Geomática","Qua","19:00","21:00","Tatiane F. Olivatto",30],
+["BICH","3º","Patrimônio e Memória Sócio Cultural","Qua","21:00","23:00","João Paulo Roberti Junior",30],
+["BICH","3º","Políticas Sociais no Campo, na Cidade e na Floresta","Qui","19:00","23:00","Soraia Veloso Cintra",60],
+["BICH","3º","Práticas Integradoras em Humanidades","Sex","19:00","23:00","Poliana R. S. Ueda / João Paulo Roberti Jr.",60],
+["BICH","3º","Sociologia Urbana","Sex","15:00","17:00","Ana Beatriz O. Reis",30],
+["BICH","3º","Serviço Social e Questão Agrária","Sáb","08:00","10:00","Soraia Veloso Cintra",30],
+["BICH","3º","História e Teoria da Arquitetura, do Urbanismo e do Paisagismo I","Sáb","08:00","10:00","Tássia R. D. da Silva Pereira",30],
+["BICH","3º","Desempenho térmico do ambiente construído","Sáb","10:00","12:00","Poliana R. S. Ueda",30],
+// BICTI 1º
+["BICTI","1º","Algoritmos e Programação","Seg","19:00","23:00","Pedro B. Castellucci / Helena M. Reis",60],
+["BICTI","1º","Biodiversidade, Serviços Ecossistêmicos e Território","Ter","19:00","23:00","Priscila S. da Conceição",60],
+["BICTI","1º","Design Thinking","Qua","19:00","23:00","Daniela G. Horta / Poliana R. S. Ueda",60],
+["BICTI","1º","Fundamentos de Física","Qui","19:00","21:00","Rita de Cássia dos Anjos",30],
+["BICTI","1º","Fundamentos de Matemática","Qui","21:00","23:00","Yagor Romano Carvalho",30],
+["BICTI","1º","Introdução do Bacharelado Interdisciplinar","Sex","19:00","21:00","Otávio Santos Costa",30],
+["BICTI","1º","Direitos Humanos e Relações Étnico Raciais","Sex","21:00","23:00","Ana Beatriz O. Reis",30],
+// BICTI 3º
+["BICTI","3º","Introdução à Inferência Estatística","Seg","14:00","18:00","Eder Angelo Milani",60],
+["BICTI","3º","Métodos Numéricos","Sex","13:00","15:00","Yagor Romano Carvalho",30],
+["BICTI","3º","Fundamentos de Bioquímica e Biologia Molecular","Seg","19:00","21:00","Kívia M. A. Scobosa",30],
+["BICTI","3º","Geometria Analítica","Seg","21:00","23:00","Clayton E. L. da Silva",30],
+["BICTI","3º","Inteligência Artificial","Ter","19:00","23:00","Helena M. Reis / Pedro B. Castellucci",60],
+["BICTI","3º","Física Geral Teórica I","Qua","19:00","23:00","Rita de Cássia dos Anjos",60],
+["BICTI","3º","Álgebra Linear 1","Qua","19:00","23:00","Amanda A. F. Nunes",60],
+["BICTI","3º","Técnicas Básicas de Laboratório","Qui","19:00","23:00","Daniela G. Horta / André Issao Sato",60],
+["BICTI","3º","Fenômenos Mecânicos","Sex","19:00","21:00","André Issao Sato",30],
+["BICTI","3º","Física Experimental I","Sex","21:00","23:00","Rita de Cássia dos Anjos",30],
+];
+const DAYS=["Seg","Ter","Qua","Qui","Sex","Sáb"],DN={Seg:"Segunda",Ter:"Terça",Qua:"Quarta",Qui:"Quinta",Sex:"Sexta",Sáb:"Sábado"};
+const K=["BIA","BICH","BICTI"],COL={BIA:"var(--bia)",BICH:"var(--bich)",BICTI:"var(--bicti)"};
+const SLOTS=[["Manhã","00:00","12:00"],["Tarde","12:00","19:00"],["19h–21h","19:00","21:00"],["21h–23h","21:00","23:00"]];
+const m=t=>{const[h,mm]=t.split(":");return +h*60+ +mm};
+const key=d=>d[0]+"|"+d[2]; // disciplina = curso+nome (horários múltiplos juntos)
+let sel=new Set();
+function slotOf(d){ // retorna índices de slot que a aula ocupa; aulas 19–23 vão num rowspan
+  return SLOTS.map((s,i)=>m(d[4])<m(s[2])&&m(d[5])>m(s[1])?i:-1).filter(i=>i>=0)}
+function build(){
+  let h="<tr><th rowspan=2 class=slot></th>"+DAYS.map(d=>`<th class=day colspan=3>${DN[d]}</th>`).join("")+"</tr><tr>"+
+   DAYS.map(()=>K.map(k=>`<th class=sub style="background:${COL[k]}">${k}</th>`).join("")).join("")+"</tr>";
+  // rows: manhã, tarde, 19-21, 21-23 ; full 19-23 items render in 19-21 row with rowspan 2 when the cell has only full items
+  for(let r=0;r<4;r++){
+    if(r<2 && !D.some(d=>slotOf(d)[0]===r))continue;
+    h+=`<tr><th class=slot>${SLOTS[r][0]}</th>`;
+    for(const day of DAYS)for(const k of K){
+      const items=D.filter(d=>d[3]===day&&d[0]===k);
+      if(r<2){h+="<td>"+items.filter(d=>slotOf(d)[0]===r).map(card).join("")+"</td>";continue}
+      const ev=items.filter(d=>m(d[4])>=m("19:00"));
+      const full=ev.filter(d=>d[4]==="19:00"&&d[5]==="23:00"),a=ev.filter(d=>d[5]==="21:00"),b=ev.filter(d=>d[4]==="21:00");
+      if(!a.length&&!b.length){ if(r===2)h+=`<td rowspan=2>${full.map(card).join("")}</td>`; }
+      else if(r===2)h+=`<td>${[...full,...a].map(card).join("")}</td>`;
+      else h+=`<td>${b.map(card).join("")}${full.length?'<div class=m style="font-size:11px;color:#888">↑ cont.</div>':""}</td>`;
+    }
+    h+="</tr>";
+  }
+  t.innerHTML=h;
+  document.querySelectorAll(".c").forEach(e=>e.onclick=()=>{const k=e.dataset.key;sel.has(k)?sel.delete(k):sel.add(k);refresh()});
+  refresh();
+}
+function card(d){return `<div class=c data-k=${d[0]} data-key="${key(d)}"><div class=n>${d[2]}</div><div class=m>${d[1]} · ${d[4]}–${d[5]}<br>${d[6]}</div></div>`}
+function conflicts(){
+  const S=D.filter(d=>sel.has(key(d))),bad=new Set(),pairs=[];
+  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];
+    if(key(a)!==key(b)&&a[3]===b[3]&&m(a[4])<m(b[5])&&m(b[4])<m(a[5])){bad.add(key(a));bad.add(key(b));pairs.push([a,b])}}
+  return{bad,pairs}}
+function refresh(){
+  const{bad,pairs}=conflicts(),dim=onlySel.checked;
+  document.querySelectorAll(".c").forEach(e=>{const k=e.dataset.key;e.classList.toggle("sel",sel.has(k)&&!bad.has(k));e.classList.toggle("conf",bad.has(k));e.classList.toggle("dim",dim&&!sel.has(k))});
+  if(!sel.size){sum.innerHTML="Nenhuma disciplina selecionada.";return}
+  const seen=new Map();D.forEach(d=>{if(sel.has(key(d))){const k=key(d);if(!seen.has(k))seen.set(k,{d,h:[] ,ch:0});const o=seen.get(k);o.h.push(`${d[3]} ${d[4]}–${d[5]}`);o.ch+=d[7]}});
+  let tot=0,li=[...seen.values()].map(o=>{tot+=o.ch;return `<li><b style="color:${COL[o.d[0]]}">${o.d[0]}</b> · ${o.d[2]} — ${o.h.join(", ")} (${o.ch}h)</li>`}).join("");
+  sum.innerHTML=`<ul>${li}</ul><p><b>${seen.size}</b> disciplinas · <b>${tot}h</b> no semestre</p>`+
+   (pairs.length?`<p class=warn>Choques: ${pairs.map(([a,b])=>`${a[2]} × ${b[2]} (${a[3]})`).join("; ")}</p>`:"");
+}
+onlySel.onchange=refresh;clr.onclick=()=>{sel.clear();refresh()};build();
+</script></body></html>
