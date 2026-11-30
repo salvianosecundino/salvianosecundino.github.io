@@ -183,7 +183,8 @@ const K=["BIA","BICH","BICTI"],COL={BIA:"var(--bia)",BICH:"var(--bich)",BICTI:"v
 const SLOTS=[["Manhã","00:00","12:00"],["Tarde","12:00","19:00"],["19h–21h","19:00","21:00"],["21h–23h","21:00","23:00"]];
 const m=t=>{const[h,mm]=t.split(":");return +h*60+ +mm};
 const key=d=>d[0]+"|"+d[2]; // disciplina = curso+nome (horários múltiplos juntos)
-let sel=new Set();try{sel=new Set(JSON.parse(localStorage.getItem("grade_sel")||"[]"))}catch(e){}
+const PADRAO={"sel": ["BICTI|Algoritmos e Programação", "BICTI|Inteligência Artificial", "BICH|Geomática", "BICH|Patrimônio e Memória Sócio Cultural", "BICH|Fundamentos de Filosofia", "BICH|Comunicação e Linguagem", "BICH|Direitos Humanos e Relações Étnico Raciais", "BICH|Introdução do Bacharelado Interdisciplinar", "BICH|Sociologia Urbana"], "feitas": ["fundamentoseticos", "estadoerelacoespoder", "fundamentosestatistica", "formacaosociohistoricabrasil", "introducaoalinguabrasileirasinais", "analisedadosemsistemasinformacoesgeograficos", "fundamentospolitica", "inovacaoecriatividade", "estudosgenero", "meiosexpressaoerepresentacaovisual"]};
+let sel=new Set(PADRAO.sel);try{const v=localStorage.getItem("grade_sel");if(v!==null)sel=new Set(JSON.parse(v))}catch(e){}
 function slotOf(d){ // retorna índices de slot que a aula ocupa; aulas 19–23 vão num rowspan
   return SLOTS.map((s,i)=>m(d[4])<m(s[2])&&m(d[5])>m(s[1])?i:-1).filter(i=>i>=0)}
 function build(){
@@ -242,7 +243,7 @@ const MX2=[
  [["o","Metodologia de Pesquisa e Desenvolvimento Tecnológico (Pré-TCC)",15,15,0,0],["o","Práticas Integradoras em Pesquisa e Inovação II",0,30,0,30],["o","Fenômenos Eletromagnéticos",30,0,0,0],OPT([60,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0])],
  [["o","TCC em BICTI",0,50,0,10],["o","Ciência, Tecnologia e Sociedade",30,0,0,0],OPT([60,0,0,0]),OPT([60,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0]),EL([30,0,0,0])]];
 const OBN=new Set(MX.flat().filter(x=>x[0]==="o").map(x=>norm(x[1])));
-let feitas=new Set();try{feitas=new Set(JSON.parse(localStorage.getItem("bich_cursadas")||"[]"))}catch(e){}
+let feitas=new Set(PADRAO.feitas);try{const v=localStorage.getItem("bich_cursadas");if(v!==null)feitas=new Set(JSON.parse(v))}catch(e){}
 const save=()=>{try{localStorage.setItem("bich_cursadas",JSON.stringify([...feitas]))}catch(e){}cloudSave()};
 const nomeDe={};[...MX2.flat(),...MX.flat()].forEach(x=>{if(x[0]==="o")nomeDe[norm(x[1])]=x[1]});
 function hrs(x){const p=[["T",x[2]],["P",x[3]],["E",x[4]],["Ex",x[5]]].filter(a=>a[1]).map(a=>a[0]+" "+a[1]);return p.join(" · ")+` = ${x[2]+x[3]+x[4]+x[5]}h`}
