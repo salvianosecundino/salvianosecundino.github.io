@@ -2,27 +2,97 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Grade 2027/1 — BIA · BICH · BICTI</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bia:#b4467a;--bich:#2f7a5b;--bicti:#2d5fa8;--bg:#f7f6f2;--ink:#1d1d1b;--mut:#6b6a66;--line:#dcdad3}
-*{box-sizing:border-box}body{margin:0;font:14px/1.35 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:20px 24px 8px}h1{margin:0;font-size:20px}p.sub{margin:4px 0 0;color:var(--mut)}
+:root{--bia:#b56547;--bich:#5a7e56;--bicti:#627a8a;--bg:#f3efe7;--paper:#f3efe7;--ink:#1f1c18;--mut:#6f685e;--line:#e0dacb;--head:#f3efe7;--sep:#563123;--clima:#808b5f;--constr:#b08857;--dados:#877b99;--mob:#c4a967;--agua:#528898}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 24px 8px}h1{margin:0;font-size:22px;color:var(--ink);font-weight:500}p.sub{margin:4px 0 0;color:var(--mut)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;padding:8px 24px;align-items:center}
-.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:12px;height:12px;border-radius:3px}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper);display:inline-flex;align-items:center;gap:6px}.dot{width:12px;height:12px;border-radius:50%}
 .legend label{margin-left:12px;color:var(--mut)}
 .wrap{overflow-x:auto;padding:8px 24px 24px}
-table{border-collapse:collapse;min-width:1300px;width:100%;background:#fff}
+table{border-collapse:collapse;min-width:1300px;width:100%;background:var(--paper)}
 th,td{border:1px solid var(--line);vertical-align:top;padding:4px}
-th.day{background:#ecebe5;font-size:15px;padding:8px}th.sub{font-size:11px;font-weight:600;color:#fff;padding:3px}
-th.slot{background:#ecebe5;width:70px;font-size:12px;white-space:nowrap}
+th.day{background:var(--head);font-size:15px;padding:8px}th.sub{font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em;padding:3px}
+th.slot{background:var(--head);width:70px;font-size:12px;white-space:nowrap}
 td{width:1%}
-.c{border-radius:6px;padding:6px 7px;margin-bottom:4px;cursor:pointer;border:2px solid transparent;background:#fafaf8;transition:.1s}
+.c{border-radius:6px;padding:6px 7px;margin-bottom:4px;cursor:pointer;border:2px solid transparent;background:#fffdf9;transition:.1s}
 .c:hover{filter:brightness(.97)}
 .c .n{font-weight:600;font-size:12.5px}.c .m{font-size:11px;color:var(--mut);margin-top:2px}
 .c[data-k=BIA]{border-left:5px solid var(--bia)}.c[data-k=BICH]{border-left:5px solid var(--bich)}.c[data-k=BICTI]{border-left:5px solid var(--bicti)}
-.c.sel{background:#fff7d1;border-color:#d9a400}.c.conf{background:#ffe3e0;border-color:#d8432f}
+.c.sel{background:#f5ecd5;border-color:var(--mob)}.c.conf{background:#ffe3e0;border-color:#d8432f}
 .c.dim{opacity:.35}
-aside{margin:0 24px 32px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+aside{margin:0 24px 32px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
 aside h2{margin:0 0 8px;font-size:16px}aside li{margin:3px 0}.warn{color:#c0392b;font-weight:600}
-button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.ob{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.03em;background:#e3e6d6;color:#5a6440;border-radius:3px;padding:1px 4px;margin-top:3px}
+.ok{display:inline-block;font-size:9.5px;font-weight:700;background:#ddd;color:#555;border-radius:3px;padding:1px 4px;margin:3px 0 0 4px}
+.c.cursada{opacity:.45;text-decoration:line-through}
+.mx{margin:0 24px 24px}.mx h2{font-size:17px;margin:8px 0 4px}
+.mxT{min-width:1100px;font-size:12px}.mxT th.sem{background:var(--head);width:90px}
+.mxT td{text-align:center;padding:8px 6px;height:64px;width:auto}
+.mxT td.o{background:#e3e6d6;cursor:pointer}.mxT td.o:hover{filter:brightness(.95)}
+.mxT td.o.feito{background:#efebe4;color:#888;text-decoration:line-through}
+.mxT td.o b{font-weight:800}.mxT .cur{display:block;margin:3px auto 0;width:max-content;font-size:9.5px;font-weight:700;background:#f5ecd5;border:1px solid var(--mob);border-radius:3px;padding:0 4px}
+.mxT td.p{background:#f1e5d4;font-size:11px}.mxT td.e{background:#e7e3ec}
+.mxT .h{display:block;font-size:10.5px;color:#555;margin-top:4px;text-decoration:none}
+#doneL .chip{display:inline-flex;gap:6px;align-items:center;background:#fdfbf7;border:1px solid var(--line);border-radius:16px;padding:5px 10px;margin:3px;cursor:pointer}
+#doneL .chip:hover{background:#ffe3e0;border-color:#d8432f}#doneL .chip b{color:#c0392b}
+button{font:inherit;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+
+/* estilo tebas.arq.br */
+body{text-transform:lowercase;-webkit-font-smoothing:antialiased}
+h1{font-size:30px!important;font-weight:600!important;letter-spacing:-.025em}
+h2{font-weight:600;letter-spacing:-.02em}
+p.sub,.sub{color:var(--mut);font-size:14px}
+table,.mxT{background:transparent!important}
+th,td{border:0!important;border-bottom:1px solid var(--line)!important}
+th.day{font-size:17px!important;font-weight:600;letter-spacing:-.02em;text-align:left;padding:14px 6px!important}
+th.sub{background:transparent!important;font-weight:500;text-align:left}
+th.sub::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:currentColor}
+th.slot{background:transparent!important;color:var(--mut);font-weight:500;text-align:left}
+.c{background:transparent!important;border:0!important;border-left:0!important;border-radius:0;padding:8px 4px 8px 18px;position:relative;border-bottom:1px solid var(--line)!important;margin:0}
+.c::before{content:"";position:absolute;left:3px;top:13px;width:9px;height:9px;border-radius:50%}
+.c[data-k=BIA]::before{background:var(--bia)}.c[data-k=BICH]::before{background:var(--bich)}.c[data-k=BICTI]::before{background:var(--bicti)}
+.c .n{font-weight:600;font-size:13.5px;letter-spacing:-.015em;color:var(--ink)}
+.c.sel{box-shadow:inset 0 0 0 1.5px var(--sep);border-radius:10px}
+.c.conf{box-shadow:inset 0 0 0 1.5px #b3261e;border-radius:10px;background:#f6e3dd!important}
+.ob,.ok,.mxT .cur{background:transparent!important;border:1px solid var(--line)!important;color:var(--mut)!important;border-radius:999px!important;padding:1px 8px!important;font-weight:400!important;letter-spacing:0!important;font-size:10.5px!important}
+.mxT .cur{border-color:var(--sep)!important;color:var(--sep)!important}
+.legend span,button,#doneL .chip{background:transparent!important;border:1px solid var(--line)!important;border-radius:999px!important}
+button:hover,#doneL .chip:hover{border-color:var(--sep)!important;color:var(--sep)}
+aside{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:18px 0!important;margin:0 24px 24px!important}
+.mxT td{border-left:6px solid var(--bg)!important;border-right:6px solid var(--bg)!important;border-radius:0}
+.mxT td.o{background:#e5e4d3}.mxT td.p{background:#ecdfcc}.mxT td.e{background:#e6e1e4}
+.mxT th.sem{text-align:left;font-weight:600;letter-spacing:-.02em}
+#t{table-layout:fixed}
+#t td.d0,#t th.d0{border-left:2.5px solid #7a5235!important}
+#t td:empty{background:#faf8f3}
+#t td{background:var(--bg)}
+#t{min-width:2350px}
+#t td,#t th{overflow:hidden}
+.c .n,.c .m{overflow-wrap:anywhere;hyphens:auto}
+.c{padding-left:16px}
+.ob{background:#d6ebc4!important;border-color:#a9cf8c!important;color:#2e5a14!important}
+.mxT td.o{background:#d6ebc4!important;color:#22420f}
+.mxT td.o.feito{background:#ece8df!important;color:#999}
+.c.sel[data-k=BICTI]{background:#34495a!important}.c.sel[data-k=BICH]{background:#3c5a39!important}.c.sel[data-k=BIA]{background:#8a432b!important}
+.c.sel{box-shadow:none!important;border-radius:10px}
+.c.sel .n,.c.sel .m{color:#fff!important}.c.sel::before{background:#fff!important}
+.c.sel .ob{background:transparent!important;border-color:#cfe6bd!important;color:#cfe6bd!important}
+#t th.day,#t th.sub{text-align:center!important}
+.c.sel{padding:10px 10px 10px 26px!important}
+.c.sel::before{left:10px!important;top:15px!important}
+.c{background:#faf8f3!important;border-radius:10px!important;padding:10px 10px 10px 26px!important;border-bottom:0!important;margin:0 0 6px!important;transition:background .12s}
+.c::before{left:10px!important;top:15px!important}
+.c:hover{background:#efe9df!important;filter:none!important}
+.c.sel[data-k=BICTI]:hover{background:#2b3d4b!important}.c.sel[data-k=BICH]:hover{background:#334d30!important}.c.sel[data-k=BIA]:hover{background:#773923!important}
+.c.conf:hover{background:#f0d5cd!important}
+#t td{background:#faf8f3!important}
+.c:not(.sel){border:1px solid #d3c9b8!important}
+.c:not(.sel):hover{border-color:#b9ad98!important}
+.c.sel{border:1px solid transparent!important}
+.c .n,.c .m{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+.c .t{white-space:nowrap}
+#t{min-width:2900px!important}
+#t th.slot{text-align:center!important;vertical-align:middle!important}
 </style></head><body>
 <header><h1>Grade horária 2027/1 — BIA · BICH · BICTI</h1>
 <p class="sub">Clique numa disciplina para selecionar. Choques de horário ficam em vermelho. "1º"/"3º" = período da oferta. Horários sujeitos a alteração.</p></header>
@@ -32,9 +102,20 @@ button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid var(--li
 <span><i class="dot" style="background:var(--bicti)"></i>BICTI (Ciência, Tecnologia e Inovação)</span>
 <label><input type="checkbox" id="onlySel"> esmaecer não selecionadas</label>
 <button id="clr">Limpar seleção</button>
+<button id="exp">Exportar (.json)</button><button id="impB">Importar</button><input type=file id=imp accept=".json" hidden>
+<span id="sync" style="color:var(--mut);font-size:12px">salvando só neste navegador…</span>
 </div>
 <div class="wrap"><table id="t"></table></div>
 <aside><h2>Minhas escolhas</h2><div id="sum">Nenhuma disciplina selecionada.</div></aside>
+<section class="mx"><h2>Matriz sugerida — BICH em 3 anos</h2>
+<p class="sub">Em verde, as <b>disciplinas obrigatórias</b>. Elas também aparecem na grade acima com a etiqueta <span class="ob">OBRIGATÓRIA</span>. Em <b>negrito</b>, com a etiqueta CURSANDO, as que você selecionou na grade acima. Clique numa obrigatória para marcá-la como <b>já cursada</b>. Total: 210h de atividades complementares e 240h de atividades extensionistas.</p>
+<div class="wrap" style="padding:0"><table id="mx" class="mxT"></table></div>
+<p class="sub">T = Teórica · P = Prática · E = Estágio · Ex = Extensão</p></section>
+<section class="mx"><h2>Matriz sugerida — BICTI em 3 anos</h2>
+<p class="sub">Em verde, as disciplinas obrigatórias do BICTI. Também dá para marcá-las como já cursadas, mas na grade acima a etiqueta "obrigatória" continua valendo só para o BICH.</p>
+<div class="wrap" style="padding:0"><table id="mx2" class="mxT"></table></div>
+<p class="sub">T = Teórica · P = Prática · E = Estágio · Ex = Extensão · optativa: obrigatória do 2º ciclo (MaDE ou ACD) ou indicada como optativa no PPC do BICTI · eletiva: livre escolha</p></section>
+<aside id="done"><h2>Disciplinas já cursadas</h2><div id="doneL"></div></aside>
 <script>
 const D=[
 // BIA 1º
@@ -102,24 +183,24 @@ const K=["BIA","BICH","BICTI"],COL={BIA:"var(--bia)",BICH:"var(--bich)",BICTI:"v
 const SLOTS=[["Manhã","00:00","12:00"],["Tarde","12:00","19:00"],["19h–21h","19:00","21:00"],["21h–23h","21:00","23:00"]];
 const m=t=>{const[h,mm]=t.split(":");return +h*60+ +mm};
 const key=d=>d[0]+"|"+d[2]; // disciplina = curso+nome (horários múltiplos juntos)
-let sel=new Set();
+let sel=new Set();try{sel=new Set(JSON.parse(localStorage.getItem("grade_sel")||"[]"))}catch(e){}
 function slotOf(d){ // retorna índices de slot que a aula ocupa; aulas 19–23 vão num rowspan
   return SLOTS.map((s,i)=>m(d[4])<m(s[2])&&m(d[5])>m(s[1])?i:-1).filter(i=>i>=0)}
 function build(){
-  let h="<tr><th rowspan=2 class=slot></th>"+DAYS.map(d=>`<th class=day colspan=3>${DN[d]}</th>`).join("")+"</tr><tr>"+
-   DAYS.map(()=>K.map(k=>`<th class=sub style="background:${COL[k]}">${k}</th>`).join("")).join("")+"</tr>";
+  let h="<colgroup><col style=\"width:80px\">"+"<col>".repeat(DAYS.length*3)+"</colgroup><tr><th rowspan=2 class=slot></th>"+DAYS.map(d=>`<th class="day d0" colspan=3>${DN[d]}</th>`).join("")+"</tr><tr>"+
+   DAYS.map(()=>K.map(k=>`<th class="sub${k==="BIA"?" d0":""}" style="color:${COL[k]}">${k}</th>`).join("")).join("")+"</tr>";
   // rows: manhã, tarde, 19-21, 21-23 ; full 19-23 items render in 19-21 row with rowspan 2 when the cell has only full items
   for(let r=0;r<4;r++){
     if(r<2 && !D.some(d=>slotOf(d)[0]===r))continue;
     h+=`<tr><th class=slot>${SLOTS[r][0]}</th>`;
     for(const day of DAYS)for(const k of K){
       const items=D.filter(d=>d[3]===day&&d[0]===k);
-      if(r<2){h+="<td>"+items.filter(d=>slotOf(d)[0]===r).map(card).join("")+"</td>";continue}
+      if(r<2){h+=`<td${k==="BIA"?" class=d0":""}>`+items.filter(d=>slotOf(d)[0]===r).map(card).join("")+"</td>";continue}
       const ev=items.filter(d=>m(d[4])>=m("19:00"));
       const full=ev.filter(d=>d[4]==="19:00"&&d[5]==="23:00"),a=ev.filter(d=>d[5]==="21:00"),b=ev.filter(d=>d[4]==="21:00");
-      if(!a.length&&!b.length){ if(r===2)h+=`<td rowspan=2>${full.map(card).join("")}</td>`; }
-      else if(r===2)h+=`<td>${[...full,...a].map(card).join("")}</td>`;
-      else h+=`<td>${b.map(card).join("")}${full.length?'<div class=m style="font-size:11px;color:#888">↑ cont.</div>':""}</td>`;
+      if(!a.length&&!b.length){ if(r===2)h+=`<td rowspan=2${k==="BIA"?" class=d0":""}>${full.map(card).join("")}</td>`; }
+      else if(r===2)h+=`<td${k==="BIA"?" class=d0":""}>${[...full,...a].map(card).join("")}</td>`;
+      else h+=`<td${k==="BIA"?" class=d0":""}>${b.map(card).join("")}${full.length?'<div class=m style="font-size:11px;color:#888">↑ cont.</div>':""}</td>`;
     }
     h+="</tr>";
   }
@@ -127,13 +208,14 @@ function build(){
   document.querySelectorAll(".c").forEach(e=>e.onclick=()=>{const k=e.dataset.key;sel.has(k)?sel.delete(k):sel.add(k);refresh()});
   refresh();
 }
-function card(d){return `<div class=c data-k=${d[0]} data-key="${key(d)}"><div class=n>${d[2]}</div><div class=m>${d[1]} · ${d[4]}–${d[5]}<br>${d[6]}</div></div>`}
+function card(d){const o=OBN.has(norm(d[2])),f=feitas.has(norm(d[2]));
+ return `<div class="c${f?" cursada":""}" data-k=${d[0]} data-key="${key(d)}"><div class=n>${d[2]}</div><div class=m><span class=t>${d[1]} · ${d[4]}–${d[5]}</span><br>${d[6]}</div>${o?'<span class=ob>OBRIGATÓRIA</span>':""}${f?'<span class=ok>JÁ CURSADA</span>':""}</div>`}
 function conflicts(){
   const S=D.filter(d=>sel.has(key(d))),bad=new Set(),pairs=[];
   for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];
     if(key(a)!==key(b)&&a[3]===b[3]&&m(a[4])<m(b[5])&&m(b[4])<m(a[5])){bad.add(key(a));bad.add(key(b));pairs.push([a,b])}}
   return{bad,pairs}}
-function refresh(){
+function refresh(){try{localStorage.setItem("grade_sel",JSON.stringify([...sel]))}catch(e){}cloudSave();if(typeof MX!=="undefined")buildMx();
   const{bad,pairs}=conflicts(),dim=onlySel.checked;
   document.querySelectorAll(".c").forEach(e=>{const k=e.dataset.key;e.classList.toggle("sel",sel.has(k)&&!bad.has(k));e.classList.toggle("conf",bad.has(k));e.classList.toggle("dim",dim&&!sel.has(k))});
   if(!sel.size){sum.innerHTML="Nenhuma disciplina selecionada.";return}
@@ -142,5 +224,58 @@ function refresh(){
   sum.innerHTML=`<ul>${li}</ul><p><b>${seen.size}</b> disciplinas · <b>${tot}h</b> no semestre</p>`+
    (pairs.length?`<p class=warn>Choques: ${pairs.map(([a,b])=>`${a[2]} × ${b[2]} (${a[3]})`).join("; ")}</p>`:"");
 }
-onlySel.onchange=refresh;clr.onclick=()=>{sel.clear();refresh()};build();
+// ---- Matriz sugerida BICH (o=obrigatória, p=optativa, e=eletiva) [tipo, nome, T,P,E,Ex]
+const OPT=n=>["p","OPTATIVA<br><small>(obrigatória 2º ciclo ou prevista no PPC)</small>",...n],EL=n=>["e","ELETIVA",...n];
+const MX=[
+ [["o","Introdução do Bacharelado Interdisciplinar",15,15,0,0],["o","Direitos Humanos e Relações Étnico Raciais",10,10,0,10],["o","Meios de Expressão e Representação Visual",30,30,0,0],["o","Estado e Relações de Poder",15,15,0,0],["o","Fundamentos de Filosofia",30,0,0,0],["o","Inovação e Criatividade",30,30,0,0],["o","Meio Ambiente e Sociedade",15,15,0,0],["o","Comunicação e Linguagem",30,0,0,0]],
+ [["o","Fundamentos da Política",30,0,0,0],["o","Análise de dados em Sistemas de Informações Geográficos",15,15,0,0],["o","Introdução à Língua Brasileira de Sinais",15,15,0,0],["o","Ancestralidade e Cultura Brasileira",10,10,0,10],["o","Fundamentos éticos (Ética e Justiça)",30,0,0,0],["o","Formação Sócio Histórica do Brasil",30,0,0,0],["o","Estudos de gênero",30,0,0,0],OPT([60,0,0,0]),OPT([60,0,0,0])],
+ [["o","Patrimônio e Memória Sócio Cultural",20,0,0,10],["o","Políticas Sociais no Campo, na Cidade e na Floresta",40,0,0,20],["o","Fundamentos de Sociologia",30,0,0,0],["o","Práticas Integradoras em Humanidades",15,15,0,30],["o","Fundamentos de Estatística",30,0,0,0],OPT([30,0,0,0]),OPT([15,15,0,0]),OPT([15,15,0,0]),OPT([30,0,0,0])],
+ [["o","Gestão de Políticas e Projetos Sociais",30,0,0,0],["o","Práticas em Assistência Técnica em Habitação de Interesse Social (ATHIS)",10,10,0,10],OPT([10,10,0,10]),OPT([30,0,0,0]),OPT([15,15,0,0]),OPT([60,0,0,0]),OPT([60,0,0,0]),OPT([60,0,0,0]),EL([30,0,0,0])],
+ [["o","Metodologia Científica",30,0,0,0],["o","Sustentabilidade, Resiliência e Sociedade",15,15,0,0],OPT([60,0,0,0]),OPT([60,0,0,0]),OPT([60,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0]),EL([30,0,0,0])],
+ [["o","TCC (horário livre)",0,60,0,0],OPT([30,30,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0]),EL([30,0,0,0]),EL([60,0,0,0])]];
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\(.*?\)/g,"").replace(/\bdo\b|\bde\b|\bda\b/g,"").replace(/[^a-z]/g,"")}
+const MX2=[
+ [["o","Introdução do Bacharelado Interdisciplinar",15,15,0,0],["o","Fundamentos de Matemática",30,0,0,0],["o","Fundamentos de Física",30,0,0,0],["o","Design Thinking",20,30,0,10],["o","Biodiversidade: Interações entre organismos e ambiente",30,30,0,0],["o","Direitos Humanos e Relações Étnico Raciais",10,10,0,10],["o","Algoritmos e Programação",30,30,0,0]],
+ [["o","Introdução à Probabilidade e à Estatística",30,0,0,0],["o","Técnicas Básicas de Laboratório",0,60,0,0],["o","Cálculo I",60,0,0,0],["o","Fundamentos de Química",30,30,0,0],["o","Estudos de Gênero",30,0,0,0],["o","Introdução à Ciência de Dados e Informação",30,0,0,0],OPT([60,0,0,0]),OPT([30,0,0,0])],
+ [["o","Geometria Analítica",30,0,0,0],["o","Inteligência Artificial",30,30,0,0],["o","Fundamentos de Bioquímica e Biologia Molecular",30,0,0,0],["o","Fenômenos Mecânicos",30,0,0,0],["o","Inovação e Criatividade",30,30,0,0],OPT([60,0,0,0]),OPT([60,0,0,0]),OPT([30,0,0,0])],
+ [["o","Práticas Integradoras em Pesquisa e Inovação I",20,20,0,20],["o","Fenômenos Térmicos",30,0,0,0],["o","Introdução à Língua Brasileira de Sinais",15,15,0,0],["o","Práticas de Prototipagem",0,50,0,10],OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0])],
+ [["o","Metodologia de Pesquisa e Desenvolvimento Tecnológico (Pré-TCC)",15,15,0,0],["o","Práticas Integradoras em Pesquisa e Inovação II",0,30,0,30],["o","Fenômenos Eletromagnéticos",30,0,0,0],OPT([60,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0])],
+ [["o","TCC em BICTI",0,50,0,10],["o","Ciência, Tecnologia e Sociedade",30,0,0,0],OPT([60,0,0,0]),OPT([60,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),OPT([30,0,0,0]),EL([30,0,0,0]),EL([30,0,0,0])]];
+const OBN=new Set(MX.flat().filter(x=>x[0]==="o").map(x=>norm(x[1])));
+let feitas=new Set();try{feitas=new Set(JSON.parse(localStorage.getItem("bich_cursadas")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("bich_cursadas",JSON.stringify([...feitas]))}catch(e){}cloudSave()};
+const nomeDe={};[...MX2.flat(),...MX.flat()].forEach(x=>{if(x[0]==="o")nomeDe[norm(x[1])]=x[1]});
+function hrs(x){const p=[["T",x[2]],["P",x[3]],["E",x[4]],["Ex",x[5]]].filter(a=>a[1]).map(a=>a[0]+" "+a[1]);return p.join(" · ")+` = ${x[2]+x[3]+x[4]+x[5]}h`}
+function buildMx(){
+ const cur=new Set(D.filter(d=>sel.has(key(d))).map(d=>norm(d[2])));
+ const rmx=(T,M)=>{
+ T.innerHTML=M.map((row,i)=>`<tr><th class=sem>${i+1}º semestre</th>`+row.map(x=>{const n=norm(x[1]);
+  return `<td class="${x[0]}${feitas.has(n)?" feito":""}" ${x[0]==="o"?`data-n="${n}" title="Clique para marcar como já cursada"`:""}>${cur.has(n)?`<b>${x[1]}</b><span class=cur>CURSANDO</span>`:x[1]}<span class=h>${hrs(x)}</span></td>`}).join("")+
+  (row.length<9?"<td></td>".repeat(9-row.length):"")+"</tr>").join("");
+ T.querySelectorAll("td.o").forEach(td=>td.onclick=()=>{const n=td.dataset.n;feitas.has(n)?feitas.delete(n):feitas.add(n);rerender()});
+ };rmx(mx,MX);rmx(mx2,MX2);
+ const L=[...feitas].filter(n=>nomeDe[n]),nb=L.filter(n=>OBN.has(n)).length;
+ doneL.innerHTML=L.length?L.map(n=>`<span class=chip data-n="${n}" title="Clique para apagar">${nomeDe[n]} <b>✕</b></span>`).join("")+`<p class=sub style="margin-top:8px">${L.length} disciplinas cursadas · ${nb} de ${OBN.size} obrigatórias do BICH. Clique numa disciplina para apagá-la da lista.</p>`
+  :'<p class=sub>Nenhuma ainda. Clique numa disciplina verde da matriz para adicioná-la aqui.</p>';
+ doneL.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{feitas.delete(c.dataset.n);rerender()});
+}
+function rerender(){save();build();buildMx()}
+// ---- nuvem (conta Claude)
+let docRef=null,loaded=false,tmr=null,lastJSON="";
+function cloudSave(){if(!docRef||!loaded)return;clearTimeout(tmr);tmr=setTimeout(async()=>{
+ const st={sel:[...sel],feitas:[...feitas]},j=JSON.stringify(st);if(j===lastJSON)return;
+ try{sync.textContent="salvando…";await docRef.set(st);lastJSON=j;sync.textContent="✓ salvo na sua conta"}catch(e){sync.textContent="⚠ erro ao salvar na nuvem (salvo no navegador)"}},600)}
+(async()=>{try{const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+ if(!db||!user){sync.textContent="faça login no Claude para salvar na conta (salvando no navegador)";return}
+ const id=await user.id();docRef=db.collection("data/users/"+id).doc("grade");
+ const to=setTimeout(()=>{sync.textContent="⚠ nuvem não respondeu (salvando no navegador)"},10000);
+ const snap=await docRef.get();clearTimeout(to);const d=snap&&(snap.data?snap.data():snap);
+ if(d&&(d.sel||d.feitas)){sel=new Set(d.sel||[]);feitas=new Set(d.feitas||[]);lastJSON=JSON.stringify({sel:[...sel],feitas:[...feitas]})}
+ loaded=true;rerender();sync.textContent="✓ sincronizado com sua conta"}catch(e){sync.textContent="⚠ nuvem indisponível (salvando no navegador)"}})();
+// ---- exportar/importar (backup p/ GitHub)
+exp.onclick=async()=>{try{const dl=await claude.use("downloads");if(!dl){sync.textContent="exportação indisponível aqui";return}
+ await dl.save({filename:"grade-2027-1.json",data:JSON.stringify({sel:[...sel],feitas:[...feitas]},null,2)})}catch(e){sync.textContent="exportação cancelada"}};
+impB.onclick=()=>imp.click();
+imp.onchange=async()=>{try{const d=JSON.parse(await imp.files[0].text());sel=new Set(d.sel||[]);feitas=new Set(d.feitas||[]);rerender()}catch(e){sync.textContent="⚠ arquivo inválido"}imp.value=""};
+onlySel.onchange=refresh;clr.onclick=()=>{sel.clear();refresh()};build();buildMx();
 </script></body></html>
