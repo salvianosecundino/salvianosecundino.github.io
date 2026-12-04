@@ -24,6 +24,23 @@ h1 em{font-style:normal;color:var(--laranja)}
 .tela canvas{position:absolute;left:0;top:0}
 #px{image-rendering:pixelated;image-rendering:crisp-edges}
 #ov{cursor:pointer}
+.joy{position:absolute;right:16px;bottom:16px;width:118px;height:118px;border-radius:50%;background:rgba(250,247,241,.55);border:1.5px solid rgba(92,47,32,.35);z-index:3;touch-action:none;cursor:grab}
+.joy::after{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed rgba(92,47,32,.25)}
+.joy .bola{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#C2603F;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);border:2px solid #FAF7F1;transition:transform .12s}
+.joy.ativo{cursor:grabbing;background:rgba(250,247,241,.75)}
+.joy.ativo .bola{transition:none}
+.acao{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:10px;min-width:170px;padding:8px 16px 8px 8px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;cursor:pointer;text-align:left;touch-action:manipulation}
+.acao canvas{position:static;flex:none;width:42px;height:48px;image-rendering:pixelated;background:#F6F1E8;border-radius:50%}
+.acao .rec{display:block;font-size:12px;opacity:.8;text-transform:lowercase}
+.acao .verbo{display:block;font-size:19px;font-weight:700;letter-spacing:.06em}
+.acao:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.acao:disabled{background:rgba(250,247,241,.85);color:var(--soft);border-color:var(--line);cursor:default}
+.acao:disabled canvas{opacity:.35}
+@media (max-width:560px){.tela{aspect-ratio:3/4;max-height:78vh}.joy{width:96px;height:96px}.joy::after{inset:20px}.joy .bola{width:40px;height:40px;margin:-20px 0 0 -20px}.acao{min-width:0;padding:6px 12px 6px 6px}.acao canvas{width:34px;height:38px}.acao .verbo{font-size:16px}.zoom{bottom:124px}}
+.zoom{position:absolute;right:14px;bottom:150px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(250,247,241,.92);color:var(--ink);font:600 20px/1 var(--sans);cursor:pointer}
+.zoom button:hover,.zoom button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.zoom button[aria-pressed=true]{border-color:var(--laranja);color:var(--laranja)}
 .painel{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:100px}
 .painel .quem{font-size:13px;font-weight:600;color:var(--laranja);text-transform:lowercase;margin-bottom:4px}
 .painel p{margin:0;font-size:17px;line-height:1.45;max-width:72ch}
@@ -39,6 +56,17 @@ details.caderno summary{cursor:pointer;color:var(--ink);font-weight:600;text-tra
 details.caderno h3{font-size:13px;color:var(--accent);text-transform:lowercase;margin:12px 0 4px}
 details.caderno ul{margin:0;padding-left:18px}
 details.caderno li b{color:var(--ink);font-weight:600}
+details.guia{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:15px;line-height:1.5;color:var(--muted)}
+details.guia summary{cursor:pointer;color:var(--ink);font-weight:600;text-transform:lowercase}
+details.guia ol{margin:10px 0 4px;padding-left:20px;max-width:80ch}
+details.guia ol li{margin:4px 0}
+details.guia b{color:var(--ink);font-weight:600}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
+.mat{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.mat canvas{width:56px;height:64px;image-rendering:pixelated;background:#F6F1E8;border-radius:8px}
+.mat h4{margin:0 0 2px;font-size:15px;color:var(--ink);font-weight:600;text-transform:lowercase}
+.mat .fase{font-size:12px;color:var(--laranja);font-weight:600;text-transform:lowercase}
+.mat p{margin:3px 0 0;font-size:14px;line-height:1.4}
 .rodape{margin-top:14px;font-size:13px;color:var(--soft);line-height:1.5}
 kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--paper);color:var(--muted)}
 </style>
@@ -55,18 +83,38 @@ kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;ba
     <span class="chip" id="cBag"></span>
     <span class="chip" id="cMapa"></span>
     <span class="chip" id="cFichas"></span>
+    <span class="chip" id="cGente"></span>
   </div>
   <div class="tela" id="tela">
     <canvas id="px" aria-hidden="true"></canvas>
+    <div class="zoom"><button type="button" id="zMais" aria-label="aproximar" aria-pressed="true">+</button><button type="button" id="zMenos" aria-label="afastar" aria-pressed="false">−</button></div>
+    <button type="button" class="acao" id="acao" disabled aria-live="polite"><canvas id="acaoIco" width="28" height="32" aria-hidden="true"></canvas><span><span class="rec" id="acaoRec">nada por perto</span><span class="verbo" id="acaoVerbo">COLETAR</span></span></button>
+    <div class="joy" id="joy" role="slider" aria-label="direção da Ayô: arraste a bolinha"><div class="bola" id="bola"></div></div>
     <canvas id="ov" role="img" aria-label="Território isométrico do quilombo, com mata, córrego, represa seca, ruínas e a cúpula Aurora ao sul"></canvas>
   </div>
   <div class="painel" id="painel" aria-live="polite"></div>
+  <details class="guia" id="guia" open>
+    <summary>como jogar e onde achar os materiais</summary>
+    <ol>
+      <li><b>Andar:</b> arraste a <b>bolinha laranja</b>, no canto inferior direito da tela, na direção para onde a Ayô deve ir; ela segue enquanto você segura. Também dá para tocar ou clicar no chão, ou usar as setas e WASD no teclado. O chão quadriculado e claro é território que a Ayô ainda não mapeou; ao chegar perto, ele ganha cor.</li>
+      <li><b>Seta laranja:</b> leva ao próximo objetivo. Na primeira vez que a obra pedir um material novo, ela leva até o exemplar mais próximo dele. Depois disso, você já sabe reconhecer e procura sozinho.</li>
+      <li><b>Coletar:</b> quando a Ayô para sobre um recurso, o <b>botão do canto inferior esquerdo</b> mostra o desenho e o nome dele. Aperte <b>COLETAR</b> para guardar uma unidade na mochila. Você também pode tocar direto no recurso, ou apertar E ou espaço. A mochila leva 8 itens, e o que foi coletado volta a crescer depois de uns 40 segundos.</li>
+      <li><b>Entregar:</b> leve tudo ao canteiro (o contorno tracejado laranja no quilombo). Perto dele, o mesmo botão vira <b>ENTREGAR</b>. O canteiro guarda o que sobrar para as próximas partes. Perto de uma pessoa, o botão vira <b>CONVERSAR</b>.</li>
+      <li><b>Construir:</b> com o material completo, Tebas pergunta como fazer cada parte. A escolha conta, mas você só descobre na tempestade.</li>
+      <li><b>Tempestade:</b> o que foi mal feito cai, e a partir dali é preciso coletar e construir de novo. Se tudo resistir, a história avança e o quilombo muda.</li>
+      <li><b>Barreiras:</b> o território é grande, mas abre aos poucos. O rio Turvo, a oeste, ganha ponte depois da <b>maloca</b>. A barreira sanitária, a leste, desliga depois da <b>taipa</b>. O portão da Aurora, ao sul, abre depois da <b>casa de morada inteira</b>. Se a Ayô não consegue ir a um lugar, o painel explica por quê.</li>
+      <li><b>Pessoas:</b> em cada região há gente para conhecer, como a Vó Nena, o Mestre Zé da olaria, Dandara, Raíssa e Seu Kaito. Toque nelas para conversar.</li>
+      <li><b>Dicas:</b> converse com Tebas para ouvir onde está cada material. O minimapa, no canto superior direito, mostra o que já foi explorado e as barreiras. Os botões + e − aproximam e afastam a câmera.</li>
+    </ol>
+    <div class="mats" id="mats"></div>
+  </details>
   <details class="caderno" id="caderno">
     <summary>caderno da ayô</summary>
     <h3>lugares mapeados</h3><ul id="lLugares"><li>nenhum ainda</li></ul>
     <h3>fichas de estudo</h3><ul id="lFichas"><li>nenhuma ainda</li></ul>
+    <h3>pessoas</h3><ul id="lGente"><li>ninguém ainda</li></ul>
   </details>
-  <p class="rodape">Toque ou clique para andar. Toque num recurso para coletar e no canteiro para entregar e construir. No teclado: <kbd>setas</kbd> ou <kbd>WASD</kbd> para andar e <kbd>E</kbd> ou <kbd>espaço</kbd> para interagir. Base histórica: dossiê <i>Arquitetura vernacular no mundo e no Brasil</i> (UFSCar, 2026). Personagens e mundo: roteiro <i>Terra Crua 2084</i>.</p>
+  <p class="rodape">Controles: arraste a bolinha laranja (canto inferior direito) para andar e aperte o botão COLETAR (canto inferior esquerdo) quando a Ayô estiver sobre um recurso. No computador também valem as setas ou WASD, a tecla <kbd>E</kbd> ou <kbd>espaço</kbd> para coletar, entregar e conversar, e <kbd>+</kbd> e <kbd>−</kbd> (ou a roda do mouse) para o zoom. Base histórica: dossiê <i>Arquitetura vernacular no mundo e no Brasil</i> (UFSCar, 2026). Personagens e mundo: roteiro <i>Terra Crua 2084</i>.</p>
 </div>
 <script>
 (function(){
@@ -75,10 +123,10 @@ kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;ba
 /* ================= tela e escala ================= */
 var tela=document.getElementById('tela'),cvP=document.getElementById('px'),cvO=document.getElementById('ov');
 var g=cvP.getContext('2d'),o=cvO.getContext('2d');
-var W=300,H=190,S=3,DPR=1,K=3;
+var W=300,H=190,S=3,DPR=1,K=3,ZOOM=2;
 function resize(){
   var cw=tela.clientWidth,ch=tela.clientHeight;
-  S=Math.max(2,Math.round(cw/360));
+  S=ZOOM===2?Math.max(3,Math.round(cw/190)):Math.max(2,Math.round(cw/360));
   W=Math.ceil(cw/S);H=Math.ceil(ch/S);
   cvP.width=W;cvP.height=H;cvP.style.width=(W*S)+'px';cvP.style.height=(H*S)+'px';
   DPR=Math.min(window.devicePixelRatio||1,2);K=S*DPR;
@@ -86,6 +134,10 @@ function resize(){
   g.imageSmoothingEnabled=false;
 }
 resize();window.addEventListener('resize',resize);
+function setZoom(z){ZOOM=z;resize();document.getElementById('zMais').setAttribute('aria-pressed',z===2);document.getElementById('zMenos').setAttribute('aria-pressed',z===1);}
+document.getElementById('zMais').addEventListener('click',function(){setZoom(2);});
+document.getElementById('zMenos').addEventListener('click',function(){setZoom(1);});
+cvO.addEventListener('wheel',function(e){e.preventDefault();setZoom(e.deltaY>0?1:2);},{passive:false});
 
 /* ================= aleatório e ruído ================= */
 function hsh(x,y){var h=(Math.imul(x|0,374761393)+Math.imul(y|0,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296;}
@@ -95,102 +147,138 @@ function fbm(x,y){return vn(x,y)*.6+vn(x*2.1+7,y*2.1+3)*.3+vn(x*4.3+11,y*4.3+5)*
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function lerp(a,b,t){return a+(b-a)*t;}
 
-/* ================= mapa ================= */
-var MW=64,MH=64,WALLY=MH-5;
-var GR=0,MA=1,TE=2,AG=3,BA=4,ES=5,RU=6,MR=7,TR=8,PO=9,BL=10,GA=11;
-var T=new Uint8Array(MW*MH),SEEN=new Uint8Array(MW*MH),BLK=new Uint8Array(MW*MH),VAR=new Uint8Array(MW*MH);
+/* ================= mapa (400 x 400, quatro regiões) ================= */
+var MW=400,MH=400,WALLY=330,FENCEX=292;
+var GR=0,MA=1,TE=2,AG=3,BA=4,ES=5,RU=6,MR=7,TR=8,PO=9,BL=10,GA=11,FE=12,CQ=13;
+var T=new Uint8Array(MW*MH),SEEN=new Uint8Array(MW*MH),BLK=new Uint8Array(MW*MH),VAR=new Uint8Array(MW*MH),REG=new Uint8Array(MW*MH);
 function I(i,j){return j*MW+i;}
 function inb(i,j){return i>=0&&j>=0&&i<MW&&j<MH;}
 function ter(i,j){return inb(i,j)?T[I(i,j)]:BL;}
 function setT(i,j,t){if(inb(i,j))T[I(i,j)]=t;}
-function walk(i,j){if(!inb(i,j))return false;var t=T[I(i,j)];return t!==AG&&t!==BL&&t!==GA&&!BLK[I(i,j)];}
-var Q={x:32,y:32},NASC={x:19,y:10},REP={x:14,y:46};
-var SITE={A:{x:29.5,y:30.5,nome:'canteiro da maloca'},B:{x:35.5,y:34.5,nome:'canteiro da taipa'}};
-var HOUSES=[[34,28],[27,35],[37,31],[30,36],[26,30]];
-var OBJ=[],RUINS=[];
-
-function roadY(i){return 5+Math.round(1.6*Math.sin(i/8));}
+function walk(i,j){if(!inb(i,j))return false;var k=I(i,j),t=T[k];return t!==AG&&t!==BL&&!BLK[k];}
+var Q={x:205,y:165},OLHO={x:178,y:48},REP={x:160,y:258},LAGO={x:50,y:58},CUP={x:200,y:374},OLARIA={x:92,y:148};
+var SITE={A:{x:Q.x-2.5,y:Q.y-1.5,nome:'canteiro da maloca'},B:{x:Q.x+3.5,y:Q.y+2.5,nome:'canteiro da taipa'},C:{x:Q.x+.5,y:Q.y+7.5,nome:'canteiro da morada'}};
+var HOUSES=[[2,-4],[-5,3],[5,-1],[-2,4],[-6,-2]].map(function(h){return [Q.x+h[0],Q.y+h[1]];});
+var OBJ=[],BRIDGES=[],FENCE=[],GATE=[];
+function roadY(i){return 118+Math.round(5*Math.sin(i/25));}
+function railY(i){return 80+Math.round(3*Math.sin(i/30));}
+function riverX(j){return 118+Math.round(6*Math.sin(j/30));}
+function regiao(i,j){if(j>WALLY)return 3;if(i<=riverX(j)+2)return 1;if(i>=FENCEX)return 2;return 0;}
+var RKEY=['C','W','E','S'],RNOME=['centro','margem oeste','leste','dentro da aurora'];
 function setRoad(i,j){var t=ter(i,j);if(t===AG)setT(i,j,PO);else if(t!==TE&&t!==BL)setT(i,j,ES);}
 function trail(a,b){
   var n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2),px=-1,py=-1;
-  for(var k=0;k<=n;k++){var u=k/n,x=lerp(a.x,b.x,u),y=lerp(a.y,b.y,u),j=(fbm(x/5+30,y/5+30)-.5)*3.2;
-    var nx=-(b.y-a.y),ny=b.x-a.x,l=Math.hypot(nx,ny)||1;x+=nx/l*j;y+=ny/l*j;
+  for(var k=0;k<=n;k++){var u=k/n,x=lerp(a.x,b.x,u),y=lerp(a.y,b.y,u),j=(fbm(x/9+30,y/9+30)-.5)*8;
+    var nx=-(b.y-a.y),ny=b.x-a.x,l=Math.hypot(nx,ny)||1;x+=nx/l*j*Math.sin(u*Math.PI);y+=ny/l*j*Math.sin(u*Math.PI);
     var i0=Math.floor(x),j0=Math.floor(y);if(i0===px&&j0===py)continue;px=i0;py=j0;
-    var t=ter(i0,j0);if(t===AG)setT(i0,j0,PO);else if(t===GR||t===MA||t===MR)setT(i0,j0,TR);}
+    var t=ter(i0,j0);if(t===AG)setT(i0,j0,PO);else if(t===GR||t===MA||t===MR||t===CQ)setT(i0,j0,TR);}
 }
+var MATAS=[[160,92,16,.42],[240,100,12,.3],[238,232,10,.3],[150,300,10,.25],[272,292,8,.2],[186,60,8,.25],[60,110,48,.5],[30,240,14,.32],[96,62,10,.26],[340,150,8,.15],[380,300,10,.18],[372,96,7,.2]];
+function predioAt(bx,by,w,d,h,extra){
+  for(var jj=by;jj<by+d;jj++)for(var ii=bx;ii<bx+w;ii++){if(!inb(ii,jj))return;if(BLK[I(ii,jj)]||T[I(ii,jj)]===AG||T[I(ii,jj)]===ES||T[I(ii,jj)]===FE)return;}
+  for(jj=by;jj<by+d;jj++)for(ii=bx;ii<bx+w;ii++){setT(ii,jj,RU);BLK[I(ii,jj)]=1;}
+  var o2={x0:bx,y0:by,w:w,d:d,h:h,burn:hsh(bx,by+9)<.5,x:bx+w/2,y:by+d/2,type:'predio',land:1};for(var k in extra)o2[k]=extra[k];OBJ.push(o2);
+}
+function plot(x0,y0,x1,y1){for(var j=y0;j<=y1;j++)for(var i=x0;i<=x1;i++){setT(i,j,TR);if((i+j)%2===0)OBJ.push({type:'deco',d:'roca',x:i+.5,y:j+.5,v:(i*7+j)%3,keep:1});}}
 function gen(){
-  var i,j,k;
+  var i,j,k,m;
   for(j=0;j<MH;j++)for(i=0;i<MW;i++){
-    k=I(i,j);var t=GR,dq=Math.hypot(i-Q.x,j-Q.y);
-    var bias=.38*Math.max(0,1-Math.hypot(i-19,j-15)/15)+.22*Math.max(0,1-Math.hypot(i-41,j-21)/7)+.18*Math.max(0,1-Math.hypot(i-22,j-34)/5);
-    if(fbm(i/6,j/6)+bias>.66&&dq>8)t=MA;
-    if(dq<6.2+fbm(i/2+9,j/2+9)*1.6)t=TE;
+    k=I(i,j);REG[k]=regiao(i,j);var t=GR,dq=Math.hypot(i-Q.x,j-Q.y),bias=0;
+    for(m=0;m<MATAS.length;m++){var M=MATAS[m],dd=Math.hypot(i-M[0],j-M[1]);if(dd<M[2])bias+=M[3]*(1-dd/M[2]);}
+    if(fbm(i/7,j/7)+bias>.68&&dq>10)t=MA;
+    if(i>FENCEX+3&&j>5&&j<70&&fbm(i/7+60,j/7)>.4)t=CQ;
+    if(dq<6.2+fbm(i/2+9,j/2+9)*1.6||Math.hypot(i-SITE.C.x,j-SITE.C.y)<2.6)t=TE;
     T[k]=t;VAR[k]=(hsh(i*3,j*5)*4)|0;
   }
-  for(j=0;j<MH;j++)for(i=0;i<MW;i++){
-    var e=Math.pow((i-REP.x)/9.5,2)+Math.pow((j-REP.y)/7,2);
-    if(e<1)setT(i,j,BA);
-    if(Math.pow((i-REP.x+1)/2.6,2)+Math.pow((j-REP.y-.5)/1.8,2)<1)setT(i,j,AG);
-  }
-  for(j=27;j<WALLY-1;j++)for(i=45;i<MW;i++)if(fbm(i/4+20,j/4)>.3)setT(i,j,RU);
-  for(j=NASC.y;j<=REP.y;j++){var x=NASC.x+3*Math.sin((j-NASC.y)/5.2)-(j-NASC.y)*.13,x0=Math.round(x);setT(x0,j,AG);if(j%3!==0)setT(x0+1,j,AG);}
-  for(j=NASC.y-2;j<=NASC.y+2;j++)for(i=NASC.x-2;i<=NASC.x+2;i++)if(Math.hypot(i-NASC.x,j-NASC.y)<1.8)setT(i,j,AG);
-  for(i=0;i<MW;i++){var yc=roadY(i);setRoad(i,yc);setRoad(i,yc+1);}
-  for(j=roadY(50)+2;j<WALLY;j++){setRoad(50,j);setRoad(51,j);}
-  trail(Q,{x:38,y:8});trail(Q,{x:11,y:24});trail(Q,{x:19,y:41});trail(Q,{x:48,y:37});trail({x:24,y:25},{x:21,y:12});
+  for(j=REP.y-15;j<=REP.y+15;j++)for(i=REP.x-21;i<=REP.x+21;i++){
+    if(Math.pow((i-REP.x)/20,2)+Math.pow((j-REP.y)/14,2)<1)setT(i,j,BA);
+    if(Math.pow((i-REP.x+1)/5,2)+Math.pow((j-REP.y-.5)/3.5,2)<1)setT(i,j,AG);}
+  for(j=OLARIA.y-6;j<=OLARIA.y+6;j++)for(i=OLARIA.x-6;i<=OLARIA.x+6;i++)if(Math.hypot(i-OLARIA.x,j-OLARIA.y)<4.5+fbm(i/2,j/2)*1.5)setT(i,j,BA);
+  for(j=120;j<WALLY-1;j++)for(i=FENCEX+3;i<MW;i++)if(fbm(i/5+20,j/5)>.3)setT(i,j,RU);
+  for(j=185;j<=236;j++)for(i=244;i<=286;i++)if(fbm(i/4+5,j/4)>.35)setT(i,j,RU);
+  /* córrego do olho d'água até a represa */
+  for(j=OLHO.y;j<=REP.y;j++){var x=OLHO.x+6*Math.sin((j-OLHO.y)/14)-(j-OLHO.y)*.085,x0=Math.round(x);setT(x0,j,AG);if(j%3!==0)setT(x0+1,j,AG);}
+  for(j=OLHO.y-3;j<=OLHO.y+3;j++)for(i=OLHO.x-3;i<=OLHO.x+3;i++)if(Math.hypot(i-OLHO.x,j-OLHO.y)<2.3)setT(i,j,AG);
+  /* lagoa da nascente e o córrego até o rio */
+  for(j=LAGO.y-8;j<=LAGO.y+8;j++)for(i=LAGO.x-8;i<=LAGO.x+8;i++)if(Math.hypot(i-LAGO.x,(j-LAGO.y)*1.2)<5.5+fbm(i/3,j/3)*2)setT(i,j,AG);
+  (function(){var a={x:LAGO.x+5,y:LAGO.y+4},b={x:riverX(112)-2,y:112},n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*2);
+    for(var s=0;s<=n;s++){var u=s/n,x=lerp(a.x,b.x,u)+4*Math.sin(u*9),y=lerp(a.y,b.y,u);setT(Math.round(x),Math.round(y),AG);setT(Math.round(x)+1,Math.round(y),AG);}})();
+  /* rodovia, ferrovia e avenida */
+  for(i=0;i<MW;i++){var yc=roadY(i);setRoad(i,yc);setRoad(i,yc+1);var yr=railY(i),tr=ter(i,yr);if(tr===AG)setT(i,yr,PO);else if(tr!==ES)setT(i,yr,FE);}
+  for(j=roadY(340)+2;j<WALLY;j++){setRoad(340,j);setRoad(341,j);}
+  /* barreira 1: o rio Turvo (as pontes caíram) */
+  for(j=0;j<WALLY;j++){var rx=riverX(j);for(i=rx-2;i<=rx+2;i++)setT(i,j,AG);}
+  [function(i){return roadY(i);},function(i){return roadY(i)+1;},function(i){return railY(i);},function(){return Q.y;}].forEach(function(f){
+    for(var ii=104;ii<=132;ii++){var jj=f(ii);if(T[I(ii,jj)]===AG&&Math.abs(ii-riverX(jj))<=2)BRIDGES.push([ii,jj]);}});
+  /* barreira 2: a cerca sanitária da Aurora */
+  for(j=0;j<WALLY;j++){k=I(FENCEX,j);if(T[k]===AG)T[k]=PO;BLK[k]=1;FENCE.push(k);OBJ.push({type:'cerca',x:FENCEX+.5,y:j+.5,land:1});}
+  /* barreira 3: o muro da Aurora e seu portão */
+  for(i=0;i<MW;i++){setT(i,WALLY,RU);BLK[I(i,WALLY)]=1;var gt=i>=196&&i<=204;if(gt)GATE.push(I(i,WALLY));
+    OBJ.push({type:'aurmuro',x:i+.5,y:WALLY+.5,land:1,p:i%4===1,gate:gt});for(j=WALLY+1;j<MH;j++)setT(i,j,GA);}
+  for(j=CUP.y-8;j<=CUP.y+8;j++)for(i=CUP.x-9;i<=CUP.x+9;i++)if(inb(i,j)&&Math.hypot(i-CUP.x,j-CUP.y)<7.5)BLK[I(i,j)]=1;
+  OBJ.push({type:'cupula',x:CUP.x,y:CUP.y,land:1,always:1});
+  /* trilhas */
+  trail(Q,{x:210,y:roadY(210)+2});trail(Q,{x:OLHO.x+2,y:OLHO.y+5});trail(Q,{x:REP.x+6,y:REP.y-12});trail(Q,{x:258,y:204});
+  trail(Q,{x:riverX(Q.y)+3,y:Q.y});trail(Q,{x:FENCEX-1,y:Q.y});trail(Q,{x:200,y:WALLY-1});
+  var wq={x:riverX(Q.y)-3,y:Q.y};trail(wq,{x:OLARIA.x+3,y:OLARIA.y+3});trail(wq,{x:LAGO.x+8,y:LAGO.y+9});trail(wq,{x:40,y:200});trail(wq,{x:47,y:277});trail(wq,{x:92,y:232});
+  var eq={x:FENCEX+1,y:Q.y};trail(eq,{x:330,y:railY(330)+2});trail(eq,{x:350,y:250});trail(eq,{x:352,y:112});trail(eq,{x:328,y:212});
+  trail({x:200,y:WALLY+1},{x:200,y:CUP.y-9});
   var marg=[];
   for(j=0;j<MH;j++)for(i=0;i<MW;i++){var t2=T[I(i,j)];if(t2!==GR&&t2!==MA)continue;
     if(ter(i+1,j)===AG||ter(i-1,j)===AG||ter(i,j+1)===AG||ter(i,j-1)===AG)marg.push([i,j]);}
-  marg.forEach(function(m){setT(m[0],m[1],MR);});
-  /* antigo IPA: muro baixo arruinado */
-  for(j=22;j<=30;j++)for(i=3;i<=10;i++){
-    var per=(i===3||i===10||j===22||j===30),gate=(j===30&&(i===6||i===7))||(i===10&&j===25)||(i===3&&j===27);
+  marg.forEach(function(mm){setT(mm[0],mm[1],MR);});
+  /* antigo IPA */
+  for(j=185;j<=199;j++)for(i=30;i<=46;i++){
+    var per=(i===30||i===46||j===185||j===199),gate=(j===199&&(i===38||i===39))||(i===46&&j===191)||(i===30&&j===194)||(j===185&&i===41);
     if(per&&!gate){setT(i,j,RU);BLK[I(i,j)]=1;OBJ.push({type:'muro',x:i+.5,y:j+.5,h:6+((hsh(i,j)*8)|0),land:1});}
-    else if(!per&&hsh(i+50,j)<.55)setT(i,j,RU);
-  }
-  BLK[I(3,22)]=1;OBJ.push({type:'torre',x:3.5,y:22.5,land:1});
-  /* muro e gramado da Aurora */
-  for(i=0;i<MW;i++){setT(i,WALLY,RU);BLK[I(i,WALLY)]=1;OBJ.push({type:'aurmuro',x:i+.5,y:WALLY+.5,land:1,p:i%4===1});
-    for(j=WALLY+1;j<MH;j++)setT(i,j,GA);}
-  OBJ.push({type:'cupula',x:MW*.52,y:MH+3,land:1,always:1});
-  /* centro morto: prédios */
-  [45,53,57].forEach(function(bx,ix){[28,33,38,43,48].forEach(function(by,iy){
-    if(by>=WALLY-3||hsh(bx,by)>.82)return;
-    var w=2+((hsh(bx+1,by)*2)|0),d=2+((hsh(bx,by+1)*2)|0);if(bx===45)w=Math.min(w,3);
-    if(bx+w>MW-1)w=MW-1-bx;
-    var h=22+((hsh(bx+3,by+7)*50)|0),r={x0:bx,y0:by,w:w,d:d,h:h,burn:hsh(bx,by+9)<.5,x:bx+w/2,y:by+d/2,type:'predio',land:1};
-    for(var jj=by;jj<by+d;jj++)for(var ii=bx;ii<bx+w;ii++){setT(ii,jj,RU);BLK[I(ii,jj)]=1;}
-    OBJ.push(r);});});
+    else if(!per&&hsh(i+50,j)<.5)setT(i,j,RU);}
+  BLK[I(30,185)]=1;OBJ.push({type:'torre',x:30.5,y:185.5,land:1});
+  /* galpões, posto, centro morto, estação, catedral, condomínio */
+  [248,256,264,272,280].forEach(function(bx){[188,196,204,212,220,228].forEach(function(by){if(hsh(bx,by)>.55)return;predioAt(bx,by,3+((hsh(bx+1,by)*3)|0),3+((hsh(bx,by+1)*2)|0),12+((hsh(bx+3,by)*14)|0),{galpao:1});});});
+  predioAt(250,roadY(250)+3,4,2,10,{galpao:1});
+  for(var bx=FENCEX+6;bx<392;bx+=8)for(var by=124;by<WALLY-6;by+=8){if(hsh(bx,by)>.75)continue;if(bx<344&&bx+4>338)continue;if(bx>322&&bx<338&&by>196&&by<214)continue;
+    predioAt(bx,by,2+((hsh(bx+1,by)*3)|0),2+((hsh(bx,by+1)*3)|0),22+((hsh(bx+3,by+7)*60)|0),{});}
+  predioAt(326,railY(328)-3,6,2,16,{galpao:1});
+  for(j=204;j<=208;j++)for(i=329;i<=333;i++){setT(i,j,RU);BLK[I(i,j)]=1;}OBJ.push({type:'catedral',x:331,y:206,land:1});
+  for(bx=122;bx<284;bx+=11)for(by=337;by<392;by+=13){if(Math.abs(bx+1.5-CUP.x)<17&&by>352)continue;if(Math.abs(bx+1.5-200)<7)continue;predioAt(bx,by,3,3,16,{condo:1});}
+  /* oeste: olaria, colmeias, roça */
+  BLK[I(OLARIA.x,OLARIA.y)]=1;OBJ.push({type:'forno',x:OLARIA.x+.5,y:OLARIA.y+.5});
+  for(i=0;i<4;i++)OBJ.push({type:'deco',d:'adobes',x:OLARIA.x+2.5+i*.9,y:OLARIA.y+2.5,v:i%3,keep:1});
+  for(i=0;i<5;i++)OBJ.push({type:'deco',d:'colmeia',x:87.5+i*1.6,y:233.5+(i%2),v:i%3,keep:1});
+  plot(40,282,47,288);OBJ.push({type:'casa',x:48.5,y:280.5,n:9});BLK[I(48,280)]=1;
+  plot(348,102,356,108);
   /* quilombo */
   HOUSES.forEach(function(h,n){BLK[I(h[0],h[1])]=1;OBJ.push({type:'casa',x:h[0]+.5,y:h[1]+.5,n:n});});
-  BLK[I(29,30)]=1;BLK[I(35,34)]=1;
-  OBJ.push({type:'obraA',x:SITE.A.x,y:SITE.A.y});
-  OBJ.push({type:'obraB',x:SITE.B.x,y:SITE.B.y});
-  OBJ.push({type:'cisterna',x:33.5,y:36.6,fin:1});
-  OBJ.push({type:'turbina',x:25.6,y:33.4,fin:1});
-  OBJ.push({type:'horta',x:31.5,y:27.2,fin:1});
+  ['A','B','C'].forEach(function(s){BLK[I(Math.floor(SITE[s].x),Math.floor(SITE[s].y))]=1;OBJ.push({type:'obra'+s,x:SITE[s].x,y:SITE[s].y});});
+  OBJ.push({type:'cisterna',x:Q.x+1.5,y:Q.y+4.6,fin:1});
+  OBJ.push({type:'turbina',x:Q.x-6.4,y:Q.y+1.4,fin:1});
+  OBJ.push({type:'horta',x:Q.x-.5,y:Q.y-4.8,fin:1});
   /* recursos e detalhes, alternados pelo território */
   for(j=0;j<MH;j++)for(i=0;i<MW;i++){
-    var t3=T[I(i,j)],r=hsh(i*7+1,j*13+5),dq2=Math.hypot(i-Q.x,j-Q.y);
-    if(BLK[I(i,j)]||t3===TR||t3===PO||t3===TE||t3===AG||t3===GA||dq2<7.5)continue;
-    var jx=(hsh(i,j+99)-.5)*.4,jy=(hsh(i+99,j)-.5)*.4,X=i+.5+jx,Y=j+.5+jy,kind=null,deco=null;
-    var campo=fbm(i/5+40,j/5+40);
+    k=I(i,j);var t3=T[k],r=hsh(i*7+1,j*13+5),dq2=Math.hypot(i-Q.x,j-Q.y);
+    if(BLK[k]||t3===TR||t3===PO||t3===TE||t3===AG||t3===GA||t3===FE||dq2<9.5)continue;
+    var jx=(hsh(i,j+99)-.5)*.4,jy=(hsh(i+99,j)-.5)*.4,X=i+.5+jx,Y=j+.5+jy,kind=null,deco=null,campo=fbm(i/6+40,j/6+40);
     if(t3===MA){if(r<.30)kind='madeira';else if(r<.40)kind='cipo';else if(r<.43)kind='palha';else if(r<.47)deco='samambaia';}
     else if(t3===MR){if(r<.20)kind='palha';else if(r<.28)kind='cipo';else if(r<.34)kind='terra';else if(r<.40)deco='junco';}
     else if(t3===GR){
-      if(campo>.55){if(r<.20)kind='palha';else if(r<.23)kind='madeira';else if(r<.25)deco='cupim';}
-      else{if(r<.035)kind='palha';else if(r<.06)kind='madeira';else if(r<.08)deco='cupim';else if(r<.09)deco='ipe';else if(r<.10)kind='pedra';else if(r<.13)deco='flor';}
-    }
-    else if(t3===BA){if(r<.17)kind='terra';else if(r<.19)deco='peixe';else if(r<.23)deco='junco';else if(r<.235)deco='barco';}
-    else if(t3===RU){if(r<.17)kind='pedra';else if(r<.22)deco='ar';}
-    else if(t3===ES){if(r<.05)deco='carro';else if(r<.07)kind='pedra';}
+      if(campo>.55){if(r<.18)kind='palha';else if(r<.21)kind='madeira';else if(r<.23)deco='cupim';}
+      else{if(r<.03)kind='palha';else if(r<.05)kind='madeira';else if(r<.07)deco='cupim';else if(r<.08)deco='ipe';else if(r<.09)kind='pedra';else if(r<.12)deco='flor';}}
+    else if(t3===CQ){if(r<.42)deco='cana';else if(r<.44)kind='pedra';}
+    else if(t3===BA){if(r<.15)kind='terra';else if(r<.17)deco='peixe';else if(r<.21)deco='junco';else if(r<.215)deco='barco';}
+    else if(t3===RU){if(r<.16)kind='pedra';else if(r<.21)deco='ar';}
+    else if(t3===ES){if(r<.05)deco='carro';else if(r<.08)kind='pedra';}
     if(kind)OBJ.push({type:'no',k:kind,x:X,y:Y,v:(hsh(i,j+7)*3)|0,taken:false,rt:0});
     else if(deco)OBJ.push({type:'deco',d:deco,x:X,y:Y,v:(hsh(i,j+7)*3)|0});
   }
-  OBJ.push({type:'deco',d:'placa',x:40.5,y:roadY(40)+2.4,v:0});
-  OBJ.push({type:'deco',d:'barco',x:REP.x+3.2,y:REP.y+1.5,v:1});
+  OBJ.push({type:'deco',d:'placa',x:232.5,y:roadY(232)+2.4,v:0});
+  OBJ.push({type:'deco',d:'barco',x:REP.x+6.2,y:REP.y+2.5,v:1});
 }
 gen();
+/* índice por blocos de 16 x 16, para o mapa grande rodar leve */
+var CH=16,NCX=Math.ceil(MW/CH),NCY=Math.ceil(MH/CH),CHUNK=[],NODES={},ALWAYS=[];
+OBJ.forEach(function(ob){if(ob.always){ALWAYS.push(ob);return;}var c=clamp(Math.floor(ob.x/CH),0,NCX-1)+clamp(Math.floor(ob.y/CH),0,NCY-1)*NCX;(CHUNK[c]||(CHUNK[c]=[])).push(ob);if(ob.type==='no')(NODES[ob.k]||(NODES[ob.k]=[])).push(ob);});
+function noChunk(i0,j0,i1,j1,fn){var c0=Math.max(0,Math.floor(i0/CH)),c1=Math.min(NCX-1,Math.floor(i1/CH)),r0=Math.max(0,Math.floor(j0/CH)),r1=Math.min(NCY-1,Math.floor(j1/CH));
+  for(var r=r0;r<=r1;r++)for(var c=c0;c<=c1;c++){var L=CHUNK[c+r*NCX];if(L)for(var n=0;n<L.length;n++)fn(L[n]);}}
 
 /* ================= projeção e câmera ================= */
 var cam={x:0,y:0};
@@ -221,6 +309,8 @@ TCOL[GA]=[['#97C774','#86BA63','#A9D488']];
 TCOL[AG]=[['#9DBABF','#86A7AE','#DCE9E7']];
 TCOL[PO]=[['#A98760','#8A6A4A','#C3A27A']];
 TCOL[BL]=TCOL[RU];
+TCOL[FE]=[['#BDB3A4','#A79D8E','#CBC2B5']];
+TCOL[CQ]=[['#9A9184','#857D72','#ADA497']];
 var TC={};
 function rowHW(r){return r<4?2+2*r:2+2*(7-r);}
 function mkTile(t,st,v,f){
@@ -234,6 +324,8 @@ function mkTile(t,st,v,f){
       else if(t===BA){col=n<.22?pal[2]:pal[0];var a=(cx+2*r+v*3)%8,b=(cx-2*r+64+v*5)%10;if((a===0||b===0)&&n>.2)col=pal[1];}
       else if(t===ES){col=n<.15?pal[1]:n>.9?pal[2]:pal[0];if((r===3||r===4)&&((cx+v*4)%8<3)&&v<2)col='#CFC39F';}
       else if(t===GA){col=((cx+2*r)%8<4)?pal[0]:pal[1];}
+      else if(t===FE){col=n<.2?pal[1]:pal[0];var u=cx-2*r;if((cx+2*r)%6<2&&Math.abs(u)<=7)col='#8A6A4A';if(u===-4||u===-3||u===4||u===5)col='#6E6258';}
+      else if(t===CQ){col=n<.2?pal[1]:n>.85?pal[2]:pal[0];if(n>.97)col='#3A3530';}
       else col=n<.14?pal[1]:n>.88?pal[2]:pal[0];
       x.fillStyle=col;x.fillRect(cx,r,1,1);
     }}
@@ -251,6 +343,26 @@ function tile(t,st,v,f){var key=t+'_'+st+'_'+v+'_'+f;return TC[key]||(TC[key]=mk
 /* ================= estado ================= */
 var NOME={madeira:'madeira',cipo:'cipó',palha:'palha',terra:'terra',agua:'água',pedra:'pedra'};
 var BAGMAX=8;
+var MAT={
+ madeira:{seta:'madeira · árvore',curto:'mata ao norte do quilombo e árvores soltas do cerrado',fase:'maloca, taipa e morada',
+  onde:'Madeira vem das árvores de copa redonda: há uma mata ao norte do quilombo, outras manchas ao redor e árvores soltas pelo cerrado. A mata grande, a oeste do rio Turvo, abre depois da maloca.',
+  como:'Toque na árvore. Ela vira toco e brota de novo (manejo com replantio).',usa:'Esteios e estrutura da maloca; taipais e beiral da taipa; esteios da morada.'},
+ cipo:{seta:'cipó · trepadeira',curto:'árvores com trepadeiras, nas matas e na beira do córrego',fase:'maloca e morada',
+  onde:'Cipó cresce em árvores menores com trepadeiras penduradas, dentro das matas e na beira do córrego.',
+  como:'Toque na árvore com as trepadeiras. O cipó cresce de novo.',usa:'Amarrar as varas da maloca e a trama do pau a pique, sem pregos.'},
+ palha:{seta:'palha · capim e buriti',curto:'capim dourado no cerrado e buritis na beira d’água',fase:'as três obras',
+  onde:'Palha vem das touceiras de capim dourado, espalhadas pelo cerrado, e dos buritis, as palmeiras da beira d’água.',
+  como:'Toque no capim ou no buriti. As folhas voltam a crescer.',usa:'Cobertura da maloca, beiral da taipa e telhado da morada.'},
+ pedra:{seta:'pedra · escombros',curto:'escombros dos galpões (leste do quilombo) e do posto da rodovia',fase:'taipa',
+  onde:'Pedra são os escombros cinzentos dos galpões abandonados, a leste do quilombo, e do posto da rodovia, ao norte. Atrás da barreira sanitária, o centro morto tem muito mais (abre depois da taipa).',
+  como:'Toque nos blocos cinza com ferro aparente. É reaproveitamento de entulho.',usa:'Alicerce da taipa, acima do nível do chão.'},
+ terra:{seta:'terra · barro',curto:'barro vermelho na represa seca (sudoeste) e nas margens',fase:'taipa e morada',
+  onde:'Terra boa de socar está nos montinhos de barro vermelho da represa seca, ao sudoeste do quilombo, e nas margens do córrego. Depois da maloca, a olaria do Mestre Zé, a oeste, também tem.',
+  como:'Toque no monte de barro. Ele volta a se formar com o tempo.',usa:'Parede de taipa de pilão e barreamento do pau a pique.'},
+ agua:{seta:'água · córrego',curto:'córrego do olho d’água (norte) e poça da represa',fase:'taipa e morada',
+  onde:'Água corre no córrego que desce do olho d’água, ao norte, até a represa seca. O rio Turvo, a oeste, também serve.',
+  como:'Toque na água: a Ayô vai até a margem e enche uma cabaça. A água não acaba.',usa:'Umedecer a terra no ponto certo para socar e barrear.'}
+};
 var OBRAS={
  A:{nome:'maloca',passos:[
   {nome:'esteios',custo:{madeira:3},q:'Os esteios vão sustentar a casa toda. Como firmar?',
@@ -271,38 +383,83 @@ var OBRAS={
    bom:'Camadas finas e bem socadas formaram uma parede densa, que guarda o frescor.',mau:'O barro mole encolheu ao secar e rachou, como o fundo da represa.'},
   {nome:'beiral',custo:{palha:3,madeira:2},q:'Falta proteger o topo da parede. Como cobrir?',
    ops:[{t:'Telhado com beiral largo, além da parede',ok:true},{t:'Telhado rente à parede, sem beiral',ok:false}],
-   bom:'O beiral largo afastou a chuva e a parede ficou seca.',mau:'Sem beiral, a chuva escorreu pela parede e lavou a terra.'}]}
+   bom:'O beiral largo afastou a chuva e a parede ficou seca.',mau:'Sem beiral, a chuva escorreu pela parede e lavou a terra.'}]},
+ C:{nome:'casa de morada inteira',passos:[
+  {nome:'esteios',custo:{madeira:4},q:'Como marcar a casa no lote?',
+   ops:[{t:'Frente de 40 palmos (8,8 m), porta no meio e esteios fincados',ok:true},{t:'Medir no olho, sem módulo nem esteios fincados',ok:false}],
+   bom:'No módulo de 40 palmos, com porta no meio, os esteios fincados alinharam a casa inteira.',mau:'Sem módulo, os vãos saíram tortos e o telhado não assentou.'},
+  {nome:'frontal',custo:{madeira:2,cipo:2,terra:3,agua:2},q:'O frontal fecha os vãos entre os esteios, sem carregar o telhado. Como barrear a trama?',
+   ops:[{t:'Duas pessoas jogam o barro ao mesmo tempo, uma de cada lado',ok:true},{t:'Uma pessoa só, barreando de um lado',ok:false}],
+   bom:'Apertado dos dois lados, o barro abraçou a trama de varas e não soltou.',mau:'Empurrado de um lado só, o barro atravessou a trama e caiu em placas.'},
+  {nome:'telhado',custo:{palha:4,madeira:2},q:'Falta o telhado de duas águas. Como montar?',
+   ops:[{t:'Cumeeira amarrada sobre os esteios e beiral dos dois lados',ok:true},{t:'Uma água só, virada para o vento',ok:false}],
+   bom:'Com cumeeira firme e beiral, a chuva escorreu pelos dois lados.',mau:'Virado para o vento, o telhado levantou na primeira rajada.'}]}
 };
+var FICHAS={A:'Maloca e oca · matriz indígena (Freitas, 2026)',B:'Taipa de pilão · saber africano na taipa paulista (Nóbrega de Jesus, 2020; Weimer, 2015)',C:'Casa de morada inteira · esteios fincados e lote de 40 palmos (Palazzo, 2025)'};
 var LUG=[
- {id:'rod',nome:'rodovia fervida',sub:'BR-153 · SP-310',x:44,y:5,txt:'Asfalto ondulado e carcaças cobertas de fuligem. Ayô caminha à noite e dorme sob viadutos de dia.'},
- {id:'kil',nome:'quilombo ufscar',sub:'são josé do rio preto · 2052',x:34,y:30,txt:'O campus virou resistência. Aqui se constrói com o chão.'},
- {id:'nas',nome:'mata e nascente',sub:'área de preservação',x:19,y:11,txt:'A única mata viva por quilômetros: sombra, água, cipó e madeira.'},
- {id:'rep',nome:'represa seca',sub:'seca desde 2039',x:14,y:45,txt:'A lama rachou em placas. Barro com argila demais encolhe ao secar e racha.'},
- {id:'cen',nome:'centro morto',sub:'vidro, concreto, silêncio',x:52,y:37,txt:'Prédios que dependiam de máquina viraram fornos quando a energia caiu. Os escombros servem de pedra para alicerce.'},
- {id:'ipa',nome:'antigo ipa',sub:'escola, prisão, roça',x:6.5,y:26,txt:'Já foi escola agrícola, depois prisão. Agora é roça e mata outra vez.'},
- {id:'aur',nome:'muro da aurora',sub:'código sanitário 2079',x:33,y:WALLY-1,txt:'A última cúpula acesa: muros de 6 m, gramado artificial e ar gelado para poucos.'}
+ {id:'rod',nome:'rodovia fervida',sub:'BR-153 · SP-310',x:240,y:roadY(240),txt:'Asfalto ondulado e carcaças cobertas de fuligem. Ayô caminha à noite e dorme sob viadutos de dia.'},
+ {id:'kil',nome:'quilombo ufscar',sub:'são josé do rio preto · 2052',x:Q.x+2,y:Q.y-2,txt:'O campus virou resistência. Aqui se constrói com o chão.'},
+ {id:'olh',nome:'olho d’água',sub:'nascente do córrego',x:OLHO.x,y:OLHO.y+2,txt:'Um fio de água limpa que desce até a represa. Bom para o barro da taipa.'},
+ {id:'rep',nome:'represa seca',sub:'seca desde 2039',x:REP.x,y:REP.y-2,txt:'A lama rachou em placas. Barro com argila demais encolhe ao secar e racha.'},
+ {id:'gal',nome:'galpões abandonados',sub:'antigo distrito industrial',x:265,y:206,txt:'Estruturas de aço e concreto caídas. O entulho vira pedra para alicerce.'},
+ {id:'pos',nome:'posto da rodovia',sub:'sem combustível desde 2041',x:252,y:roadY(252)+4,txt:'Bombas secas e carros parados. Há pedra solta entre os escombros.'},
+ {id:'rio',nome:'rio turvo',sub:'a ponte da rodovia caiu',x:riverX(Q.y)+3,y:Q.y,txt:'Largo e barrento demais para atravessar. Do outro lado, a mata grande.'},
+ {id:'bar',nome:'barreira sanitária',sub:'cerca de drones da aurora',x:FENCEX-2,y:Q.y,txt:'Lasers e drones separam o leste. Só abre quando o Fiscal-7 atestar uma casa de terra.'},
+ {id:'aur',nome:'muro da aurora',sub:'código sanitário 2079',x:200,y:WALLY-2,txt:'A última cúpula acesa: muros de 6 m, gramado artificial e ar gelado para poucos.'},
+ {id:'nas',nome:'nascente do rio preto',sub:'lagoa da mata grande',x:LAGO.x,y:LAGO.y+8,txt:'A água nasce entre buritis. Daqui desce o córrego que alimenta o rio Turvo.'},
+ {id:'mat',nome:'mata grande',sub:'área de preservação',x:72,y:112,txt:'A única mata viva por quilômetros: sombra, água, cipó e madeira.'},
+ {id:'ipa',nome:'antigo ipa',sub:'escola, prisão, roça',x:38,y:201,txt:'Já foi escola agrícola, depois prisão. Agora é roça e mata outra vez.'},
+ {id:'ola',nome:'olaria do mestre zé',sub:'adobe e barro',x:OLARIA.x+2,y:OLARIA.y+5,txt:'Fôrmas de madeira, palha picada e tijolos de terra secando ao sol.'},
+ {id:'roc',nome:'roça da vó nena',sub:'milho, feijão, mandioca',x:46,y:285,txt:'Uma roça em mutirão, plantada como faziam os mais velhos.'},
+ {id:'col',nome:'colmeias de dandara',sub:'abelhas sem ferrão',x:90,y:238,txt:'As abelhas voltaram com a mata. Onde tem flor, tem fruta.'},
+ {id:'est',nome:'estação araraquarense',sub:'trilhos de 1912',x:330,y:railY(330)+1,txt:'Os trilhos marcaram a era áurea da cidade. Enferrujados, hoje servem a Ayô como linha de navegação.'},
+ {id:'can',nome:'canavial queimado',sub:'cinzas doces · 2043–2047',x:345,y:38,txt:'Os canaviais secos queimaram por anos. A fuligem doce ainda gruda em tudo.'},
+ {id:'hor',nome:'horta do seu kaito',sub:'couve entre ruínas',x:352,y:110,txt:'Canteiros verdes no meio do concreto: sombra, água e paciência.'},
+ {id:'cen',nome:'centro morto',sub:'vidro, concreto, silêncio',x:360,y:260,txt:'Prédios que dependiam de máquina viraram fornos quando a energia caiu.'},
+ {id:'cat',nome:'catedral rachada',sub:'referência de navegação',x:331,y:211,txt:'A catedral ainda de pé, com a torre rachada. Ayô se orienta por ela.'},
+ {id:'den',nome:'dentro da aurora',sub:'gramado artificial',x:200,y:340,txt:'Gramado de plástico, casas brancas e ar parado. Sem energia, a cúpula virou estufa.'}
 ];
-var start={x:44.5,y:roadY(44)+2.5};
+var BARR=[
+ {k:'W',x:riverX(Q.y)+2.5,y:Q.y+1.5,nome:'rio turvo',trava:'abre depois da maloca',aberto:'ponte de bambu e cipó'},
+ {k:'E',x:FENCEX-.5,y:Q.y+1.5,nome:'barreira sanitária',trava:'abre depois da taipa',aberto:'barreira desligada'},
+ {k:'S',x:200,y:WALLY-.5,nome:'portão da aurora',trava:'abre depois da morada inteira',aberto:'portão aberto'}
+];
+var AVISO={
+ W:'O rio Turvo está largo e barrento demais, e a ponte da rodovia caiu. Depois da maloca, o mutirão ergue uma ponte de bambu e cipó.',
+ E:'A barreira sanitária da Aurora bloqueia o leste com lasers e drones. Ela só desliga quando o Fiscal-7 atestar uma casa de terra: termine a taipa.',
+ S:'O portão do muro da Aurora está fechado. Depois da casa de morada inteira, algo muda lá dentro.'
+};
+var GENTE=[
+ {id:'nena',nome:'vó nena',x:47.5,y:279.6,c:['#5F5B53','#7E4430','#93573F','#4A2E22','#EDE8DC',0],falas:['Sua avó Benedita passou por aqui, sabia? Socava taipa cantando.','Milho, feijão e abóbora na mesma cova: um protege o outro. Com casa é igual.','Quando o calor apertar, molhe o chão de terra. A casa toda respira.']},
+ {id:'ze',nome:'mestre zé',x:OLARIA.x+1.5,y:OLARIA.y+1.6,c:['#5F5B53','#C9B79A','#B3A385','#5C3A26','#3A3530',0],falas:['Adobe é tijolo de terra crua, moldado e seco ao ar, sem fogo.','A palha costura a massa: sem fibra, o tijolo racha na secagem.','Seque primeiro à sombra, depois ao sol, virando os blocos. Pressa racha tudo.']},
+ {id:'dandara',nome:'dandara',x:91.5,y:237.6,c:['#3A3530','#D9B45E','#C49A45','#3A2418','#1A1916',1],falas:['As abelhas voltaram quando a mata cresceu de novo.','Onde tem flor, tem abelha. Onde tem abelha, tem fruta. Onde tem fruta, tem gente.']},
+ {id:'raissa',nome:'raíssa',x:333.5,y:railY(333)+2.6,c:['#3A3530','#6F86A0','#5E7590','#8A5A3C','#1A1916',1],falas:['Eu montei a frota de fiscais da Aurora. O Fiscal-7 sempre foi o mais teimoso.','Os trilhos levam ao centro morto. Lá tem entulho para muitas casas.','Sem energia, a cúpula vira estufa. Eles sabem disso há anos.']},
+ {id:'kaito',nome:'seu kaito',x:355.5,y:108.6,c:['#5F5B53','#EEE6D6','#D8CFBF','#C99B7A','#8C867B',0],falas:['Minha família planta nesta cidade há quatro gerações.','No meio do concreto, a terra voltou a dar couve. Só precisava de sombra e água.']},
+ {id:'valeria',nome:'dra. valéria',x:200.5,y:342.6,c:['#E2DDD3','#F2EFE8','#DCD7CC','#C99B7A','#8C867B',0],falas:[]}
+];
+var start={x:240.5,y:roadY(240)+3.5};
 var st={
-  act:0,mode:'wait',bag:{},stock:{A:{},B:{}},steps:{A:[],B:[]},fail:{A:-1,B:-1},pop:{A:0,B:0},
-  fichas:[],places:[],stormT:0,stormSite:null,flash:0,finalT:0,auroraT:0,t:0,
+  act:0,mode:'wait',bag:{},stock:{A:{},B:{},C:{}},steps:{A:[],B:[],C:[]},fail:{A:-1,B:-1,C:-1},pop:{A:0,B:0,C:0},
+  fichas:[],places:[],met:[],found:{},guided:{},lastSay:-9,hintT:0,stormT:0,stormSite:null,flash:0,finalT:0,auroraT:0,t:0,
+  open:{C:1,W:0,E:0,S:0},opening:{W:0,E:0,S:0},goto:null,
   w:{green:3,greenT:3,haze:.3,hazeT:.3,night:0,nightT:0,dark:0,darkT:0,rain:0,rainT:0},
-  vill:false,fiscal:false,final:false,auroraOff:false,banner:null
+  vill:false,fiscal:false,final:false,auroraOff:false,banner:null,fim:false
 };
 var ayo={x:start.x,y:start.y,face:-1,walk:0,moving:false,path:null,cb:null,act:0};
-var tebas={type:'npc',who:'tebas',x:31.5,y:31.6,face:-1,fixed:1};
-var NPCS=[tebas];
+var tebas={type:'npc',who:'tebas',x:Q.x-.5,y:Q.y-.4,face:-1,fixed:1};
+var NPCS=[tebas].concat(GENTE.map(function(p){return {type:'npc',who:'gente',id:p.id,nome:p.nome,x:p.x,y:p.y,c:p.c,falas:p.falas,i:0,face:-1,fixed:1};}));
 var fiscal={x:start.x,y:start.y+12,on:false,blink:0};
-var PART=[],FLOAT=[],LIGHTS=[];
+var PART=[],FLOAT=[],LIGHTS=[],TAKEN=[];
 cam.x=wx(ayo.x,ayo.y);cam.y=wy(ayo.x,ayo.y)-10;
 
 /* ================= painel ================= */
 var painel=document.getElementById('painel');
 function say(quem,html,btns,block){
+  st.lastSay=st.t;
   var h=(quem?'<div class="quem">'+quem+'</div>':'')+html;painel.innerHTML=h;
   if(btns&&btns.length){var d=document.createElement('div');d.className='btns';
     btns.forEach(function(b,i){var e=document.createElement('button');e.type='button';e.className='btn'+(i===0&&!b.claro?' escuro':'');e.textContent=b.t;
-      e.addEventListener('click',function(){if(block)st.mode='play';b.fn();});d.appendChild(e);});
+      e.addEventListener('click',function(){if(block)st.mode='play';if(d.parentNode)d.parentNode.removeChild(d);e.blur();b.fn();});d.appendChild(e);});
     painel.appendChild(d);}
   if(block)st.mode='wait';
 }
@@ -313,7 +470,9 @@ function sum(a,b){var r={};for(var k in a)r[k]=(r[k]||0)+a[k];for(k in b)r[k]=(r
 function has(s,c){for(var k in c)if((s[k]||0)<c[k])return false;return true;}
 function miss(s,c){var m={};for(var k in c)m[k]=Math.max(0,c[k]-(s[k]||0));return m;}
 function floatTxt(x,y,t,c){FLOAT.push({x:x,y:y,t:t,c:c||'#5C2F20',a:0});}
-function siteAtivo(){return st.act===1?'A':st.act===2?'B':null;}
+function siteAtivo(){return st.act===1?'A':st.act===2?'B':st.act===3?'C':null;}
+function aberta(x,y){var i=clamp(Math.floor(x),0,MW-1),j=clamp(Math.floor(y),0,MH-1);return !!st.open[RKEY[REG[I(i,j)]]];}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 
 /* ================= história ================= */
 function intro(){
@@ -323,23 +482,26 @@ function intro(){
 function encontroTebas(){
   st.act=0.5;
   say('tebas',P_('Bebe devagar, menina. A terra não tem pressa, e você também não deveria ter.'),[{t:'Continuar',fn:function(){
-    say('tebas',P_('A chuva chega antes da noite. Vamos erguer uma maloca em três partes: esteios, estrutura e cobertura. Madeira e cipó estão na mata, a noroeste, depois do córrego. Palha está no capim dourado e nos buritis da beira d’água.'),
-      [{t:'Vamos',fn:function(){st.act=1;say('objetivo',P_('Colete os materiais e entregue no canteiro da maloca. A mochila leva '+BAGMAX+' itens.'));}}],true);
+    say('tebas',P_('O território é grande, mas não está todo aberto. A oeste corre o rio Turvo; a leste, a barreira sanitária da Aurora; ao sul, o muro. Cada casa que a gente erguer abre um caminho.'),[{t:'Continuar',fn:function(){
+      say('tebas',P_('A chuva chega antes da noite. Primeiro, uma maloca em três partes: esteios, estrutura e cobertura. Madeira e cipó estão na mata ao norte e nas árvores soltas. Palha, no capim dourado e nos buritis.'),
+        [{t:'Vamos',fn:function(){st.act=1;st.lastSay=-9;}}],true);}}],true);
   }}],true);
 }
 function dica(){
   if(st.act<1)return;
-  if(st.act===1)say('tebas',P_('Madeira e cipó: na mata do noroeste e nas árvores soltas do cerrado. Palha: no capim dourado e nos buritis. Terra, água e pedra ficam para a taipa.'));
-  else if(st.act===2)say('tebas',P_('Pedra: nos escombros do centro morto, a leste, ou no antigo IPA, a oeste. Terra: na represa seca, a sudoeste, ou nas margens do córrego. Água: no córrego e na nascente.'));
-  else say('tebas',P_('O mapa agora é seu, menina. Continue mapeando o território.'));
+  var lista=function(ks){return '<ul>'+ks.map(function(k){return '<li><b>'+NOME[k]+':</b> '+MAT[k].curto+'.</li>';}).join('')+'</ul>';};
+  if(st.act===1)say('tebas',P_('Onde achar o que a maloca pede:')+lista(['madeira','cipo','palha']));
+  else if(st.act===2)say('tebas',P_('Onde achar o que a taipa pede:')+lista(['pedra','terra','agua','madeira','palha']));
+  else if(st.act===3)say('tebas',P_('A morada pede madeira para os esteios, uma trama de varas e cipó barreada com terra e água, e palha para o telhado. A olaria do Mestre Zé, a oeste, também tem barro.')+lista(['madeira','cipo','terra','agua','palha']));
+  else say('tebas',P_('O mapa agora é seu, menina. A Aurora está aberta: vá ouvir o que a Dra. Valéria tem a dizer.'));
 }
 function entregar(site){
   var at=siteAtivo();
-  if(site!==at){say('tebas',P_(site==='B'?'Esse canteiro é da casa de taipa. Primeiro a maloca.':'A maloca já está de pé. Agora a taipa, no outro canteiro.'));return;}
+  if(site!==at){say('tebas',P_(at?'Esse canteiro é de outra obra. Agora é a vez do '+SITE[at].nome+'.':'As obras desta fase já estão de pé.'));return;}
   var n=bagN(),s=SITE[site];
   for(var k in st.bag){st.stock[site][k]=(st.stock[site][k]||0)+st.bag[k];}
   st.bag={};
-  if(n){var p=scr(s.x,s.y);floatTxt(wx(s.x,s.y),wy(s.x,s.y)-30,'entregue: '+n);}
+  if(n)floatTxt(wx(s.x,s.y),wy(s.x,s.y)-30,'entregue: '+n);
   passo(site);
 }
 function passo(site){
@@ -347,7 +509,7 @@ function passo(site){
   if(k>=3){promptStorm(site);return;}
   var p=ob.passos[k];
   if(has(st.stock[site],p.custo)){escolha(site,k);return;}
-  say('tebas',P_('Para '+(k===0?'os ':k===1&&site==='A'?'a ':'o ')+p.nome+' da '+ob.nome+' ainda faltam '+fmt(miss(st.stock[site],p.custo))+'.'));
+  say('tebas',P_('Para '+p.nome+' da '+ob.nome+' ainda faltam '+fmt(miss(st.stock[site],p.custo))+'.'));
 }
 function escolha(site,k){
   var p=OBRAS[site].passos[k],ops=p.ops.slice();if(hsh(k,st.t*10|0)<.5)ops.reverse();
@@ -362,9 +524,9 @@ function construir(site,k,ok){
   if(has(st.stock[site],nx.custo)){escolha(site,k+1);return;}
   say('tebas',P_(cap(p.nome)+' pronto. Agora '+nx.nome+': '+fmt(miss(st.stock[site],nx.custo))+'.'));
 }
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function promptStorm(site){
-  say('tebas',P_(site==='A'?'A maloca está de pé. Agora é com a chuva.':'A casa de taipa está de pé. Lá vem a enxurrada.'),[{t:'Esperar a tempestade',fn:function(){startStorm(site);}}],true);
+  var t={A:'A maloca está de pé. Agora é com a chuva.',B:'A casa de taipa está de pé. Lá vem a enxurrada.',C:'A morada inteira está de pé. Lá vem o vento.'}[site];
+  say('tebas',P_(t),[{t:'Esperar a tempestade',fn:function(){startStorm(site);}}],true);
 }
 function startStorm(site){
   st.mode='storm';st.stormT=0;st.stormSite=site;ayo.path=null;
@@ -376,52 +538,94 @@ function endStorm(){
   st.w.rainT=0;st.w.darkT=0;
   var li=ob.passos.map(function(p,k){
     var tx=f===-1||k<f?p.bom:k===f?p.mau:'Caiu junto com a parte de baixo.';
-    var lb=f===-1||k<f?'resistiu':'caiu';
-    return '<li><b>'+cap(p.nome)+': '+lb+'.</b> '+tx+'</li>';}).join('');
+    return '<li><b>'+cap(p.nome)+': '+(f===-1||k<f?'resistiu':'caiu')+'.</b> '+tx+'</li>';}).join('');
   if(f===-1){
-    var fi=site==='A'?'Maloca e oca · matriz indígena (Freitas, 2026)':'Taipa de pilão · saber africano na taipa paulista (Nóbrega de Jesus, 2020; Weimer, 2015)';
-    st.fichas.push(fi);atualizaCaderno();
-    say('tebas',P_('Resistiu. Ficha liberada no caderno: '+fi+'.')+'<ul>'+li+'</ul>',[{t:'Continuar',fn:site==='A'?cena1:cenaFinal}],true);
+    st.fichas.push(FICHAS[site]);atualizaCaderno();
+    say('tebas',P_('Resistiu. Ficha liberada no caderno: '+FICHAS[site]+'.')+'<ul>'+li+'</ul>',[{t:'Continuar',fn:{A:cena1,B:cena2,C:cenaFinal}[site]}],true);
   }else{
     st.fail[site]=f;st.steps[site]=s.slice(0,f);
     say('tebas',P_('A tempestade passou. O que caiu mostra onde corrigir. Refaça a partir de: '+ob.passos[f].nome+'.')+'<ul>'+li+'</ul>',[{t:'Coletar de novo',fn:function(){}}],true);
   }
 }
+function abrir(key){
+  st.open[key]=1;st.opening[key]=1;pertoCache.k=null;
+  if(key==='W')BRIDGES.forEach(function(b){setT(b[0],b[1],PO);if(SEEN[I(b[0],b[1])])miniPx(b[0],b[1]);});
+  if(key==='E')FENCE.forEach(function(k){BLK[k]=0;});
+  if(key==='S')GATE.forEach(function(k){BLK[k]=0;});
+  var b=BARR.filter(function(x){return x.k===key;})[0];
+  st.banner={l:{nome:'nova área: '+RNOME[RKEY.indexOf(key)],sub:b.aberto,txt:{W:'Mata grande, nascente do rio Preto, olaria, antigo IPA, roça e colmeias.',E:'Centro morto, catedral, estação, canavial e a horta do Seu Kaito.',S:'O gramado artificial, as casas brancas e a cúpula apagada.'}[key]},t:0,novo:1};
+  st.goto={x:b.x+(key==='W'?-4:key==='E'?3:0),y:b.y+(key==='S'?3:0),nome:b.aberto};
+}
 function cena1(){
-  st.w.greenT=13;st.w.hazeT=.08;st.vill=true;
-  NPCS.push({type:'npc',who:'jaci',x:27.5,y:28.5,face:1},{type:'npc',who:'crianca',x:33.5,y:33.5,face:1,c:'#C2603F'},{type:'npc',who:'crianca',x:30.5,y:34.5,face:-1,c:'#4F8FC0'});
+  st.w.greenT=18;st.w.hazeT=.08;st.vill=true;
+  NPCS.push({type:'npc',who:'jaci',x:Q.x-4.5,y:Q.y-3.5,face:1},{type:'npc',who:'crianca',x:Q.x+1.5,y:Q.y+1.5,face:1,c:'#C2603F'},{type:'npc',who:'crianca',x:Q.x-1.5,y:Q.y+2.5,face:-1,c:'#4F8FC0'});
   say('jaci',P_('Isto não é parede, é palha. Ela respira: o ar quente sobe e sai pelo alto. Bem-vinda ao quilombo.'),[{t:'Continuar',fn:function(){
-    say('tebas',P_('Agora a casa de taipa de pilão, no outro canteiro. Pedra para o alicerce, terra e água para socar, madeira para os taipais, palha para o beiral. A represa seca e o centro morto guardam o que falta.'),[{t:'Continuar',fn:function(){
-      st.fiscal=true;fiscal.on=true;fiscal.x=ayo.x+2;fiscal.y=ayo.y+14;
-      say('fiscal-7',P_('Código Sanitário 2079, artigo 3: terra crua é insalubre. Esta obra está sob inspeção da Cúpula Aurora.'),[{t:'Continuar',fn:function(){
-        say('tebas',P_('Deixa ele medir. A parede vai responder por nós.'),[{t:'Explorar',fn:function(){st.act=2;say('objetivo',P_('Colete pedra, terra, água, madeira e palha e entregue no canteiro da taipa.'));}}],true);
+    abrir('W');
+    say('tebas',P_('Com a maloca de pé, o mutirão ergueu uma ponte de bambu e cipó sobre o rio Turvo. A margem oeste está aberta: mata grande, nascente, olaria e roça.'),[{t:'Continuar',fn:function(){
+      say('tebas',P_('Agora a casa de taipa de pilão, no segundo canteiro. Pedra para o alicerce, terra e água para socar, madeira para os taipais e palha para o beiral. Os galpões, a represa e o córrego guardam o que falta.'),[{t:'Continuar',fn:function(){
+        st.fiscal=true;fiscal.on=true;fiscal.x=ayo.x+2;fiscal.y=ayo.y+14;
+        say('fiscal-7',P_('Código Sanitário 2079, artigo 3: terra crua é insalubre. Esta obra está sob inspeção da Cúpula Aurora.'),[{t:'Continuar',fn:function(){
+          say('tebas',P_('Deixa ele medir. A parede vai responder por nós.'),[{t:'Explorar',fn:function(){st.act=2;st.lastSay=-9;}}],true);
+        }}],true);
       }}],true);
     }}],true);
   }}],true);
 }
-function cenaFinal(){
-  st.act=3;st.final=true;st.finalT=0;st.w.greenT=30;st.w.hazeT=0;st.w.nightT=1;st.auroraT=0;
-  NPCS.push({type:'npc',who:'lis',x:36.5,y:32.5,face:-1});
-  say('quilombo · noite',P_('Na noite seguinte, as placas solares acendem as casas de terra. Ao sul, a Cúpula Aurora pisca e apaga. O sensor do Fiscal-7 marca 31 °C dentro da taipa.'),[{t:'Continuar',fn:function(){
-    say('fiscal-7',P_('Leitura: salubre. Solicito recertificação.'),[{t:'Continuar',fn:function(){
-      say('fim do protótipo',P_('Próximas fases: casa de morada inteira (esteios fincados e 40 palmos), enxaimel e o mutirão da Casa-Escola.'),
-        [{t:'Continuar explorando',fn:function(){}},{t:'Jogar de novo',claro:1,fn:function(){location.reload();}}],true);
+function cena2(){
+  st.w.greenT=30;st.w.hazeT=0;
+  NPCS.push({type:'npc',who:'lis',x:Q.x+4.5,y:Q.y+.5,face:-1});
+  say('fiscal-7',P_('Leitura: 31 °C dentro, umidade estável, nenhuma fissura. Classificação: salubre. Desativando a barreira sanitária.'),[{t:'Continuar',fn:function(){
+    abrir('E');
+    say('lis',P_('Os lasers apagaram! O leste está aberto: centro morto, estação e a horta do Seu Kaito.'),[{t:'Continuar',fn:function(){
+      say('tebas',P_('Agora a casa de morada inteira, no terceiro canteiro. Frente de 40 palmos, porta no meio, esteios fincados e frontal de pau a pique: varas, cipó, barro e água. Depois, telhado de duas águas com palha.'),
+        [{t:'Explorar',fn:function(){st.act=3;st.lastSay=-9;}}],true);
     }}],true);
   }}],true);
 }
+function cenaFinal(){
+  st.act=4;st.final=true;st.finalT=0;st.w.greenT=70;st.w.hazeT=0;st.w.nightT=1;st.auroraT=0;
+  say('quilombo · noite',P_('Na noite seguinte, as placas solares acendem as casas de terra. Ao sul, a Cúpula Aurora pisca e apaga.'),[{t:'Continuar',fn:function(){
+    abrir('S');st.goto={x:200.5,y:341,nome:'dra. valéria'};
+    say('fiscal-7',P_('Sem energia na Aurora. O portão do muro abriu. A Dra. Valéria pede para falar com você.'),[{t:'Ir até a Aurora',fn:function(){}}],true);
+  }}],true);
+}
+function falaValeria(){
+  if(st.act<4){say('dra. valéria',P_('…'));return;}
+  say('dra. valéria',P_('Você sabe quanto custa manter 22 graus para mil pessoas? Água. Que não temos mais.'),[{t:'Continuar',fn:function(){
+    say('dra. valéria',P_('Faz muitos anos, carimbei “arquivado” num relatório. Ele dizia que paredes grossas de terra seguravam o frio sem energia.'),[{t:'Continuar',fn:function(){
+      say('ayô',P_('O quilombo tem casas de terra e água nos poços. Dá para aprender junto.'),[{t:'Continuar',fn:function(){
+        st.fim=true;
+        say('fim do protótipo',P_('Próximas fases: o enxaimel com a Lis e o mutirão da Casa-Escola, que junta todas as técnicas.'),
+          [{t:'Continuar explorando',fn:function(){}},{t:'Jogar de novo',claro:1,fn:function(){location.reload();}}],true);
+      }}],true);
+    }}],true);
+  }}],true);
+}
+function falar(n){
+  if(n.who==='tebas'){(st.act===0?encontroTebas:dica)();return;}
+  if(n.who==='jaci'){say('jaci',P_('A palha se troca junto, a aldeia inteira. A casa se renova e a gente também.'));return;}
+  if(n.who==='lis'){say('lis',P_('Na próxima fase eu te ensino o enxaimel. Encaixe, cavilha e escora, sem prego.'));return;}
+  if(n.who==='crianca'){say('criança',P_('Ayô, a parede de terra é fria de tarde!'));return;}
+  if(st.met.indexOf(n.id)<0){st.met.push(n.id);atualizaCaderno();}
+  if(n.id==='valeria'){falaValeria();return;}
+  say(n.nome,P_(n.falas[n.i%n.falas.length]));n.i++;
+}
+function avisoBarreira(key){if(!key||st.open[key])return;say(BARR.filter(function(b){return b.k===key;})[0].nome,P_(AVISO[key]));}
 
 /* ================= exploração ================= */
 var lastTile=-1;
 function revelar(){
-  var ci=Math.floor(ayo.x),cj=Math.floor(ayo.y),k=I(ci,cj);if(k===lastTile)return;lastTile=k;
+  var ci=Math.floor(ayo.x),cj=Math.floor(ayo.y),k=I(clamp(ci,0,MW-1),clamp(cj,0,MH-1));if(k===lastTile)return;lastTile=k;
   for(var j=cj-8;j<=cj+8;j++)for(var i=ci-8;i<=ci+8;i++){if(!inb(i,j))continue;if(Math.hypot(i-ci,j-cj)<7.2&&!SEEN[I(i,j)]){SEEN[I(i,j)]=1;miniPx(i,j);}}
-  LUG.forEach(function(l){if(st.places.indexOf(l.id)<0&&Math.hypot(ayo.x-l.x,ayo.y-l.y)<5){st.places.push(l.id);st.banner={l:l,t:0};atualizaCaderno();}});
+  LUG.forEach(function(l){if(st.places.indexOf(l.id)<0&&Math.hypot(ayo.x-l.x,ayo.y-l.y)<5.5){st.places.push(l.id);st.banner={l:l,t:0};atualizaCaderno();}});
   if(st.act===0&&Math.hypot(ayo.x-tebas.x,ayo.y-tebas.y)<2.6)encontroTebas();
 }
 function atualizaCaderno(){
   var ls=LUG.filter(function(l){return st.places.indexOf(l.id)>=0;});
   document.getElementById('lLugares').innerHTML=ls.length?ls.map(function(l){return '<li><b>'+l.nome+'</b> · '+l.sub+'. '+l.txt+'</li>';}).join(''):'<li>nenhum ainda</li>';
   document.getElementById('lFichas').innerHTML=st.fichas.length?st.fichas.map(function(f){return '<li>'+f+'</li>';}).join(''):'<li>nenhuma ainda</li>';
+  var gs=GENTE.filter(function(p){return st.met.indexOf(p.id)>=0;});
+  document.getElementById('lGente').innerHTML=gs.length?gs.map(function(p){return '<li><b>'+p.nome+'</b>'+(p.falas[0]?': “'+p.falas[0]+'”':'')+'</li>';}).join(''):'<li>ninguém ainda</li>';
 }
 
 /* ================= coleta ================= */
@@ -431,47 +635,56 @@ function coletar(n){
   if(st.act<2&&TRAVA[n.k]){say('ayô',P_('Anoto no mapa: '+NOME[n.k]+' aqui. Tebas disse que isso fica para a taipa.'));return;}
   if(st.act<1){say('ayô',P_('Primeiro, encontrar o homem do pilão.'));return;}
   if(bagN()>=BAGMAX){floatTxt(wx(n.x,n.y),wy(n.x,n.y)-24,'mochila cheia','#C2603F');say('tebas',P_('A mochila está cheia. Leve tudo ao canteiro.'));return;}
-  n.taken=true;n.rt=n.k==='terra'||n.k==='pedra'?50:38;st.bag[n.k]=(st.bag[n.k]||0)+1;ayo.act=.35;
+  n.taken=true;n.rt=n.k==='terra'||n.k==='pedra'?50:38;TAKEN.push(n);st.bag[n.k]=(st.bag[n.k]||0)+1;ayo.act=.35;primeira(n.k);
   floatTxt(wx(n.x,n.y),wy(n.x,n.y)-24,'+1 '+NOME[n.k]);
   for(var q=0;q<6;q++)PART.push({x:wx(n.x,n.y),y:wy(n.x,n.y)-6,vx:(Math.random()-.5)*30,vy:-20-Math.random()*20,l:.6,c:n.k==='palha'?'#D9B45E':n.k==='terra'?'#C2603F':n.k==='pedra'?'#B9B0A2':'#6E8F55'});
 }
+function primeira(k){
+  if(st.found[k])return;st.found[k]=1;var site=siteAtivo(),txt2='';
+  if(site){var n=st.steps[site].length;if(n<3){var cu=OBRAS[site].passos[n].custo,m=miss(sum(st.stock[site],st.bag),cu);
+    txt2=!(k in cu)?' Vai servir numa das próximas partes da obra.':m[k]?' Ainda faltam '+m[k]+' para '+OBRAS[site].passos[n].nome+'. A seta não aponta mais: procure outros iguais.':' Já tem o suficiente para '+OBRAS[site].passos[n].nome+'. Leve ao canteiro.';}}
+  say('ayô',P_((k==='cipo'?'Primeiro ':'Primeira ')+NOME[k]+' na mochila! Agora sei reconhecer: '+MAT[k].curto+'.'+txt2));
+}
 function coletarAgua(x,y){
-  if(st.act<2){say('ayô',P_('Água limpa da nascente. Tebas vai precisar dela para o barro.'));return;}
+  if(st.act<2){say('ayô',P_('Água limpa. Tebas vai precisar dela para o barro.'));return;}
   if(bagN()>=BAGMAX){say('tebas',P_('A mochila está cheia. Leve tudo ao canteiro.'));return;}
-  st.bag.agua=(st.bag.agua||0)+1;ayo.act=.35;floatTxt(wx(x,y),wy(x,y)-16,'+1 água');
+  st.bag.agua=(st.bag.agua||0)+1;ayo.act=.35;primeira('agua');floatTxt(wx(x,y),wy(x,y)-16,'+1 água');
 }
 
 /* ================= caminho ================= */
-var DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1];
+var DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1],PREV=new Int32Array(MW*MH);
 function caminho(si,sj,goal){
-  var prev=new Int32Array(MW*MH).fill(-2),q=[I(si,sj)],h=0;prev[q[0]]=-1;
+  PREV.fill(-2);var q=[I(si,sj)],h=0;PREV[q[0]]=-1;
   while(h<q.length){var k=q[h++],i=k%MW,j=(k/MW)|0;
-    if(goal(i,j)){var p=[];while(k!==-1){p.push(k);k=prev[k];}return p.reverse();}
+    if(goal(i,j)){var p=[];while(k!==-1){p.push(k);k=PREV[k];}return p.reverse();}
     for(var d=0;d<8;d++){var ni=i+DX[d],nj=j+DY[d];if(!walk(ni,nj))continue;if(DX[d]&&DY[d]&&(!walk(i+DX[d],j)||!walk(i,j+DY[d])))continue;
-      var nk=I(ni,nj);if(prev[nk]!==-2)continue;prev[nk]=k;q.push(nk);}}
+      var nk=I(ni,nj);if(PREV[nk]!==-2)continue;PREV[nk]=k;q.push(nk);}}
   return null;
 }
 function irPara(tx,ty,r,cb){
-  if(Math.hypot(ayo.x-tx,ayo.y-ty)<=r+.15){ayo.path=null;if(cb)cb();return;}
+  if(Math.hypot(ayo.x-tx,ayo.y-ty)<=r+.15){ayo.path=null;if(cb)cb();return true;}
+  var okR=false;for(var dd=-3;dd<=3;dd++)if(aberta(tx+dd,ty)||aberta(tx,ty+dd))okR=true;if(!okR)return false;
   var p=caminho(Math.floor(ayo.x),Math.floor(ayo.y),function(i,j){return Math.hypot(i+.5-tx,j+.5-ty)<=r;});
-  if(!p)return;p.shift();
+  if(!p)return false;p.shift();
   ayo.path=p.map(function(k){return {x:k%MW+.5,y:((k/MW)|0)+.5};});
-  if(!ayo.path.length){ayo.path=null;if(cb)cb();return;}
-  ayo.path[ayo.path.length-1]=ayo.path[ayo.path.length-1];ayo.cb=cb||null;
+  if(!ayo.path.length){ayo.path=null;if(cb)cb();return true;}
+  ayo.cb=cb||null;return true;
 }
+function regiaoTravada(x,y){var i=clamp(Math.floor(x),0,MW-1),j=clamp(Math.floor(y),0,MH-1),key=RKEY[REG[I(i,j)]];return st.open[key]?null:key;}
 
 /* ================= interação ================= */
-function alvos(){
+function alvos(i0,j0,i1,j1){
   var L=[];
-  OBJ.forEach(function(ob){if(ob.type==='no'&&!ob.taken&&SEEN[I(Math.floor(ob.x),Math.floor(ob.y))])L.push({x:ob.x,y:ob.y,h:12,r:1.3,fn:function(){coletar(ob);}});});
-  NPCS.forEach(function(n){L.push({x:n.x,y:n.y,h:10,r:1.6,fn:function(){if(n.who==='tebas')(st.act===0?encontroTebas:dica)();else if(n.who==='jaci')say('jaci',P_('A palha se troca junto, a aldeia inteira. A casa se renova e a gente também.'));else if(n.who==='lis')say('lis',P_('Na próxima fase eu te ensino o enxaimel. Encaixe, cavilha e escora, sem prego.'));else say('criança',P_('Ayô, a parede de terra é fria de tarde!'));}});});
-  ['A','B'].forEach(function(s){L.push({x:SITE[s].x,y:SITE[s].y,h:12,r:1.7,fn:function(){entregar(s);}});});
-  if(fiscal.on)L.push({x:fiscal.x,y:fiscal.y,h:26,r:3,fn:function(){say('fiscal-7',P_(st.act===3?'Leitura: salubre. Solicito recertificação.':'Inspeção em andamento. Temperatura, umidade e fissuras registradas.'));}});
+  noChunk(i0,j0,i1,j1,function(ob){if(ob.type==='no'&&!ob.taken&&SEEN[I(Math.floor(ob.x),Math.floor(ob.y))])L.push({no:ob,nome:NOME[ob.k],x:ob.x,y:ob.y,h:12,r:1.3,fn:function(){coletar(ob);}});});
+  NPCS.forEach(function(n){if(n.x<i0-2||n.x>i1+2||n.y<j0-2||n.y>j1+2)return;L.push({gente:1,nome:n.nome||(n.who==='crianca'?'criança':n.who),x:n.x,y:n.y,h:10,r:1.6,fn:function(){falar(n);}});});
+  ['A','B','C'].forEach(function(s){L.push({nome:SITE[s].nome,x:SITE[s].x,y:SITE[s].y,h:12,r:1.7,fn:function(){entregar(s);}});});
+  if(fiscal.on)L.push({nome:'fiscal-7',x:fiscal.x,y:fiscal.y,h:26,r:3,fn:function(){say('fiscal-7',P_(st.act>=3?'Leitura: salubre. Solicito recertificação.':'Inspeção em andamento. Temperatura, umidade e fissuras registradas.'));}});
   return L;
 }
+function alvosTela(){var a=toTile(0,0),b=toTile(W,H),c=toTile(W,0),d=toTile(0,H);return alvos(Math.min(a.x,d.x)-2,Math.min(a.y,c.y)-2,Math.max(b.x,c.x)+2,Math.max(b.y,d.y)+2);}
 function interagirPerto(){
   var best=null,bd=1.9;
-  alvos().forEach(function(a){var d=Math.hypot(a.x-ayo.x,a.y-ayo.y);if(d<bd){bd=d;best=a;}});
+  alvos(ayo.x-3,ayo.y-3,ayo.x+3,ayo.y+3).forEach(function(a){var d=Math.hypot(a.x-ayo.x,a.y-ayo.y);if(d<bd){bd=d;best=a;}});
   if(best){best.fn();return;}
   for(var d=0;d<8;d++){var i=Math.floor(ayo.x)+DX[d],j=Math.floor(ayo.y)+DY[d];if(ter(i,j)===AG){coletarAgua(i+.5,j+.5);return;}}
 }
@@ -479,20 +692,58 @@ cvO.addEventListener('pointerdown',function(e){
   if(st.mode!=='play')return;
   var r=cvO.getBoundingClientRect(),sx=(e.clientX-r.left)/S,sy=(e.clientY-r.top)/S;
   var best=null,bd=11;
-  alvos().forEach(function(a){var p=scr(a.x,a.y),d=Math.hypot(sx-p.x,sy-(p.y-a.h));if(d<bd){bd=d;best=a;}});
-  if(best){irPara(best.x,best.y,best.r,best.fn);return;}
+  alvosTela().forEach(function(a){var p=scr(a.x,a.y),d=Math.hypot(sx-p.x,sy-(p.y-a.h));if(d<bd){bd=d;best=a;}});
+  if(best){if(!irPara(best.x,best.y,best.r,best.fn))avisoBarreira(regiaoTravada(best.x,best.y));return;}
   var t=toTile(sx,sy),i=Math.floor(t.x),j=Math.floor(t.y);
   if(!inb(i,j))return;
-  if(T[I(i,j)]===AG&&SEEN[I(i,j)]){irPara(i+.5,j+.5,1.5,function(){coletarAgua(i+.5,j+.5);});return;}
-  if(walk(i,j))irPara(i+.5,j+.5,0,null);else irPara(t.x,t.y,1.6,null);
+  var ok;
+  if(T[I(i,j)]===AG&&SEEN[I(i,j)])ok=irPara(i+.5,j+.5,1.5,function(){coletarAgua(i+.5,j+.5);});
+  else if(walk(i,j))ok=irPara(i+.5,j+.5,0,null);else ok=irPara(t.x,t.y,1.6,null);
+  if(!ok)avisoBarreira(regiaoTravada(t.x,t.y)||(!st.open.W&&t.x<riverX(j)+3?'W':null));
 });
+var hover=null;
+cvO.addEventListener('pointermove',function(e){var r=cvO.getBoundingClientRect();hover={x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S};});
+cvO.addEventListener('pointerleave',function(){hover=null;});
 var keys={};
 window.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].indexOf(k)>=0){keys[k]=1;ayo.path=null;e.preventDefault();}
+  if(k==='+'||k==='=')setZoom(2);if(k==='-')setZoom(1);
   if((k==='e'||k===' '||k==='enter')&&st.mode==='play'&&document.activeElement.tagName!=='BUTTON'){interagirPerto();e.preventDefault();}
 });
 window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=0;});
+/* bolinha de direção (arrastar) */
+var JOY={x:0,y:0,on:false,id:null},joyEl=document.getElementById('joy'),bolaEl=document.getElementById('bola');
+function joyMove(e){var r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width*.36,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy);
+  if(d>R){dx=dx/d*R;dy=dy/d*R;d=R;}JOY.x=dx/R;JOY.y=dy/R;bolaEl.style.transform='translate('+dx+'px,'+dy+'px)';}
+joyEl.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();JOY.on=true;JOY.id=e.pointerId;joyEl.setPointerCapture(e.pointerId);joyEl.classList.add('ativo');ayo.path=null;joyMove(e);});
+joyEl.addEventListener('pointermove',function(e){if(JOY.on&&e.pointerId===JOY.id)joyMove(e);});
+function joyFim(e){if(e.pointerId!==JOY.id)return;JOY.on=false;JOY.x=0;JOY.y=0;bolaEl.style.transform='';joyEl.classList.remove('ativo');}
+joyEl.addEventListener('pointerup',joyFim);joyEl.addEventListener('pointercancel',joyFim);
+/* botão de ação: mostra o recurso em que a Ayô está */
+var acaoEl=document.getElementById('acao'),acaoAtual=null,acaoKey='';
+function acaoPerto(){
+  var best=null,bd=1.7;
+  alvos(ayo.x-3,ayo.y-3,ayo.x+3,ayo.y+3).forEach(function(a){if(a.nome==='fiscal-7')return;var d=Math.hypot(a.x-ayo.x,a.y-ayo.y);if(d<bd){bd=d;best=a;}});
+  if(best){if(best.no)return {k:best.no.k,rec:NOME[best.no.k]+(st.act<2&&TRAVA[best.no.k]?' · fica para a taipa':''),verbo:'COLETAR',fn:best.fn,id:best.no};
+    if(best.gente)return {k:'pessoa',rec:best.nome,verbo:'CONVERSAR',fn:best.fn,id:best.nome};
+    return {k:'canteiro',rec:best.nome,verbo:'ENTREGAR',fn:best.fn,id:best.nome};}
+  for(var d=0;d<8;d++){var i=Math.floor(ayo.x)+DX[d],j=Math.floor(ayo.y)+DY[d];if(ter(i,j)===AG)return {k:'agua',rec:'água'+(st.act<2?' · fica para a taipa':''),verbo:'COLETAR',fn:(function(ii,jj){return function(){coletarAgua(ii+.5,jj+.5);};})(i,j),id:'agua'};}
+  return null;
+}
+function icone(cv,k){var orig=g;g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+  if(k==='madeira')drTree(14,29,0,0);else if(k==='cipo')drCipo(14,29,false,0);else if(k==='palha'){drCapim(9,29,false,0);drBuriti(19,27,false,0);}
+  else if(k==='pedra')drPedra(14,28,false);else if(k==='terra')drTerra(14,27,false);else if(k==='agua'){g.drawImage(tile(AG,0,0,0),6,18);g.drawImage(tile(AG,0,1,0),2,20);g.drawImage(tile(AG,0,2,1),10,20);}
+  else if(k==='pessoa')pessoa(14,28,{f:0,mov:0,face:1,legs:'#3A3530',top:'#C2603F',topS:'#B5583A',skin:'#5C3A26',hair:'#1A1916'});
+  else if(k==='canteiro'){for(var a=0;a<16;a+=2){var an=a/16*Math.PI*2;P(14+Math.round(Math.cos(an)*10),24+Math.round(Math.sin(an)*5),1,1,'#C2603F');}P(9,18,8,2,'#8A6A4A');P(9,16,8,2,'#7A5A3A');P(15,20,4,2,'#D9B45E');}
+  g=orig;}
+function atualizaAcao(){
+  var a=st.mode==='play'?acaoPerto():null,key=a?a.k+'|'+a.rec+'|'+a.verbo:'';acaoAtual=a;if(key===acaoKey)return;acaoKey=key;
+  document.getElementById('acaoRec').textContent=a?a.rec:'chegue perto de um recurso';
+  document.getElementById('acaoVerbo').textContent=a?a.verbo:'COLETAR';
+  acaoEl.disabled=!a;icone(document.getElementById('acaoIco'),a?a.k:'');
+}
+acaoEl.addEventListener('click',function(e){e.stopPropagation();if(st.mode!=='play'||!acaoAtual)return;acaoAtual.fn();acaoKey='';atualizaAcao();});
 
 /* ================= desenho: personagens ================= */
 function pessoa(x,y,o2){
@@ -527,6 +778,15 @@ function drawNpc(n){
   }else if(n.who==='lis'){
     pessoa(p.x,p.y,{f:n.f||0,mov:n.mov,face:n.face,legs:'#5F5B53',top:'#D6CFC3',topS:'#E6E0D6',skin:'#E3B89A',hair:'#B8582E',longHair:1});
     P(p.x-3,p.y-7,7,1,'#7A5A3A');
+  }else if(n.who==='gente'){
+    var c=n.c;pessoa(p.x,p.y,{f:0,mov:0,face:n.face,legs:c[0],top:c[1],topS:c[2],skin:c[3],hair:c[4],longHair:c[5]});
+    if(n.id==='valeria'){P(p.x-3,p.y-12,7,1,'#4F8FC0');P(p.x+3,p.y-11,1,3,'#4F8FC0');}
+    else if(n.id==='ze')P(p.x-3,p.y-7,7,2,'#B5784F');
+    else if(n.id==='nena')P(p.x-3,p.y-17,7,2,'#EEE6D6');
+    else if(n.id==='dandara')P(p.x-3,p.y-17,7,1,'#D9B45E');
+    else if(n.id==='kaito'){P(p.x-4,p.y-17,9,1,'#C9A04A');P(p.x-2,p.y-18,5,1,'#C9A04A');}
+    else if(n.id==='raissa')P(p.x-2,p.y-14,5,1,'#8FB3C4');
+    if(st.met.indexOf(n.id)<0&&((st.t*2)%2)<1.4)P(p.x,p.y-22,1,3,'#C2603F');
   }else{
     var leg=n.mov?(Math.floor((n.f||0)*10)%2):0;
     P(p.x-2,p.y-1,5,1,'rgba(26,25,22,.16)');P(p.x-1,p.y-3+leg,1,3-leg,'#3A3530');P(p.x+1,p.y-3+(1-leg),1,2+leg,'#3A3530');
@@ -588,6 +848,11 @@ function drDeco(ob,x,y){
   else if(d==='peixe'){P(x-4,y-2,8,1,'#EDE8DC');for(var k3=-3;k3<3;k3+=2)P(x+k3,y-3,1,3,'#EDE8DC');P(x+4,y-3,2,3,'#EDE8DC');}
   else if(d==='barco'){P(x-5,y-4,10,3,'#EDE8DC');P(x-5,y-2,10,1,'#CFC7B9');P(x+3,y-9,2,5,'#EDE8DC');P(x+3,y-10,3,2,'#EDE8DC');P(x+6,y-10,1,1,'#C2603F');}
   else if(d==='carro'){P(x-7,y-6,14,5,'#8E6A55');P(x-5,y-9,9,3,'#7A5A48');P(x-4,y-8,3,2,'#3A3530');P(x+1,y-8,3,2,'#3A3530');P(x-6,y-1,3,1,'#2E2A26');P(x+3,y-1,3,1,'#2E2A26');P(x-7,y-6,14,1,'#6E5040');}
+  else if(d==='cana'){for(var k5=-2;k5<=2;k5++){var hh=5+((ob.v+k5+3)%3)*2;P(x+k5*2,y-hh,1,hh,'#3A3530');P(x+k5*2,y-hh-1,1,1,'#8C867B');}P(x-5,y-1,11,1,'#6E665C');}
+  else if(d==='adobes'){for(var a1=0;a1<3;a1++)for(var a2=0;a2<2;a2++){P(x-5+a1*4,y-2-a2*2,3,2,'#C98F64');P(x-5+a1*4,y-2-a2*2,3,1,'#D9A982');}}
+  else if(d==='colmeia'){P(x-3,y-7,6,7,'#EEE6D6');P(x-3,y-5,6,1,'#D9B45E');P(x-3,y-3,6,1,'#D9B45E');P(x-4,y-8,8,1,'#7A5A3A');P(x-1,y-2,2,1,'#3A3530');
+    for(var bb=0;bb<3;bb++)P(x+Math.round(Math.cos(st.t*5+bb*2+ob.x)*6),y-9+Math.round(Math.sin(st.t*7+bb)*3),1,1,'#1A1916');}
+  else if(d==='roca'){for(var c1=-1;c1<=1;c1++){P(x+c1*3,y-4,1,4,'#6E8F55');P(x+c1*3-1,y-5,3,1,'#93AE6E');if(ob.v===0&&c1===0)P(x+c1*3+1,y-4,1,2,'#EBC75A');}}
   else if(d==='ar'){P(x-4,y-6,8,6,'#D6CFC3');for(var k4=0;k4<3;k4++)P(x-3,y-5+k4*2,6,1,'#A39A8C');}
   else if(d==='placa'){P(x,y-14,1,14,'#8C867B');P(x-6,y-19,13,6,'#4E7A5A');P(x-4,y-17,9,1,'#DCE8E0');P(x-4,y-15,5,1,'#DCE8E0');}
 }
@@ -679,22 +944,80 @@ function taipa(){
   }
   if(n>=3){var r=telhado(x0,y0,x1,y1,18,9+Math.round(pop*-6),.42,st.final?VERDE:PALHA,st.final?'#5E7A46':'#A88434');if(st.final)painelSolar(r,clamp(st.finalT*1.2-1,0,1));}
 }
+function contorno(x0,y0,x1,y1,h,L){var q0=prismPts(x0,y0,x1,y1);
+  [[q0.d,q0.c],[q0.c,q0.b]].forEach(function(e){ln(e[0].x,e[0].y,e[1].x,e[1].y,L);});
+  [q0.d,q0.c,q0.b].forEach(function(p){ln(p.x,p.y,p.x,p.y-h,L);});
+  [[q0.a,q0.b],[q0.b,q0.c],[q0.c,q0.d],[q0.d,q0.a]].forEach(function(e){ln(e[0].x,e[0].y-h,e[1].x,e[1].y-h,L);});
+  for(var z0=8;z0<h;z0+=8){linhaFace(q0.d,q0.c,z0,'#EAE2D4');linhaFace(q0.c,q0.b,z0,'#EAE2D4');}}
 function predio(ob,unseen){
   var x0=ob.x0+.08,y0=ob.y0+.08,x1=ob.x0+ob.w-.08,y1=ob.y0+ob.d-.08,h=ob.h;
-  if(unseen){var q0=prismPts(x0,y0,x1,y1),L='#DDD2C0';
-    [[q0.d,q0.c],[q0.c,q0.b]].forEach(function(e){ln(e[0].x,e[0].y,e[1].x,e[1].y,L);});
-    [q0.d,q0.c,q0.b].forEach(function(p){ln(p.x,p.y,p.x,p.y-h,L);});
-    [[q0.a,q0.b],[q0.b,q0.c],[q0.c,q0.d],[q0.d,q0.a]].forEach(function(e){ln(e[0].x,e[0].y-h,e[1].x,e[1].y-h,L);});
-    for(var z0=8;z0<h;z0+=8){linhaFace(q0.d,q0.c,z0,'#EAE2D4');linhaFace(q0.c,q0.b,z0,'#EAE2D4');}
-    return;}
+  if(unseen){contorno(x0,y0,x1,y1,h,ob.condo?'#D6E0E4':'#DDD2C0');return;}
+  if(ob.condo){
+    var qc=prism(x0,y0,x1,y1,0,h,'#F7F4EE','#ECE8E0','#DCD6CB','#B3AA9B');
+    [.25,.7].forEach(function(u){P(lerp(qc.d.x,qc.c.x,u)-2,lerp(qc.d.y,qc.c.y,u)-11,5,6,'#9FB4BF');P(lerp(qc.c.x,qc.b.x,u)-1,lerp(qc.c.y,qc.b.y,u)-11,4,6,'#8EA4B0');});
+    P(qc.a.x-3,qc.a.y-h-3,6,3,'#D6CFC3');return;}
+  if(ob.galpao){
+    var qg=prism(x0,y0,x1,y1,0,h,'#D6D0C6','#C9C2B6','#B8B0A3','#8C867B');
+    for(var u=.1;u<1;u+=.12)ln(lerp(qg.a.x,qg.b.x,u),lerp(qg.a.y,qg.b.y,u)-h,lerp(qg.d.x,qg.c.x,u),lerp(qg.d.y,qg.c.y,u)-h,'#B3AA9B');
+    P(lerp(qg.d.x,qg.c.x,.35)-3,lerp(qg.d.y,qg.c.y,.35)-8,7,8,'#5F5B53');if(ob.burn)P(qg.c.x-2,qg.c.y-h,4,4,'#8C867B');return;}
   var q=prism(x0,y0,x1,y1,0,h,'#ECE7DE','#DED7CB','#CFC7B9','#A39A8C');
-  for(var z=6;z<h-3;z+=6)for(var u=.12;u<.9;u+=.17){
-    var b1=hsh(z*7+(u*100|0),ob.x0*3+ob.y0)<(ob.burn?.55:.2);
-    P(lerp(q.d.x,q.c.x,u),lerp(q.d.y,q.c.y,u)-z-3,2,3,b1?'#3A3530':'#BDB4A6');
-    P(lerp(q.c.x,q.b.x,u),lerp(q.c.y,q.b.y,u)-z-3,2,3,b1?'#2E2A26':'#B0A797');}
+  for(var z=6;z<h-3;z+=6)for(var u2=.12;u2<.9;u2+=.17){
+    var b1=hsh(z*7+(u2*100|0),ob.x0*3+ob.y0)<(ob.burn?.55:.2);
+    P(lerp(q.d.x,q.c.x,u2),lerp(q.d.y,q.c.y,u2)-z-3,2,3,b1?'#3A3530':'#BDB4A6');
+    P(lerp(q.c.x,q.b.x,u2),lerp(q.c.y,q.b.y,u2)-z-3,2,3,b1?'#2E2A26':'#B0A797');}
   if(ob.burn){P(q.c.x-2,q.c.y-h,4,8,'#8C867B');}
   P(lerp(q.c.x,q.b.x,.3),lerp(q.c.y,q.b.y,.3)-h*.5,4,3,'#D6CFC3');
-  if(st.w.green>20){for(var k=0;k<5;k++)P(lerp(q.d.x,q.c.x,.1+k*.18),lerp(q.d.y,q.c.y,.1+k*.18)-1-(k%3)*2,2,2+(k%3)*2,'#6E8F55');}
+  if(st.w.green>24){for(var k=0;k<5;k++)P(lerp(q.d.x,q.c.x,.1+k*.18),lerp(q.d.y,q.c.y,.1+k*.18)-1-(k%3)*2,2,2+(k%3)*2,'#6E8F55');}
+}
+function catedral(ob,unseen){
+  var x=ob.x,y=ob.y;
+  if(unseen){contorno(x-2,y-1.2,x+1,y+1.2,18,'#DDD2C0');contorno(x+1,y-.6,x+2.2,y+.6,44,'#DDD2C0');return;}
+  var q=prism(x-2,y-1.2,x+1,y+1.2,0,18,'#ECE7DE','#DED7CB','#CFC7B9','#A39A8C');
+  telhado(x-2,y-1.2,x+1,y+1.2,18,8,.1,['#B9B0A2','#A39A8C','#CFC7B9'],'#8C867B');
+  var m={x:lerp(q.d.x,q.c.x,.5),y:lerp(q.d.y,q.c.y,.5)};P(m.x-2,m.y-9,5,9,'#3A3530');P(m.x-1,m.y-10,3,1,'#3A3530');
+  var qt=prism(x+1,y-.6,x+2.2,y+.6,0,44,'#ECE7DE','#DED7CB','#CFC7B9','#A39A8C');
+  var r=telhado(x+1,y-.6,x+2.2,y+.6,44,12,.05,['#B9B0A2','#A39A8C','#CFC7B9'],'#8C867B');
+  P(r.ap.x,r.ap.y-6,1,6,'#5F5B53');P(r.ap.x-2,r.ap.y-4,5,1,'#5F5B53');
+  var cx=lerp(qt.c.x,qt.b.x,.4),cy=lerp(qt.c.y,qt.b.y,.4);ln(cx,cy-40,cx+2,cy-33,'#5F5B53');ln(cx+2,cy-33,cx-1,cy-26,'#5F5B53');ln(cx-1,cy-26,cx+1,cy-18,'#5F5B53');
+  P(lerp(qt.d.x,qt.c.x,.5)-1,lerp(qt.d.y,qt.c.y,.5)-34,3,4,'#3A3530');
+}
+function cerca(ob,unseen){
+  var p=scr(ob.x,ob.y),q=scr(ob.x,ob.y+1),on=!st.open.E;
+  if(unseen){ln(p.x,p.y-10,q.x,q.y-10,'#D6E0E4');if((ob.y|0)%3===0)ln(p.x,p.y,p.x,p.y-14,'#DDE3E6');return;}
+  P(p.x,p.y-14,1,14,on?'#E9E4DA':'#A39A8C');P(p.x-1,p.y-15,3,1,on?'#B3AA9B':'#8C867B');
+  if(on){var bl=(Math.floor(st.t*3+ob.y)%2)?'#4F8FC0':'#7FB2D8';ln(p.x,p.y-5,q.x,q.y-5,bl);ln(p.x,p.y-10,q.x,q.y-10,bl);if((ob.y|0)%6===0)P(p.x-1,p.y-17,3,2,(Math.floor(st.t*2)%2)?'#C2603F':'#8C867B');}
+  else if((ob.y|0)%6===0)P(p.x-1,p.y-17,3,2,'#7FB069');
+}
+function forno(ob){
+  var c=scr(ob.x,ob.y);P(c.x-8,c.y-1,17,2,'rgba(26,25,22,.14)');ell(c.x,c.y-5,8,6,'#B5784F');ell(c.x-1,c.y-7,6,4,'#C98F64');P(c.x-2,c.y-5,5,4,'#3A3530');
+  P(c.x-1,c.y-3,3,2,(Math.floor(st.t*6)%2)?'#E08A3C':'#C2603F');P(c.x+3,c.y-14,2,4,'#8E5A3C');
+  if(Math.random()<.04)PART.push({x:wx(ob.x,ob.y)+3,y:wy(ob.x,ob.y)-15,vx:3+Math.random()*3,vy:-8,l:2,smoke:1,c:'#B9B4AA'});
+}
+function duasAguas(x0,y0,x1,y1,z,rise,e,cols,edge){
+  var ym=(y0+y1)/2,A=scr(x0-e,y0-e),B=scr(x1+e,y0-e),C=scr(x1+e,y1+e),D=scr(x0-e,y1+e),R0=scr(x0-e,ym),R1=scr(x1+e,ym);
+  var r0={x:R0.x,y:R0.y-z-rise},r1={x:R1.x,y:R1.y-z-rise};
+  poly([[A.x,A.y-z],[B.x,B.y-z],[r1.x,r1.y],[r0.x,r0.y]],cols[2]);
+  var G0=scr(x1,y0),G1=scr(x1,y1),Gm=scr(x1,ym);poly([[G0.x,G0.y-z],[G1.x,G1.y-z],[Gm.x,Gm.y-z-rise]],'#E3DACB');
+  poly([[D.x,D.y-z],[C.x,C.y-z],[r1.x,r1.y],[r0.x,r0.y]],cols[0]);
+  for(var k=1;k<4;k++){var u=k/4;ln(lerp(D.x,r0.x,u),lerp(D.y-z,r0.y,u),lerp(C.x,r1.x,u),lerp(C.y-z,r1.y,u),edge);}
+  ln(r0.x,r0.y,r1.x,r1.y,edge);ln(D.x,D.y-z,C.x,C.y-z,edge);ln(C.x,C.y-z,r1.x,r1.y,edge);
+}
+function morada(){
+  var s=SITE.C,c=scr(s.x,s.y),n=st.steps.C.length,f=st.fail.C,pop=st.pop.C;
+  var x0=s.x-.95,x1=s.x+.95,y0=s.y-.5,y1=s.y+.5,q=prismPts(x0,y0,x1,y1);
+  if(n===0&&f<0){[[q.a,q.b],[q.b,q.c],[q.c,q.d],[q.d,q.a]].forEach(function(e){for(var u=0;u<1;u+=.08)P(lerp(e[0].x,e[1].x,u),lerp(e[0].y,e[1].y,u),1,1,'#C2603F');});}
+  pilhas('C',scr(s.x+.9,s.y+.9));
+  if(f>=0&&n<=f){ell(c.x,c.y+2,16,4,'#C98F64');for(var r=-12;r<12;r+=4)ln(c.x+r,c.y-2,c.x+r+5,c.y+3,'#7A5A3A');P(c.x-6,c.y-3,8,3,'#EEE6D6');}
+  if(n>=1){[[q.d,q.c],[q.c,q.b],[q.a,q.b],[q.a,q.d]].forEach(function(e){ln(e[0].x,e[0].y-1,e[1].x,e[1].y-1,'#7A5A3A');});}
+  var posts=[q.a,q.b,q.c,q.d,{x:lerp(q.d.x,q.c.x,.5),y:lerp(q.d.y,q.c.y,.5)},{x:lerp(q.a.x,q.b.x,.5),y:lerp(q.a.y,q.b.y,.5)}];
+  if(n===1)posts.forEach(function(p2){P(p2.x-1,p2.y-16,2,16,'#7A5A3A');});
+  if(n>=2){var hw=n===2?Math.round(15*Math.min(1,1-pop+.0001)):15;
+    prism(x0,y0,x1,y1,0,hw,'#EEE6D6','#EEE6D6','#DCD2C2',null);prism(x0,y0,x1,y1,0,Math.min(3,hw),null,'#6F86A0','#5E7590',null);
+    [q.d,q.c,q.b,posts[4]].forEach(function(p2){ln(p2.x,p2.y,p2.x,p2.y-hw,'#8A6A4A');});
+    if(hw>=12){var lit=st.w.night>.4,m=posts[4];P(m.x-2,m.y-11,4,10,lit?'#F2C46B':'#5C3A26');
+      [.22,.78].forEach(function(u){var wp={x:lerp(q.d.x,q.c.x,u),y:lerp(q.d.y,q.c.y,u)};P(wp.x-1,wp.y-10,3,4,lit?'#F2C46B':'#4F6F86');if(lit)LIGHTS.push({x:wp.x,y:wp.y-8,r:5});});
+      if(lit)LIGHTS.push({x:m.x,y:m.y-6,r:7});}}
+  if(n>=3)duasAguas(x0,y0,x1,y1,15,10+Math.round(pop*-6),.3,PALHA,'#A88434');
 }
 function muro(ob,unseen){
   var x=ob.x,y=ob.y,h=ob.h;
@@ -707,8 +1030,9 @@ function torre(unseen){
 }
 function aurmuro(ob,unseen){
   var x=ob.x,y=ob.y,h=24,L=unseen?'#DDE3E6':'#B3AA9B';
+  if(ob.gate&&st.open.S){if(!unseen&&(x<196.6||x>204.4)){var pg=scr(x,y);P(pg.x,pg.y-30,2,30,'#8C867B');}return;}
   if(unseen){var q0=prismPts(x-.5,y-.2,x+.5,y+.2);ln(q0.d.x,q0.d.y-h,q0.c.x,q0.c.y-h,L);ln(q0.c.x,q0.c.y-h,q0.b.x,q0.b.y-h,L);if(ob.p)ln(q0.c.x,q0.c.y,q0.c.x,q0.c.y-h-6,L);return;}
-  var q=prism(x-.5,y-.2,x+.5,y+.2,0,h,'#F7F4EE','#E9E4DA','#DAD3C7',L);
+  var q=ob.gate?prism(x-.5,y-.2,x+.5,y+.2,0,h,'#DCE4E8','#C9D4DA','#B6C3CA',L):prism(x-.5,y-.2,x+.5,y+.2,0,h,'#F7F4EE','#E9E4DA','#DAD3C7',L);
   linhaFace(q.d,q.c,8,'#D6CFC3');linhaFace(q.d,q.c,16,'#D6CFC3');
   if(ob.p){P(q.c.x,q.c.y-h-7,1,7,'#8C867B');var on=!st.auroraOff&&(Math.floor(st.t*2+ob.x)%2===0);P(q.c.x-1,q.c.y-h-9,3,2,on?'#4F8FC0':'#8C867B');if(on&&st.w.night>.3)LIGHTS.push({x:q.c.x,y:q.c.y-h-8,r:4,c:'#9CC8E8'});}
 }
@@ -749,6 +1073,10 @@ function drawObj(ob){
   else if(ob.type==='casa')casa(ob);
   else if(ob.type==='obraA')maloca();
   else if(ob.type==='obraB')taipa();
+  else if(ob.type==='obraC')morada();
+  else if(ob.type==='cerca')cerca(ob,unseen);
+  else if(ob.type==='catedral')catedral(ob,unseen);
+  else if(ob.type==='forno')forno(ob);
   else if(ob.fin)extra(ob);
   else if(ob.type==='npc')drawNpc(ob);
   else if(ob.type==='ayo')drawAyo();
@@ -760,20 +1088,26 @@ var mini=document.createElement('canvas');mini.width=MW;mini.height=MH;var mg=mi
 function miniCor(i,j){var t=T[I(i,j)],stg=t===MA?1:0;if(t===GR||t===MR||t===MA){var d=Math.hypot(i-Q.x,j-Q.y);stg=Math.min(2,(d<st.w.green?2:d<st.w.green+5?1:0)+(t===MA?1:0));}var pal=TCOL[t]||TCOL[GR];return pal[Math.min(stg,pal.length-1)][0];}
 function miniPx(i,j){mg.fillStyle=BLK[I(i,j)]&&T[I(i,j)]===RU?'#B3AA9B':miniCor(i,j);mg.fillRect(i,j,1,1);}
 function miniRefresh(){for(var j=0;j<MH;j++)for(var i=0;i<MW;i++)if(SEEN[I(i,j)])miniPx(i,j);}
+(function miniBase(){mg.fillStyle='rgba(246,241,232,1)';mg.fillRect(0,0,MW,MH);
+  for(var j=0;j<WALLY;j++){mg.fillStyle='#C9D8DB';mg.fillRect(riverX(j)-2,j,5,1);if(j%3!==2){mg.fillStyle='#BFD3E0';mg.fillRect(FENCEX,j,1,1);}}
+  mg.fillStyle='#D2CABD';mg.fillRect(0,WALLY,MW,1);mg.fillStyle='#DDE7EB';mg.beginPath();mg.arc(CUP.x,CUP.y,8,0,7);mg.fill();
+  mg.fillStyle='#E2CFAE';mg.fillRect(Q.x-6,Q.y-6,12,12);})();
+var lastGreenRef=3;
 
 /* ================= atualização ================= */
 var refreshT=0;
 function update(dt){
   st.t+=dt;var w=st.w;
   ['green','haze','night','dark','rain'].forEach(function(k){var sp=k==='green'?.6:k==='night'?.35:1.2;w[k]+=(w[k+'T']-w[k])*Math.min(1,dt*sp);});
-  ['A','B'].forEach(function(s){st.pop[s]=Math.max(0,st.pop[s]-dt*1.4);});
+  ['A','B','C'].forEach(function(s){st.pop[s]=Math.max(0,st.pop[s]-dt*1.4);});
   if(ayo.act>0)ayo.act-=dt;
   /* movimento */
   ayo.moving=false;
   if(st.mode==='play'){
     var kx=0,ky=0;
     if(keys.arrowup||keys.w){kx-=1;ky-=1;}if(keys.arrowdown||keys.s){kx+=1;ky+=1;}if(keys.arrowleft||keys.a){kx-=1;ky+=1;}if(keys.arrowright||keys.d){kx+=1;ky-=1;}
-    if(kx||ky){var l=Math.hypot(kx,ky),sp=4.4*dt,nx=ayo.x+kx/l*sp,ny=ayo.y+ky/l*sp;
+    var jm=Math.hypot(JOY.x,JOY.y);if(jm>.15){kx+=(JOY.x/8+JOY.y/4)/2*8;ky+=(JOY.y/4-JOY.x/8)/2*8;}
+    if(kx||ky){var l=Math.hypot(kx,ky),sp=4.4*dt*(jm>.15?Math.min(1,.35+jm):1),nx=ayo.x+kx/l*sp,ny=ayo.y+ky/l*sp;
       if(walk(Math.floor(nx),Math.floor(ayo.y)))ayo.x=nx;if(walk(Math.floor(ayo.x),Math.floor(ny)))ayo.y=ny;
       ayo.moving=true;ayo.walk+=dt;if(Math.abs(kx-ky)>.01)ayo.face=(kx-ky)>0?1:-1;}
     if(ayo.path){var tg=ayo.path[0],dx=tg.x-ayo.x,dy=tg.y-ayo.y,d=Math.hypot(dx,dy),s2=Math.min(d,4.6*dt);
@@ -787,7 +1121,14 @@ function update(dt){
   var xmin=-MH*8-10+W/2,xmax=MW*8+10-W/2,ymin=-40+H/2,ymax=(MW+MH)*4+70-H/2;
   cam.x=xmax>xmin?clamp(cam.x,xmin,xmax):(xmin+xmax)/2;cam.y=ymax>ymin?clamp(cam.y,ymin,ymax):(ymin+ymax)/2;
   /* recursos crescem de novo */
-  OBJ.forEach(function(ob){if(ob.type==='no'&&ob.taken){ob.rt-=dt;if(ob.rt<=0){ob.taken=false;}}});
+  for(var q2=TAKEN.length-1;q2>=0;q2--){var nn=TAKEN[q2];nn.rt-=dt;if(nn.rt<=0){nn.taken=false;TAKEN.splice(q2,1);}}
+  /* barreiras: avisos ao chegar perto e destino de áreas novas */
+  st.hintT-=dt;
+  if(st.mode==='play'&&st.hintT<=0&&st.t-st.lastSay>3){var jy=clamp(Math.floor(ayo.y),0,MH-1),key=null;
+    if(!st.open.W&&ayo.x<riverX(jy)+6&&ayo.y<WALLY)key='W';else if(!st.open.E&&ayo.x>FENCEX-4&&ayo.y<WALLY)key='E';else if(!st.open.S&&ayo.y>WALLY-4)key='S';
+    if(key){avisoBarreira(key);st.hintT=25;}}
+  if(st.goto&&Math.hypot(ayo.x-st.goto.x,ayo.y-st.goto.y)<3.5)st.goto=null;
+  ['W','E','S'].forEach(function(k){if(st.opening[k]>0)st.opening[k]=Math.max(0,st.opening[k]-dt*.5);});
   /* moradores */
   NPCS.forEach(function(n){if(n.fixed)return;
     if(n.tx===undefined||Math.hypot(n.tx-n.x,n.ty-n.y)<.1){n.wait=(n.wait||0)-dt;n.mov=false;if(n.wait<=0){var a=Math.random()*6.28,r=1.5+Math.random()*4;var tx2=Q.x+.5+Math.cos(a)*r,ty2=Q.y+.5+Math.sin(a)*r;if(walk(Math.floor(tx2),Math.floor(ty2))){n.tx=tx2;n.ty=ty2;}n.wait=1+Math.random()*3;}}
@@ -799,13 +1140,13 @@ function update(dt){
   if(st.mode==='storm'){st.stormT+=dt;if(Math.random()<dt*.7)st.flash=1;if(st.stormT>5.5){st.mode='wait';endStorm();}}
   st.flash=Math.max(0,st.flash-dt*3);
   /* final */
-  if(st.final){st.finalT+=dt;st.auroraT+=dt;if(st.auroraT>5&&!st.auroraOff){st.auroraOff=true;floatTxt(wx(MW*.52,MH+3),wy(MW*.52,MH+3)-70,'a aurora apagou','#5F5B53');}}
+  if(st.final){st.finalT+=dt;st.auroraT+=dt;if(st.auroraT>5&&!st.auroraOff){st.auroraOff=true;floatTxt(wx(CUP.x,CUP.y),wy(CUP.x,CUP.y)-70,'a aurora apagou','#5F5B53');}}
   /* partículas */
   PART.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;p.l-=dt;});PART=PART.filter(function(p){return p.l>0;});
   FLOAT.forEach(function(f){f.a+=dt;});FLOAT=FLOAT.filter(function(f){return f.a<1.6;});
   if(st.banner){st.banner.t+=dt;if(st.banner.t>4.5)st.banner=null;}
   if(st.steps.A.length>=3&&st.fail.A<0&&st.mode!=='storm'&&Math.random()<dt*4){var c=SITE.A;PART.push({x:wx(c.x,c.y),y:wy(c.x,c.y)-32,vx:4+Math.random()*4,vy:-10,l:2.2,smoke:1,c:'#B9B4AA'});}
-  refreshT-=dt;if(refreshT<=0){refreshT=1.5;miniRefresh();}
+  refreshT-=dt;if(refreshT<=0){refreshT=3;if(Math.abs(st.w.green-lastGreenRef)>1.5){lastGreenRef=st.w.green;miniRefresh();}}
 }
 
 /* ================= render ================= */
@@ -823,10 +1164,12 @@ function render(){
     g.drawImage(tile(t,stg,VAR[k],t===AG?f:0),p.x-8,p.y);
   }
   var L=[];
-  OBJ.forEach(function(ob){
-    var vis=ob.always||ob.land||SEEN[I(clamp(Math.floor(ob.x),0,MW-1),clamp(Math.floor(ob.y),0,MH-1))];if(!vis)return;
-    var p2=scr(ob.x,ob.y);if(ob.type!=='cupula'&&ob.type!=='predio'&&(p2.x<-30||p2.x>W+30||p2.y<-10||p2.y>H+40))return;
-    L.push({d:ob.x+ob.y+(ob.type==='predio'?ob.w*.0:0),ob:ob});});
+  noChunk(i0-14,j0-14,i1+14,j1+14,function(ob){
+    var vis=ob.land||SEEN[I(clamp(Math.floor(ob.x),0,MW-1),clamp(Math.floor(ob.y),0,MH-1))];if(!vis)return;
+    var p2=scr(ob.x,ob.y),big=ob.type==='predio'||ob.type==='catedral';
+    if(big?(p2.x<-140||p2.x>W+140||p2.y<-20||p2.y>H+160):(p2.x<-40||p2.x>W+40||p2.y<-10||p2.y>H+60))return;
+    L.push({d:ob.x+ob.y,ob:ob});});
+  ALWAYS.forEach(function(ob){L.push({d:ob.x+ob.y,ob:ob});});
   NPCS.forEach(function(n){if(SEEN[I(Math.floor(n.x),Math.floor(n.y))])L.push({d:n.x+n.y,ob:n});});
   L.push({d:ayo.x+ayo.y,ob:{type:'ayo'}});
   if(fiscal.on)L.push({d:fiscal.x+fiscal.y+3,ob:{type:'fiscal'}});
@@ -859,14 +1202,28 @@ function renderOv(){
   /* calor: linhas finas que tremem */
   if(w.haze>.12){o.strokeStyle='rgba(194,96,63,'+(w.haze*.35).toFixed(3)+')';o.lineWidth=DPR;for(var k=0;k<6;k++){var yy=(CH*.15+k*CH*.13+Math.sin(st.t+k)*8*DPR);o.beginPath();for(var x=0;x<=CW;x+=12*DPR){var y2=yy+Math.sin(x/(40*DPR)+st.t*3+k)*3*DPR;if(x)o.lineTo(x,y2);else o.moveTo(x,y2);}o.stroke();}}
   /* rótulos dos lugares mapeados */
-  LUG.forEach(function(l){if(st.places.indexOf(l.id)<0)return;var p=oxy(l.x,l.y);if(p.x<-100||p.x>CW+20||p.y<0||p.y>CH+40)return;etiqueta(p.x,p.y,l.nome,l.sub);});
-  if(st.places.indexOf('aur')<0){var pc=oxy(MW*.52,MH+3);if(pc.y<CH+80*DPR&&pc.y>0)txt('cúpula aurora',pc.x,pc.y-64*K,11,'#8FAAB8','center');}
+  LUG.forEach(function(l){if(st.places.indexOf(l.id)<0||l.id==='rio'||l.id==='bar'||l.id==='aur')return;var p=oxy(l.x,l.y);if(p.x<-100||p.x>CW+20||p.y<0||p.y>CH+40)return;etiqueta(p.x,p.y,l.nome,l.sub);});
+  if(st.places.indexOf('aur')<0){var pc=oxy(CUP.x,CUP.y);if(pc.y<CH+80*DPR&&pc.y>0)txt('cúpula aurora',pc.x,pc.y-64*K,11,'#8FAAB8','center');}
   /* dados das obras */
   if(st.steps.A.length>=3&&st.fail.A<0){var pa=oxy(SITE.A.x,SITE.A.y);txt('maloca · dentro 34 °C',pa.x,pa.y-38*K,11,'#5F5B53','center');}
-  if(st.act===3){var pb=oxy(SITE.B.x,SITE.B.y);txt('taipa · dentro 31 °C',pb.x,pb.y-34*K,11,'#5F5B53','center',600);}
+  if(st.act>=3){var pb=oxy(SITE.B.x,SITE.B.y);txt('taipa · dentro 31 °C',pb.x,pb.y-34*K,11,'#5F5B53','center',600);}
+  if(st.act>=4){var pm=oxy(SITE.C.x,SITE.C.y);txt('morada · dentro 32 °C',pm.x,pm.y-36*K,11,'#5F5B53','center',600);}
+  /* barreiras */
+  BARR.forEach(function(b){var bi=clamp(Math.floor(b.x),0,MW-1),bj=clamp(Math.floor(b.y),0,MH-1);if(!SEEN[I(bi,bj)])return;var pp=oxy(b.x,b.y);if(pp.x<-60||pp.x>CW+20||pp.y<0||pp.y>CH+40)return;
+    var ab=st.open[b.k];etiqueta(pp.x,pp.y,(ab?'':'fechado · ')+b.nome,ab?b.aberto:b.trava,ab?'#4E7A3C':'#C2603F');});
   /* fiscal-7: feixe de inspeção */
-  if(fiscal.on){var pf=oxy(fiscal.x,fiscal.y);o.strokeStyle=st.act===3?'rgba(110,160,90,.8)':'rgba(79,143,192,.75)';o.setLineDash([3*DPR,3*DPR]);o.lineWidth=DPR;o.beginPath();o.moveTo(pf.x,pf.y-22*K);o.lineTo(pf.x,pf.y);o.stroke();o.setLineDash([]);
-    txt(st.act===3?'fiscal-7 · salubre':'fiscal-7 · inspeção',pf.x+8*K,pf.y-26*K,11,st.act===3?'#4E7A3C':'#4F6F86');}
+  if(fiscal.on){var pf=oxy(fiscal.x,fiscal.y);o.strokeStyle=st.act>=3?'rgba(110,160,90,.8)':'rgba(79,143,192,.75)';o.setLineDash([3*DPR,3*DPR]);o.lineWidth=DPR;o.beginPath();o.moveTo(pf.x,pf.y-22*K);o.lineTo(pf.x,pf.y);o.stroke();o.setLineDash([]);
+    txt(st.act>=3?'fiscal-7 · salubre':'fiscal-7 · inspeção',pf.x+8*K,pf.y-26*K,11,st.act>=3?'#4E7A3C':'#4F6F86');}
+  /* nomes dos recursos perto da Ayô e sob o cursor */
+  var AL=alvosTela(),perto=AL.filter(function(a){return (a.no&&Math.hypot(a.x-ayo.x,a.y-ayo.y)<3.4)||(a.gente&&Math.hypot(a.x-ayo.x,a.y-ayo.y)<5);}).sort(function(a,b){return Math.hypot(a.x-ayo.x,a.y-ayo.y)-Math.hypot(b.x-ayo.x,b.y-ayo.y);}).slice(0,6);
+  var hv=null;if(hover){var hb=11;AL.forEach(function(a){var p=scr(a.x,a.y),d=Math.hypot(hover.x-p.x,hover.y-(p.y-a.h));if(d<hb){hb=d;hv=a;}});}
+  if(hv&&perto.indexOf(hv)<0)perto.push(hv);
+  perto.forEach(function(a){var p=oxy(a.x,a.y),alto=a.no?(/madeira|cipo/.test(a.no.k)||(a.no.k==='palha'&&a.no.v===0)?24:12):a.h+10,trava=a.no&&st.act<2&&TRAVA[a.no.k];
+    var nm=a.nome+(trava?' · na taipa':''),y=p.y-alto*K;o.font='600 '+(11*DPR)+'px "Helvetica Neue",Helvetica,Arial,sans-serif';var tw=o.measureText(nm).width+10*DPR;
+    o.fillStyle=a===hv?'rgba(26,25,22,.88)':'rgba(250,247,241,.9)';o.fillRect(p.x-tw/2,y-14*DPR,tw,17*DPR);
+    txt(nm,p.x,y-2*DPR,11,a===hv?'#FAF7F1':trava?'#8C867B':'#5C2F20','center',600);
+    if(a===hv){o.strokeStyle='rgba(194,96,63,.9)';o.lineWidth=1.5*DPR;o.beginPath();o.ellipse(p.x,p.y,9*K,4.5*K,0,0,7);o.stroke();}});
+  cvO.style.cursor=hv?'pointer':'crosshair';
   /* objetivo */
   var ob=objetivo();
   if(ob){var po=oxy(ob.x,ob.y),pul=(Math.sin(st.t*4)+1)/2;
@@ -881,62 +1238,92 @@ function renderOv(){
   if(w.rain>.02){o.strokeStyle='rgba(225,232,236,'+(w.rain*.75).toFixed(3)+')';o.lineWidth=DPR;o.beginPath();for(var q=0;q<220;q++){var rx=((q*137.3+st.t*300)%(CW+200))-100,ry=((q*71.7+st.t*1100*DPR)%(CH+60))-30;o.moveTo(rx,ry);o.lineTo(rx-6*DPR,ry+18*DPR);}o.stroke();}
   if(st.flash>0){o.fillStyle='rgba(255,255,255,'+(st.flash*.55).toFixed(3)+')';o.fillRect(0,0,CW,CH);}
   /* dados no canto, como na abertura do site */
-  var temp=st.act===0?47:st.act<3?(st.mode==='storm'?36:45):38,hora=st.w.night>.5?'21:40':st.mode==='storm'?'17:50':'14:20';
+  var temp=st.act===0?47:st.act<4?(st.mode==='storm'?36:45-st.act):38,hora=st.w.night>.5?'21:40':st.mode==='storm'?'17:50':'14:20';
   o.fillStyle='rgba(250,247,241,.82)';o.fillRect(12*DPR,12*DPR,178*DPR,50*DPR);
   txt('2084 · são josé do rio preto',20*DPR,28*DPR,11,'#5C2F20','left',600);
   txt('fora '+(temp+Math.sin(st.t*.7)*.3).toFixed(1).replace('.',',')+' °C · '+hora,20*DPR,43*DPR,11,'#5F5B53');
-  txt(st.mode==='storm'?'chuva forte · vento 70 km/h':st.act===3?'aurora: sem energia':'umidade '+(st.act===0?14:st.act===1?22:31)+'%',20*DPR,56*DPR,11,'#8C867B');
+  txt(st.mode==='storm'?'chuva forte · vento 70 km/h':st.act>=4?'aurora: sem energia':'umidade '+(st.act===0?14:st.act===1?22:st.act===2?31:38)+'%',20*DPR,56*DPR,11,'#8C867B');
   /* mini mapa isométrico */
-  var ms=(CW/DPR<560?.55:1.05)*DPR,mx=CW-14*DPR-(MW+MH)/2*ms,my=16*DPR;
+  var ms=(CW/DPR<560?.11:.19)*DPR,mx=CW-14*DPR-(MW+MH)/2*ms,my=16*DPR;
   o.fillStyle='rgba(250,247,241,.85)';o.fillRect(mx-(MH)*ms-6*DPR,my-6*DPR,(MW+MH)*ms+12*DPR,(MW+MH)*ms/2+22*DPR);
   o.save();o.setTransform(ms,ms/2,-ms,ms/2,mx,my);o.imageSmoothingEnabled=false;o.drawImage(mini,0,0);
-  o.fillStyle='#C2603F';o.fillRect(ayo.x-1,ayo.y-1,2.4,2.4);
-  LUG.forEach(function(l){if(st.places.indexOf(l.id)>=0){o.fillStyle='#5C2F20';o.fillRect(l.x-.7,l.y-.7,1.4,1.4);}});
-  if(ob){o.strokeStyle='#C2603F';o.lineWidth=.6;o.strokeRect(ob.x-1.6,ob.y-1.6,3.2,3.2);}
+  o.fillStyle='#C2603F';o.fillRect(ayo.x-5,ayo.y-5,10,10);
+  LUG.forEach(function(l){if(st.places.indexOf(l.id)>=0){o.fillStyle='#5C2F20';o.fillRect(l.x-3,l.y-3,6,6);}});
+  if(ob){o.strokeStyle='#C2603F';o.lineWidth=.6;o.lineWidth=3;o.strokeRect(ob.x-8,ob.y-8,16,16);}
   o.restore();
   txt((CW/DPR<560?'mapa ':'mapa · ')+st.places.length+'/'+LUG.length+(CW/DPR<560?'':' lugares'),mx,my+(MW+MH)*ms/2+12*DPR,11,'#5F5B53','center');
   /* faixa de descoberta */
   if(st.banner){var bt=st.banner.t,al=bt<.4?bt/.4:bt>4?(4.5-bt)/.5:1,l=st.banner.l;o.globalAlpha=al;
     o.font='600 '+(15*DPR)+'px "Helvetica Neue",Helvetica,Arial,sans-serif';var bw=Math.max(o.measureText(l.nome).width+120*DPR,Math.min(CW*.8,460*DPR));
-    var bx=CW/2-bw/2,by=CH-78*DPR;o.fillStyle='rgba(250,247,241,.94)';o.fillRect(bx,by,bw,62*DPR);o.fillStyle='#C2603F';o.fillRect(bx,by,3*DPR,62*DPR);
-    txt('lugar mapeado',bx+14*DPR,by+18*DPR,11,'#C2603F','left',600);txt(l.nome+' · '+l.sub,bx+14*DPR,by+36*DPR,15,'#1A1916','left',600);
+    var bx=CW/2-bw/2,by=CW/DPR<560?150*DPR:CH-78*DPR;o.fillStyle='rgba(250,247,241,.94)';o.fillRect(bx,by,bw,62*DPR);o.fillStyle='#C2603F';o.fillRect(bx,by,3*DPR,62*DPR);
+    txt(st.banner.novo?'área liberada':'lugar mapeado',bx+14*DPR,by+18*DPR,11,st.banner.novo?'#4E7A3C':'#C2603F','left',600);txt(l.nome+' · '+l.sub,bx+14*DPR,by+36*DPR,15,'#1A1916','left',600);
     o.font=(12*DPR)+'px "Helvetica Neue",Helvetica,Arial,sans-serif';var tt=l.txt;while(o.measureText(tt).width>bw-28*DPR&&tt.length>10)tt=tt.slice(0,-2);if(tt!==l.txt)tt=tt.replace(/\s+\S*$/,'')+'…';
     txt(tt,bx+14*DPR,by+53*DPR,12,'#5F5B53');o.globalAlpha=1;}
 }
 function objetivo(){
   if(st.act===0)return {x:tebas.x,y:tebas.y,nome:'tebas'};
-  if(st.act===0.5||st.act===3||st.mode==='storm')return null;
-  var site=siteAtivo(),k=st.steps[site].length;if(k>=3)return null;
+  if(st.mode==='storm'||st.act===0.5)return null;
+  if(st.goto)return st.goto;
+  var site=siteAtivo();if(!site)return null;var k=st.steps[site].length;if(k>=3)return null;
   var cost=OBRAS[site].passos[k].custo,tot=sum(st.stock[site],st.bag);
   if(has(tot,cost)||bagN()>=BAGMAX)return {x:SITE[site].x,y:SITE[site].y,nome:SITE[site].nome};
-  var m=miss(tot,cost);
-  if(st.act===2){if(m.terra&&st.places.indexOf('rep')<0)return {x:LUG[3].x,y:LUG[3].y,nome:'represa seca'};if(m.pedra&&st.places.indexOf('cen')<0)return {x:LUG[4].x,y:LUG[4].y,nome:'centro morto'};}
-  if(st.act===1&&(m.madeira||m.cipo)&&st.places.indexOf('nas')<0)return {x:LUG[2].x,y:LUG[2].y+2,nome:'mata'};
+  var m=miss(tot,cost),ordem=['madeira','cipo','palha','pedra','terra','agua'];
+  for(var i=0;i<ordem.length;i++){var kk=ordem[i];if(m[kk]>0&&!st.found[kk]){var p=maisPerto(kk);if(p)return {x:p.x,y:p.y,nome:MAT[kk].seta,k:kk};}}
   return null;
+}
+var AGUAS=[];(function(){for(var j=0;j<MH;j++)for(var i=0;i<MW;i++)if(T[I(i,j)]===AG){for(var d=0;d<8;d++)if(walk(i+DX[d],j+DY[d])){AGUAS.push({x:i+.5,y:j+.5});break;}}})();
+var pertoCache={k:null,t:-9,p:null};
+function maisPerto(k){
+  if(pertoCache.k===k&&st.t-pertoCache.t<.5&&pertoCache.p&&!pertoCache.p.taken)return pertoCache.p;
+  var best=null,bd=1e9,L=k==='agua'?AGUAS:(NODES[k]||[]);
+  for(var i=0;i<L.length;i++){var ob=L[i];if(ob.taken||!aberta(ob.x,ob.y))continue;var d=Math.hypot(ob.x-ayo.x,ob.y-ayo.y);if(d<bd){bd=d;best=ob;}}
+  pertoCache={k:k,t:st.t,p:best};return best;
+}
+function guiar(){
+  if(st.mode!=='play'||st.t-st.lastSay<3.5)return;var ob=objetivo();if(!ob||!ob.k||st.guided[ob.k])return;
+  st.guided[ob.k]=1;var site=siteAtivo(),n=st.steps[site].length,ps=OBRAS[site].passos[n],mt=MAT[ob.k];
+  say('tebas · onde achar '+NOME[ob.k],P_('Para '+ps.nome+' da '+OBRAS[site].nome+' faltam '+fmt(miss(sum(st.stock[site],st.bag),ps.custo))+'. '+mt.onde+' '+mt.como+' A seta laranja leva à mais próxima.'));
 }
 
 /* ================= HUD ================= */
-var hud={o:document.getElementById('cObj'),b:document.getElementById('cBag'),m:document.getElementById('cMapa'),f:document.getElementById('cFichas')},hudT=0;
+var hud={g:document.getElementById('cGente'),o:document.getElementById('cObj'),b:document.getElementById('cBag'),m:document.getElementById('cMapa'),f:document.getElementById('cFichas')},hudT=0;
 function updHud(){
-  var t='';
+  var t='',ob2=objetivo();
   if(st.act===0)t='encontre tebas no quilombo';
   else if(st.act===0.5)t='converse com tebas';
-  else if(st.act===3)t='protótipo concluído · explore à vontade';
+  else if(st.goto)t='vá até: '+st.goto.nome;
+  else if(st.act>=4)t=st.fim?'protótipo concluído · explore à vontade':'encontre a dra. valéria dentro da aurora';
   else{var site=siteAtivo(),k=st.steps[site].length,ob=OBRAS[site];
-    if(k>=3)t='esperar a tempestade';else{var m=miss(sum(st.stock[site],st.bag),ob.passos[k].custo),f=fmt(m);t=ob.nome+' · '+ob.passos[k].nome+' ('+(k+1)+'/3): '+(f?'faltam '+f:'leve ao canteiro');}}
+    if(k>=3)t='esperar a tempestade';else if(ob2&&ob2.k)t='ache '+NOME[ob2.k]+' · '+MAT[ob2.k].curto;
+    else{var m=miss(sum(st.stock[site],st.bag),ob.passos[k].custo),f=fmt(m);t=ob.nome+' · '+ob.passos[k].nome+' ('+(k+1)+'/3): '+(f?'faltam '+f:'leve ao canteiro');}}
   hud.o.innerHTML='objetivo: <b>'+t+'</b>';
   hud.b.innerHTML='mochila <b>'+bagN()+'/'+BAGMAX+'</b>'+(bagN()?' · '+fmt(st.bag):'');
   hud.m.innerHTML='mapa <b>'+st.places.length+'/'+LUG.length+'</b>';
-  hud.f.innerHTML='fichas <b>'+st.fichas.length+'/2</b>';
+  hud.f.innerHTML='fichas <b>'+st.fichas.length+'/3</b>';
+  hud.g.innerHTML='pessoas <b>'+st.met.length+'/'+GENTE.length+'</b>';
 }
 
 /* ================= laço ================= */
 var last=0;
-function loop(ts){var t=ts/1000,dt=Math.min(.05,t-(last||t));last=t;update(dt);render();hudT-=dt;if(hudT<=0){hudT=.2;updHud();}requestAnimationFrame(loop);}
-revelar();miniRefresh();intro();updHud();requestAnimationFrame(loop);
+function loop(ts){var t=ts/1000,dt=Math.min(.05,t-(last||t));last=t;update(dt);render();hudT-=dt;if(hudT<=0){hudT=.2;updHud();guiar();}atualizaAcao();requestAnimationFrame(loop);}
+revelar();intro();updHud();requestAnimationFrame(loop);
+
+/* guia: cartões dos materiais com os mesmos pixels do jogo */
+(function(){
+  var box=document.getElementById('mats'),orig=g;
+  ['madeira','cipo','palha','pedra','terra','agua'].forEach(function(k){
+    var d=document.createElement('div');d.className='mat';var c=document.createElement('canvas');c.width=28;c.height=32;
+    g=c.getContext('2d');
+    if(k==='madeira')drTree(14,29,0,0);else if(k==='cipo')drCipo(14,29,false,0);else if(k==='palha'){drCapim(9,29,false,0);drBuriti(19,27,false,0);}
+    else if(k==='pedra')drPedra(14,28,false);else if(k==='terra')drTerra(14,27,false);else{g.drawImage(tile(AG,0,0,0),6,18);g.drawImage(tile(AG,0,1,0),2,20);g.drawImage(tile(AG,0,2,1),10,20);}
+    var m=MAT[k];d.appendChild(c);var t=document.createElement('div');
+    t.innerHTML='<h4>'+NOME[k]+'</h4><div class="fase">usada na '+m.fase+'</div><p>'+m.onde+'</p><p>'+m.como+'</p><p><b>Para quê:</b> '+m.usa+'</p>';
+    d.appendChild(t);box.appendChild(d);});
+  g=orig;
+})();
 
 /* ganchos de teste: só com ?teste na URL */
-if(/[?&]teste/.test(location.search))window.__tc={st:st,ayo:ayo,OBJ:OBJ,SITE:SITE,LUG:LUG,
+if(/[?&]teste/.test(location.search))window.__tc={st:st,ayo:ayo,OBJ:OBJ,SITE:SITE,LUG:LUG,Q:Q,setZoom:setZoom,abrir:abrir,NPCS:NPCS,BARR:BARR,riverX:riverX,FENCEX:FENCEX,WALLY:WALLY,
   tp:function(x,y){ayo.x=x;ayo.y=y;ayo.path=null;lastTile=-1;},give:function(k,n){st.bag[k]=(st.bag[k]||0)+n;},
   entregar:entregar,startStorm:startStorm,revealAll:function(){SEEN.fill(1);miniRefresh();},walk:walk,scr:scr,S:function(){return S;}};
 })();
