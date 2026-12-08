@@ -174,6 +174,10 @@ body.em-cena .joy,body.em-cena .acao,body.em-cena #faixa{visibility:hidden}
 #alerta{top:calc(var(--st) + var(--mm) + 136px)}
 @media (max-width:700px){:root{--mm:128px}#missao{width:min(300px,calc(100vw - 150px - var(--sl) - var(--sr)))}}
 @media (orientation:landscape) and (max-height:560px){:root{--mm:104px}#mini{left:auto}.atalhos{left:calc(var(--sl) + 174px);top:calc(var(--st) + 8px)}#alerta{top:auto}}
+:root{--mw:min(330px,calc(100vw - min(158px,42vw) - 24px - var(--sl) - var(--sr)))}
+#mini{width:var(--mw)}#missao{width:var(--mw)}
+@media (max-width:700px){:root{--mw:min(300px,calc(100vw - 150px - var(--sl) - var(--sr)))}#missao{width:var(--mw)}}
+@media (orientation:landscape) and (max-height:560px){:root{--mw:min(300px,38vw)}#missao{width:var(--mw)}}
 </style>
 </head>
 <body>
@@ -229,7 +233,7 @@ function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function lerp(a,b,t){return a+(b-a)*t;}
 
 /* ================= mapa (280 x 280, quatro regiões) ================= */
-var MW=200,MH=200,WALLY=165,FENCEX=146;
+var MW=200,MH=200,WALLY=165,FENCEX=146,BRX=141;
 var GR=0,MA=1,TE=2,AG=3,BA=4,ES=5,RU=6,MR=7,TR=8,PO=9,BL=10,GA=11,FE=12,CQ=13;
 var T=new Uint8Array(MW*MH),SEEN=new Uint8Array(MW*MH),BLK=new Uint8Array(MW*MH),VAR=new Uint8Array(MW*MH),REG=new Uint8Array(MW*MH);
 function I(i,j){return j*MW+i;}
@@ -237,7 +241,7 @@ function inb(i,j){return i>=0&&j>=0&&i<MW&&j<MH;}
 function ter(i,j){return inb(i,j)?T[I(i,j)]:BL;}
 function setT(i,j,t){if(inb(i,j))T[I(i,j)]=t;}
 function walk(i,j){if(!inb(i,j))return false;var k=I(i,j),t=T[k];return t!==AG&&t!==BL&&!BLK[k];}
-var Q={x:60,y:123},OLHO={x:127,y:14},REP={x:126,y:44},BRI=66,LAGO={x:25,y:29},CUP={x:100,y:187},OLARIA={x:36,y:48};
+var Q={x:60,y:123},OLHO={x:127,y:14},REP={x:121,y:44},BRI=66,LAGO={x:25,y:29},CUP={x:100,y:187},OLARIA={x:36,y:48};
 var SITE={A:{x:Q.x-10.5,y:Q.y+13.5,nome:'canteiro da maloca'},B:{x:Q.x-4.5,y:Q.y+13.5,nome:'canteiro da taipa'},C:{x:Q.x+1.5,y:Q.y+13.5,nome:'canteiro da morada'}},DOMO={x:Q.x-14.5,y:Q.y+.5},FAB={x:184.5,y:100};
 var HOUSES=[0,1,2,3,4,5,6,7,8,9].map(function(k){var a=(k*36+18)*Math.PI/180;return [Math.round(Q.x+Math.cos(a)*8.6),Math.round(Q.y+Math.sin(a)*8.6),k%3];});
 var HQ={portao:{x:Q.x+1.5,y:Q.y-18.5},enfermaria:{x:Q.x-11,y:Q.y-10},escola:{x:Q.x+8.5,y:Q.y+13.5},biblioteca:{x:Q.x-15,y:Q.y+7},casaTebas:{x:Q.x+12,y:Q.y-9}};
@@ -252,8 +256,8 @@ var MARCOS=[
  {m:'biblioteca',nome:'biblioteca municipal',x:86,y:40,w:7,d:7,h:48,lug:'bmun',sub:'dr. fernando costa · a "aranha"',abrigo:'na',txt:'O centro cultural que chamam de aranha. Entre as grandes vigas inclinadas, livros inchados de chuva e quadros primitivistas.'},
  {m:'terminal',nome:'terminal urbano central',x:92,y:49,w:10,d:5,h:24,lug:'term',sub:'antiga praça cívica',abrigo:'no',txt:'Marquise de aço, ônibus parados embaixo e uma praça que virou mato em cima. O letreiro perdeu letras.'},
  {m:'shopping',nome:'riopreto shopping',x:103,y:14,w:10,d:6,h:30,lug:'shp',sub:'avenida faria lima',abrigo:'no',txt:'O primeiro shopping da cidade. Vitrines estouradas, estacionamento coberto de capim.'},
- {m:'hospital',nome:'hospital nossa senhora da paz',x:105,y:42,w:8,d:4,h:70,lug:'hos',sub:'avenida anísio haddad',abrigo:'no',txt:'Seis andares fechados desde 2002. Muito antes do colapso, a cidade já passava por ele sem olhar.'},
- {m:'swift',nome:'complexo swift',x:106,y:26,w:9,d:6,h:30,lug:'swi',sub:'perto da represa',abrigo:'no',txt:'Galpões de tijolo e a grande chaminé da antiga fábrica. Já foi indústria, depois escola e cultura. Agora é ponto de referência para quem se perde.'}];
+ {m:'hospital',nome:'hospital nossa senhora da paz',x:106,y:25,w:8,d:4,h:70,lug:'hos',sub:'avenida anísio haddad',abrigo:'no',txt:'Seis andares fechados desde 2002. Muito antes do colapso, a cidade já passava por ele sem olhar.'},
+ {m:'swift',nome:'complexo swift',x:136,y:46,w:9,d:6,h:30,lug:'swi',sub:'ao lado da represa',abrigo:'no',txt:'Galpões de tijolo e a grande chaminé da antiga fábrica. Já foi indústria, depois escola e cultura. Agora é ponto de referência para quem se perde.'}];
 var POSTOS=[],OBJ=[],BRIDGES=[],FENCE=[],GATE=[];
 function roadY(i){return 59+Math.round(3*Math.sin(i/13));}
 function regiao(i,j){if(j>WALLY)return 3;if(i>=FENCEX)return 2;if(j<=rioY(i)+2)return 1;return 0;}
@@ -496,7 +500,7 @@ var FICHAS=[
  {id:'enxaimel',t:'Enxaimel e casas de colono',per:'séculos XIX–XX',txt:'Estrutura autoportante de madeira (Fachwerk), trazida por imigrantes germânicos ao Sul. Baldrame sobre fundação de pedra; esteios encaixados; peças horizontais e diagonais travando o quadro, presas com cavilhas de madeira; vãos preenchidos com adobe, tijolo ou taipa de mão. As diagonais impedem o quadro de virar losango.',f:'dossiê, seção 3.1'},
  {id:'higienismo',t:'A proibição higienista da taipa',per:'fim do XIX–início do XX',txt:'Códigos de posturas proibiram a taipa nas áreas urbanas, associando-a à pobreza e à falta de higiene. Em Campo Grande (MS), os códigos de 1905 e 1921 levaram à proibição no centro; a casa do Museu José Antônio Pereira é a única remanescente em taipa de mão na cidade. Na história, o Código Sanitário 2079 repete essa lógica.',f:'Freitas (2026)'},
  {id:'moderno',t:'Autoconstrução: o moderno que vira vernacular',per:'século XX–hoje',txt:'Lara (2009) estudou casas autoconstruídas em bairros populares de Belo Horizonte nas décadas de 1950 e 1960: os construtores populares se apropriaram do vocabulário da arquitetura moderna. Hoje o vernacular é referência para a construção sustentável (Nguyen et al., 2019), e a voz dos moradores ainda é pouco estudada (Zong et al., 2025).',f:'Lara (2009); Nguyen et al. (2019); Zong et al. (2025)'},
- {id:'casaescola',t:'A Casa-Escola',per:'2084 · Aldeia Modelo UFSCar',txt:'Cada técnica pelo seu desempenho: taipa de pilão no térreo a oeste (massa térmica), pau a pique leve sobre a laje, enxaimel onde abrem as janelas, palha ventilada com abertura no topo, beirais de 1,5 m. Bota e chapéu contra a água. Medido: 29 °C dentro, 53 °C fora. Patrimônio que se usa todo dia (ICOMOS, 1999).',f:'Lara (2009); ICOMOS (1999); Costa (1937)'}
+ {id:'casaescola',t:'A Casa-Escola',per:'2084 · Aldeia Modelo UFSCar',txt:'Cada técnica pelo seu desempenho: taipa de pilão no térreo a oeste (massa térmica), pau a pique leve sobre a laje, enxaimel onde abrem as janelas, palha ventilada com abertura no topo, beirais de 1,5 m. Bota e chapéu contra a água. Medido: 30 °C dentro, 43 °C fora. Patrimônio que se usa todo dia (ICOMOS, 1999).',f:'Lara (2009); ICOMOS (1999); Costa (1937)'}
 ];
 var LUG=[
  {id:'rod',nome:'rodovia fervida',sub:'acesso à BR-153',x:90,y:roadY(90),txt:'Asfalto ondulado e carcaças cobertas de fuligem. Foi por aqui que Lina veio de Nova Granada, andando à noite.'},
@@ -615,6 +619,15 @@ function cena(L,fim){var i=0;
   prox();
 }
 function titulo(n){st.cap=n;st.banner={l:{nome:'capítulo '+n,sub:CAPS[n].nome,txt:CAPS[n].per},t:0,rot:'a história continua'};if(n>=2)salvar();som('ok');}
+var POVO=null;
+function povo(){if(POVO)return POVO;POVO=[];var px=HQ.portao.x,py=HQ.portao.y,k=0,n=0,
+  tops=['#F2EFE8','#DCD7CC','#E8E4DC','#F2EFE8','#C9B79A','#B8C4C8','#D9C29A','#E6DCC8'],peles=['#C99B7A','#8A5A3C','#5C3A26','#E3B89A','#7A4E36','#A8765A'],cab=['#1E1814','#3A2A1E','#9A9A98','#5C4030','#E4DED2','#2A2622'],pern=['#D6D1C7','#8C867B','#6E675C','#B8B2A4'];
+  while(n<200&&k<4000){k++;var dx=(hsh(k,3)-.5)*26,dy=-1.4-hsh(3,k)*12.5;
+    if(Math.abs(dx)<2.4&&dy>-4.2)continue;if(Math.abs(dx)>4+(-dy)*1.4)continue;
+    var x=px+dx,y=py+dy,i=Math.floor(x),j=Math.floor(y);if(!inb(i,j)||BLK[I(i,j)]||T[I(i,j)]===AG)continue;
+    if(POVO.some(function(m){return Math.abs(m.x-x)<.55&&Math.abs(m.y-y)<.55;}))continue;
+    POVO.push({type:'povo',x:x,y:y,o:{f:0,mov:0,face:dx>0?-1:1,legs:pern[k%4],top:tops[k%8],skin:peles[(k*7)%6],hair:cab[(k*5)%6]}});n++;}
+  return POVO;}
 function treme(){tela.classList.remove('treme');void tela.offsetWidth;tela.classList.add('treme');}
 function ficha(id){if(st.fichas.indexOf(id)>=0)return;st.fichas.push(id);atualizaCaderno();floatTxt(wx(ayo.x,ayo.y),wy(ayo.x,ayo.y)-34,'ficha nova no caderno','#4E7A3C');}
 function pularPara(h,m){var alvo=h*60+(m||0),agora=st.clock%1440,d=(alvo-agora+1440)%1440;st.clock+=d;if(st.ev){st.ev.ini+=d;st.ev.fim+=d;}st.w.nightT=noiteDe(st.clock);}
@@ -648,14 +661,14 @@ function intro(){
 function abertura(){
   st.blackout=1;st.bo=1;
   cena([
-   ['da hq para o jogo','Você leu a HQ até o último quadro: Lina desmaiou na Represa Seca, a 52 °C, com a cachorra Bravura ao lado. A história continua aqui. Agora quem constrói é você.','Continuar a história'],
-   ['represa seca · 52 °C','“Só… mais… cem passos.” Escuro. Um latido longe, depois perto. Sombras de chapéu de palha. Uma mão calejada encosta uma cabaça na boca de Lina.'],
+   ['da hq para o jogo','Você leu a HQ até o último quadro: Lina desmaiou na Represa Seca, a 43 °C, com a cachorra Bravura ao lado. A história continua aqui. Agora quem constrói é você.','Continuar a história'],
+   ['represa seca · 43 °C','“Só… mais… cem passos.” Escuro. Um latido longe, depois perto. Sombras de chapéu de palha. Uma mão calejada encosta uma cabaça na boca de Lina.'],
    ['voz no escuro','Bebe devagar, menina. A terra não tem pressa, e você também não deveria ter.'],
    function(){st.blackout=0;},
    ['maloca-enfermaria · aldeia modelo ufscar','Lina acorda numa rede. Fachos de luz atravessam a palha, a fumaça sobe pelo alto. Ela salta e procura a saída.'],
    ['moema','Você está na minha casa de cura. Ninguém sai antes de beber três cuias.'],
    {q:'lina',t:'O que Lina responde?',ops:[['“Eu não fico dentro de paredes.”',1],['“Paredes matam. Me deixa sair.”',1]]},
-   ['moema','Então tem sorte. Isto não é parede. É palha. Ela respira: o ar quente sobe e sai pelo alto, o fresco entra rente ao chão. A palha é cheia de ar, isola. Aqui dentro, 34 °C. Lá fora, 51.',null,ILU('maloca','o ar quente sobe e sai · o fresco entra rente ao chão')],
+   ['moema','Então tem sorte. Isto não é parede. É palha. Ela respira: o ar quente sobe e sai pelo alto, o fresco entra rente ao chão. A palha é cheia de ar, isola. Aqui dentro, 35 °C. Lá fora, 42.',null,ILU('maloca','o ar quente sobe e sai · o fresco entra rente ao chão')],
    ['lina','Uma chaminé que é casa.'],
    ['moema','Uma casa que é pulmão. E agradeça à sua cachorra: foi ela que correu até os nossos coletores e nos levou à represa.'],
    function(){bravura.on=true;bravura.x=ayo.x+1;bravura.y=ayo.y+.6;som('late');},
@@ -678,7 +691,7 @@ function encontroTebas(){
      ['“Sem arquitetos ou sem nomes?”',1,'tebas','É a pergunta certa. Alguém fez cada uma dessas casas. Os estudiosos de hoje criticam aquele olhar pitoresco, de “obra sem autor”.'],
      ['“Então é casa que qualquer um faz, sem saber nada?”',0,'tebas','Ao contrário: é saber de muita gente, passado de mão em mão. Eu sempre devolvo outra pergunta: sem arquitetos ou sem nomes? Alguém fez cada uma dessas casas.']]},
    ['tebas','O território é grande, mas está cercado. Ao norte, o rio Preto, cheio e sem ponte. A leste, a cerca de drones da Aurora, na BR-153. Ao sul, o muro de 6 m. Cada casa que a gente levantar abre um caminho.'],
-   ['tebas','E olhe o relógio no canto: a cada dois segundos passa um minuto. Tempestade, vendaval, calor de 52 °C, granizo, fuligem. Quando o alerta tocar, a seta mostra o abrigo mais próximo. A aldeia também protege.'],
+   ['tebas','E olhe o relógio no canto: a cada dois segundos passa um minuto. Tempestade, vendaval, calor de 43 °C, granizo, fuligem. Quando o alerta tocar, a seta mostra o abrigo mais próximo. A aldeia também protege.'],
    ['moema','Chega de conversa. A chuva vem antes da noite e falta uma maloca para quem chega. Três partes: esteios, estrutura e cobertura. Madeira e cipó na floresta aqui ao lado; palha no capim dourado e nos buritis. Entregue no canteiro tracejado.','Mãos à obra']
   ],function(){st.act=1;st.lastSay=-9;agendar(true);titulo(1);});
 }
@@ -737,8 +750,8 @@ function startStorm(site){
   say('tempestade',P_('O céu fecha. Vento forte e chuva grossa sobre a aldeia…'));
 }
 function medicao(){
-  st.stormSite='D';pularPara(13,0);
-  say('casa-escola · hora 72',P_('Treze horas. Lá fora, 53 °C. O Fiscal-7 entra com os sensores ligados. A aldeia inteira prende a respiração.'),[{t:'Medir',fn:endStorm}],true);
+  st.stormSite='D';pularPara(15,0);
+  say('casa-escola · hora 72',P_('Quinze horas, o pico do dia. Lá fora, 43 °C. O Fiscal-7 entra com os sensores ligados. A aldeia inteira prende a respiração.'),[{t:'Medir',fn:endStorm}],true);
 }
 function endStorm(){
   var site=st.stormSite,ob=OBRAS[site],s=st.steps[site],f=s.indexOf(false),D=site==='D';
@@ -752,7 +765,7 @@ function endStorm(){
     say(mestreDe(site),P_('Resistiu. Cada parte segurou a de cima.')+'<ul>'+li+'</ul>',[{t:'Continuar',fn:{A:cena1,B:cena2,C:cena3}[site]}],true);
   }else{
     som('cai');treme();st.quedas++;st.fail[site]=f;st.steps[site]=s.slice(0,f);
-    var msg=D?'Temperatura interna: 41 °C. Classificação mantida: insalubre. Ainda há horas no relógio: o mutirão refaz a partir de: '+ob.passos[f].nome+'.'
+    var msg=D?'Temperatura interna: 39 °C. Classificação mantida: insalubre. Ainda há horas no relógio: o mutirão refaz a partir de: '+ob.passos[f].nome+'.'
       :(site==='B'?'Uma parede que cai ensina mais que cem que ficam em pé. ':'A tempestade passou. ')+'O que caiu mostra onde corrigir. Refaça a partir de: '+ob.passos[f].nome+'.';
     say(D?'fiscal-7':'tebas',P_(msg)+'<ul>'+li+'</ul>',[{t:'Coletar de novo',fn:function(){}}],true);
   }
@@ -786,7 +799,7 @@ function cena1(){
 }
 function noitePortao(){
   pularPara(3,40);
-  cena([['madrugada · 38 °C','Lina não dorme. O chão do pátio ainda devolve o calor do dia e Bravura ofega. A casa de taipa ao lado está escura e quieta.','Levantar']],
+  cena([['madrugada · 27 °C','Lina não dorme. O chão do pátio ainda devolve o calor do dia e Bravura ofega. A casa de taipa ao lado está escura e quieta.','Levantar']],
    function(){var h=HOUSES[0];st.goto={x:h[0]+.5,y:h[1]+1.6,nome:'encoste a mão na parede de taipa',fn:paredeFria};});
 }
 function paredeFria(){
@@ -1023,8 +1036,8 @@ function fimLonas(ok){
 function cenaFinal(){
   ficha('casaescola');st.salubre=true;st.w.greenT=70;st.w.hazeT=0;st.act=4.5;
   cena([
-   ['casa-escola · 13h · fora, 53 °C','Lina projeta no chão, com os dados do drone, as duas curvas que Tebas riscou com um graveto naquela madrugada.',null,ILU('curvas','fora: 53 °C, em pico · dentro: 29 °C, baixa e atrasada')],
-   ['fiscal-7','Temperatura interna: 29 °C. Umidade: adequada. Qualidade do ar: superior à da Cúpula Aurora em 41%. Classificação revisada: salubre.'],
+   ['casa-escola · 15h · fora, 43 °C','Lina projeta no chão, com os dados do drone, as duas curvas que Tebas riscou com um graveto naquela madrugada.',null,ILU('curvas','fora: 43 °C, em pico · dentro: 30 °C, baixa e atrasada')],
+   ['fiscal-7','Temperatura interna: 30 °C. Umidade: adequada. Qualidade do ar: superior à da Cúpula Aurora em 41%. Classificação revisada: salubre.'],
    ['lina','O calor de agora só vai atravessar a parede de noite. Quando lá fora já tiver esfriado.'],
    ['tebas','Parede pesada embaixo, leve em cima. Grossa onde bate sol, aberta onde passa vento. Você juntou quinhentos anos de história numa casa só.'],
    function(){st.final=true;st.finalT=0;st.auroraT=0;pularPara(20,30);},
@@ -1169,7 +1182,7 @@ function veuAurora(){
 var EVENTOS=[
  {id:'tempestade',nome:'tempestade',art:'a',dano:4,txt:'Chuva grossa, raios e enxurrada.'},
  {id:'vendaval',nome:'vendaval',art:'o',dano:4,txt:'Rajadas que arrancam telhas e levantam poeira.'},
- {id:'calor',nome:'onda de calor extremo',art:'a',dano:3,txt:'O ar passa de 52 °C. Sem sombra, o corpo não aguenta.'},
+ {id:'calor',nome:'onda de calor extremo',art:'a',dano:3,txt:'O ar chega a 43 °C e a noite não refresca. Sem sombra, o corpo não aguenta.'},
  {id:'granizo',nome:'chuva de granizo',art:'a',dano:6,txt:'Pedras de gelo do tamanho de laranjas.'},
  {id:'fuligem',nome:'nuvem de fuligem',art:'a',dano:3,txt:'Fumaça doce e marrom dos canaviais. Difícil respirar.'}];
 function fmtMin(m){m=Math.max(0,Math.ceil(m));var h=Math.floor(m/60),r=m%60;return h?h+' h '+(r<10?'0':'')+r+' min':r+' min';}
@@ -1441,7 +1454,6 @@ function torreVigia(x,y){
 function portao(ob,unseen){
   var x=ob.x,y=ob.y;
   if(unseen){contorno(x-3.5,y-.2,x+3.5,y+.2,8,'#A89E86');return;}
-  if(st.multidao)for(var km=0;km<46;km++){var pm=scr(x-3.4+hsh(km,1)*6.8,y-1.6-hsh(km,2)*5.5);P(pm.x-1,pm.y-6,3,4,['#F2EFE8','#DCD7CC','#E8E4DC'][km%3]);P(pm.x,pm.y-8,1,2,['#C99B7A','#8A5A3C','#5C3A26','#E3B89A'][km%4]);P(pm.x-1,pm.y-2,1,2,'#8C867B');P(pm.x+1,pm.y-2,1,2,'#8C867B');}
   prism(x-3.5,y-.22,x-1.4,y+.22,0,7,'#D9A982','#C98F64','#B5784F',null);prism(x+1.4,y-.22,x+3.5,y+.22,0,7,'#D9A982','#C98F64','#B5784F',null);
   for(var k=0;k<5;k++){var u=k/5,a2=scr(lerp(x-3.4,x-1.5,u),y+.22);P(a2.x,a2.y-4,2,2,'#5F7FA8');}
   torreVigia(x-1.1,y);torreVigia(x+1.1,y);
@@ -1604,6 +1616,7 @@ function drawObj(ob){
   else if(ob.type==='npc')drawNpc(ob);
   else if(ob.type==='ayo')drawAyo();
   else if(ob.type==='bravura')drawBravura();
+  else if(ob.type==='povo'){var pv=scr(ob.x,ob.y);sombra(pv.x,pv.y+1,5,2);pessoa(pv.x,pv.y,ob.o);}
   else if(ob.type==='drone')drawDrone(ob.d);
   else if(ob.type==='fiscal')drawFiscal();
   else if(ob.type==='bicho')drawBicho(ob);
@@ -1728,10 +1741,10 @@ function renderOv(){
   LUG.forEach(function(l){if(st.places.indexOf(l.id)<0||l.id==='rio'||l.id==='bar'||l.id==='aur'||Math.hypot(l.x-ayo.x,l.y-ayo.y)>9)return;var p=oxy(l.x,l.y);if(p.x<-100||p.x>CW+20||p.y<0||p.y>CH+40)return;etiqueta(p.x,p.y,l.nome,l.sub);});
   if(st.places.indexOf('aur')<0){var pc=oxy(CUP.x,CUP.y);if(pc.y<CH+80*DPR&&pc.y>0)txt('cúpula aurora',pc.x,pc.y-64*K,11,'#8FAAB8','center');}
   /* dados das obras */
-  if(st.steps.A.length>=3&&st.fail.A<0){var pa=oxy(SITE.A.x,SITE.A.y);txt('maloca · dentro 34 °C',pa.x,pa.y-38*K,11,'#5F5B53','center');}
+  if(st.steps.A.length>=3&&st.fail.A<0){var pa=oxy(SITE.A.x,SITE.A.y);txt('maloca · dentro 35 °C',pa.x,pa.y-38*K,11,'#5F5B53','center');}
   if(st.act>=3){var pb=oxy(SITE.B.x,SITE.B.y);txt('taipa · dentro 31 °C',pb.x,pb.y-34*K,11,'#5F5B53','center',600);}
-  if(st.act>=4){var pm=oxy(SITE.C.x,SITE.C.y);txt('morada · dentro 32 °C',pm.x,pm.y-36*K,11,'#5F5B53','center',600);}
-  if(st.salubre){var pd4=oxy(SITE.D.x,SITE.D.y);txt('casa-escola · dentro 29 °C',pd4.x,pd4.y-58*K,11,'#5F5B53','center',600);}
+  if(st.act>=4){var pm=oxy(SITE.C.x,SITE.C.y);txt('morada · dentro 33 °C',pm.x,pm.y-36*K,11,'#5F5B53','center',600);}
+  if(st.salubre){var pd4=oxy(SITE.D.x,SITE.D.y);txt('casa-escola · dentro 30 °C',pd4.x,pd4.y-58*K,11,'#5F5B53','center',600);}
   /* barreiras */
   BARR.forEach(function(b){var bi=clamp(Math.floor(b.x),0,MW-1),bj=clamp(Math.floor(b.y),0,MH-1);if(!SEEN[I(bi,bj)])return;var pp=oxy(b.x,b.y);if(pp.x<-60||pp.x>CW+20||pp.y<0||pp.y>CH+40)return;
     var ab=st.open[b.k];etiqueta(pp.x,pp.y,(ab?'':'fechado · ')+b.nome,ab?b.aberto:b.trava,ab?'#4E7A3C':'#C2603F');});
@@ -2289,7 +2302,8 @@ function render(){
   NPCS.forEach(function(n){if(SEEN[I(clamp(Math.floor(n.x),0,MW-1),clamp(Math.floor(n.y),0,MH-1))])L.push({d:n.x+n.y,ob:n});});
   L.push({d:ayo.x+ayo.y,ob:{type:'ayo'}});
   if(bravura.on&&SEEN[I(clamp(Math.floor(bravura.x),0,MW-1),clamp(Math.floor(bravura.y),0,MH-1))])L.push({d:bravura.x+bravura.y,ob:{type:'bravura',x:bravura.x,y:bravura.y}});
-  if(st.infil)DRONES.forEach(function(d){L.push({d:d.x+d.y+2,ob:{type:'drone',d:d,x:d.x,y:d.y}});});if(fiscal.on)L.push({d:fiscal.x+fiscal.y+3,ob:{type:'fiscal'}});
+  if(st.infil)DRONES.forEach(function(d){L.push({d:d.x+d.y+2,ob:{type:'drone',d:d,x:d.x,y:d.y}});});
+  if(st.multidao)povo().forEach(function(m){L.push({d:m.x+m.y,ob:m});});if(fiscal.on)L.push({d:fiscal.x+fiscal.y+3,ob:{type:'fiscal'}});
   L.sort(function(a,b){return a.d-b.d;});sombrasLuz(L);L.forEach(function(e){desenharObj(e.ob);});
   veuAurora();
   PART.forEach(function(p){var sx=snap(p.x-cam.x+W/2),sy=snap(p.y-cam.y+H/2);if(p.smoke){var s=2+(2.2-p.l)*2.4;g.globalAlpha=Math.max(0,p.l/2.2)*.38;ell(sx,sy,s/2+.5,s/2,p.c);g.globalAlpha=1;}else P(sx,sy,1,1,p.c);});
@@ -2563,9 +2577,10 @@ function vibrar(ms){if(VIBRA&&navigator.vibrate)try{navigator.vibrate(ms);}catch
 /* ---------- diálogo ---------- */
 /* ---------- HUD ---------- */
 var miniEl,faixaAtual=null;
+function tempFora(){var h=(st.clock%1440)/60,e=st.ev,onda=e&&e.ativo&&e.tp.id==='calor',mx=onda||st.act<1||st.salubre&&!st.fim?43:st.fim?38:39.5,mn=onda?34:mx-14;return (mx+mn)/2+(mx-mn)/2*Math.cos((h-15)/12*Math.PI);}
 function updHud2(){updHudBase();
-  var e=st.ev,temp=e&&e.ativo&&e.tp.id==='calor'?52:st.fim?43:st.act<1?47:46-Math.floor(st.act)*.5;
-  el('hHora').textContent=hora()+' · '+(temp+Math.sin(st.t*.7)*.3).toFixed(1).replace('.',',')+' °C';
+  var e=st.ev,temp=tempFora();
+  el('hHora').textContent=hora()+' · '+Math.min(43,temp+Math.sin(st.t*.7)*.2).toFixed(1).replace('.',',')+' °C';
   var lin='céu limpo',al=false;if(e){var f=e.ini-st.clock;lin=e.ativo?e.tp.nome+' · '+fmtMin(e.fim-st.clock):e.tp.nome+' em '+fmtMin(f);al=e.ativo||f<=20;}
   el('hTempo').textContent=lin;el('hTempo').className=al?'al':'';
   el('hVida').style.width=st.vida+'%';el('hVida').className=st.vida<40?'baixa':'';el('hBag').textContent=bagN()+'/'+BAGMAX;
@@ -2575,7 +2590,8 @@ function updHud2(){updHudBase();
   var fx=el('faixa');if(st.banner){if(faixaAtual!==st.banner){faixaAtual=st.banner;fx.innerHTML='<small>'+(st.banner.rot||'lugar mapeado')+'</small><b>'+st.banner.l.nome+'</b><span>'+st.banner.l.sub+'</span>';fx.hidden=false;}}else fx.hidden=true;
   desenharMini(el('mini'));if(MENU.aberto&&MENU.aba==='mapa')desenharMapa();
 }
-function desenharMini(cv){var c=cv.getContext('2d'),s=cv.width/MW;c.setTransform(1,0,0,1,0,0);c.fillStyle='#17130D';c.fillRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,0,0);c.imageSmoothingEnabled=false;c.drawImage(mini,0,0);
+function desenharMini(cv){var cw2=Math.round(cv.clientWidth*2),ch2=Math.round(cv.clientHeight*2);if(cw2&&ch2&&(cv.width!==cw2||cv.height!==ch2)){cv.width=cw2;cv.height=ch2;}
+  var c=cv.getContext('2d'),s=cv.width/MW,oy=clamp(ayo.y*s-cv.height/2,0,Math.max(0,MH*s-cv.height));c.setTransform(1,0,0,1,0,0);c.fillStyle='#17130D';c.fillRect(0,0,cv.width,cv.height);c.setTransform(s,0,0,s,0,-oy);c.imageSmoothingEnabled=false;c.drawImage(mini,0,0);
   LUG.forEach(function(l){if(st.places.indexOf(l.id)>=0){c.fillStyle='#F6E8C0';c.fillRect(l.x-3,l.y-3,6,6);}});
   ABRIGOS.forEach(function(a){var i=Math.floor(a.x),j=Math.floor(a.y);if(inb(i,j)&&SEEN[I(i,j)]){c.fillStyle='#6EB4D8';c.fillRect(a.x-4,a.y-4,8,8);}});
   var ob=objetivo();if(ob){c.strokeStyle='#F2A03C';c.lineWidth=4;c.strokeRect(ob.x-9,ob.y-9,18,18);}
@@ -2658,7 +2674,7 @@ function interp(p,v){if(v<=p[0][0])return p[0][1];for(var k=1;k<p.length;k++)if(
 function rioY(i){return Math.round(interp([[0,86],[29,84],[47,81],[71,76],[93,70],[111,61],[126,54],[146,50],[171,44],[199,40]],i)+1.5*Math.sin(i/9));}
 function railY(i){return Math.round(interp([[0,14],[29,21],[50,30],[107,33]],i));}
 function sp310Y(i){return Math.round(interp([[0,133],[29,140],[57,147],[96,156],[143,149],[199,140]],i)+Math.sin(i/13));}
-var BRX=141;
+
 /* [nome, pontos x,y] */
 function aguas(){return [
  ['córrego Piedade',[[0,107],[10,101],[21,97],[33,93],[41,89],[47,83]]],
@@ -2835,13 +2851,13 @@ function desenharMapa(){var cv=el('mapao'),r=cv.getBoundingClientRect();if(!r.wi
   c.fillStyle='#14110C';c.fillRect(0,0,w,h);c.imageSmoothingEnabled=false;c.drawImage(MAPA.base,X(0),Y(0),MW*e,MH*e);
   function rot(s,x,y,cor,tam,ang){var px=X(x),py=Y(y);if(px<-80||py<-30||px>w+80||py>h+30)return;c.save();c.translate(px,py);c.rotate(ang||0);c.font='700 '+((tam||11)*d)+'px "Helvetica Neue",Arial,sans-serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=3.5*d;c.strokeStyle='rgba(20,14,6,.88)';c.strokeText(s,0,0);c.fillStyle=cor;c.fillText(s,0,0);c.restore();}
   var AZ='#BFE8F6',VI='#F0DCA8';
-  MARCOS.forEach(function(m){var px=X(m.x),py=Y(m.y),q=Math.max(4*d,m.w*e/2);c.fillStyle='#F0A848';c.strokeStyle='#2A1A08';c.lineWidth=1.5*d;c.fillRect(px-q,py-q*.7,q*2,q*1.4);c.strokeRect(px-q,py-q*.7,q*2,q*1.4);if(MAPA.z>2.6)rot(m.nome,m.x,m.y-m.d/2-1.5,'#FFE0B0',10);});
-  rot('rio Preto',36,rioY(36)-4,AZ,13,-.1);if(MAPA.z>1.6)rot('rio Preto',170,rioY(170)-4,AZ,12,-.2);
+  MARCOS.forEach(function(m){var px=X(m.x),py=Y(m.y),q=Math.max(4*d,m.w*e/2);c.fillStyle='#F0A848';c.strokeStyle='#2A1A08';c.lineWidth=1.5*d;c.fillRect(px-q,py-q*.7,q*2,q*1.4);c.strokeRect(px-q,py-q*.7,q*2,q*1.4);if((MAPA.z>2.6||MAPA.tudo))rot(m.nome,m.x,m.y-m.d/2-1.5,'#FFE0B0',10);});
+  rot('rio Preto',36,rioY(36)-4,AZ,13,-.1);if(MAPA.z>1.6||MAPA.tudo)rot('rio Preto',170,rioY(170)-4,AZ,12,-.2);
   rot('córr. Piedade',20,95,AZ,11,-.4);rot('córr. dos Macacos',118,152,AZ,11,.5);rot('represa',REP.x,REP.y-9,AZ,11);
   rot('BR-153',BRX,92,VI,11,1.571);rot('antiga fábrica',FAB.x,FAB.y-6,'#FFE0B0',10);rot('SP-310 · Washington Luís',112,sp310Y(112)+5,VI,11,-.08);rot('ferrovia',84,railY(84)-3,VI,10,.05);
   rot('ALDEIA MODELO UFSCar',Q.x,Q.y-13,'#FFB86A',13);rot('Floresta Estadual',24,134,'#CDECA8',11);rot('do Noroeste Paulista',24,139,'#CDECA8',11);rot('centro',80,6,'#EEE8D8',12);rot('Aurora',CUP.x,CUP.y,'#D4F4FC',13);rot('distrito industrial',128,122,'#EEE8D8',10);rot('canavial',172,14,'#EEE8D8',11);rot('Mirassol ←',11,112,'#EEE8D8',10);rot('N ↑',191,8,'#FFE0B0',12);rot('Cedral ↘',186,160,'#EEE8D8',10);
-  POSTOS.forEach(function(p){var px=X(p.x),py=Y(p.y),q=6*d;c.fillStyle='#FBF8F0';c.fillRect(px-q,py-q,q*2,q*2);c.fillStyle='#C8302A';c.fillRect(px-q*.28,py-q*.75,q*.56,q*1.5);c.fillRect(px-q*.75,py-q*.28,q*1.5,q*.56);if(MAPA.z>2.6)rot(p.nome.replace('posto de saúde ','posto '),p.x,p.y+5,'#FFC8C0',10);});
-  ABRIGOS.forEach(function(a){if(!SEEN[I(Math.floor(a.x),Math.floor(a.y))])return;c.fillStyle='#6EB4D8';c.fillRect(X(a.x)-3*d,Y(a.y)-3*d,6*d,6*d);if(MAPA.z>3&&a.tipo!=='marco')rot(a.nome,a.x,a.y-4,'#C4E4F4',10);});
+  POSTOS.forEach(function(p){var px=X(p.x),py=Y(p.y),q=6*d;c.fillStyle='#FBF8F0';c.fillRect(px-q,py-q,q*2,q*2);c.fillStyle='#C8302A';c.fillRect(px-q*.28,py-q*.75,q*.56,q*1.5);c.fillRect(px-q*.75,py-q*.28,q*1.5,q*.56);if((MAPA.z>2.6||MAPA.tudo))rot(p.nome.replace('posto de saúde ','posto '),p.x,p.y+5,'#FFC8C0',10);});
+  ABRIGOS.forEach(function(a){if(!SEEN[I(Math.floor(a.x),Math.floor(a.y))])return;c.fillStyle='#6EB4D8';c.fillRect(X(a.x)-3*d,Y(a.y)-3*d,6*d,6*d);if((MAPA.z>3||MAPA.tudo)&&a.tipo!=='marco')rot(a.nome,a.x,a.y-4,'#C4E4F4',10);});
   FAUNA.forEach(function(a){if(a.bicho==='onca'&&VISTOS.indexOf('onca')>=0&&SEEN[I(Math.floor(a.x),Math.floor(a.y))]){c.strokeStyle='#FF6A30';c.lineWidth=2*d;c.beginPath();c.arc(X(a.x),Y(a.y),5.6*e,0,7);c.stroke();}});
   var ob=objetivo();if(ob){c.strokeStyle='#FFB03C';c.lineWidth=3*d;c.setLineDash([6*d,5*d]);c.beginPath();c.moveTo(X(ayo.x),Y(ayo.y));c.lineTo(X(ob.x),Y(ob.y));c.stroke();c.setLineDash([]);c.beginPath();c.arc(X(ob.x),Y(ob.y),9*d,0,7);c.stroke();}
   c.fillStyle='#FF5A2C';c.strokeStyle='#FFF';c.lineWidth=2*d;c.beginPath();c.arc(X(ayo.x),Y(ayo.y),6*d,0,7);c.fill();c.stroke();
@@ -3163,7 +3179,7 @@ atualizaCaderno();revelar();updHud();requestAnimationFrame(loop);
 })();
 
 /* ganchos de teste: só com ?teste na URL */
-if(/[?&]teste/.test(location.search))window.__tc={SPR:SPR,ir:function(n){restaurar({cap:n});},OBRAS:OBRAS,DRONES:DRONES,PLACA:PLACA,bravura:bravura,HQ:HQ,tebas:tebas,lis:lis,T:T,I:I,retrato:retrato,ilu:ilu,P_:P_,ILU:ILU,REP:REP,BAG:function(){return BAGMAX;},M:MARCOS,F:FAUNA,P:POSTOS,V:function(){return VIDAS},MAPA:MAPA,say:say,fechar:fechar,menu:abrirMenu,cena1:cena1,falar:falar,ABR:ABRIGOS,EV:EVENTOS,perto:abrigoPerto,st:st,ayo:ayo,OBJ:OBJ,SITE:SITE,LUG:LUG,Q:Q,abrir:abrir,NPCS:NPCS,BARR:BARR,rioY:rioY,FENCEX:FENCEX,WALLY:WALLY,
+if(/[?&]teste/.test(location.search))window.__tc={SPR:SPR,povo:povo,SEEN:SEEN,ir:function(n){restaurar({cap:n});},OBRAS:OBRAS,DRONES:DRONES,PLACA:PLACA,bravura:bravura,HQ:HQ,tebas:tebas,lis:lis,T:T,I:I,retrato:retrato,ilu:ilu,P_:P_,ILU:ILU,REP:REP,BAG:function(){return BAGMAX;},M:MARCOS,F:FAUNA,P:POSTOS,V:function(){return VIDAS},MAPA:MAPA,say:say,fechar:fechar,menu:abrirMenu,cena1:cena1,falar:falar,ABR:ABRIGOS,EV:EVENTOS,perto:abrigoPerto,st:st,ayo:ayo,OBJ:OBJ,SITE:SITE,LUG:LUG,Q:Q,abrir:abrir,NPCS:NPCS,BARR:BARR,rioY:rioY,FENCEX:FENCEX,WALLY:WALLY,
   tp:function(x,y){ayo.x=x;ayo.y=y;ayo.path=null;lastTile=-1;},give:function(k,n){st.bag[k]=(st.bag[k]||0)+n;},
   entregar:entregar,startStorm:startStorm,revealAll:function(){SEEN.fill(1);miniRefresh();},walk:walk,scr:scr,S:function(){return S;}};
 })();
