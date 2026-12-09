@@ -178,6 +178,12 @@ body.em-cena .joy,body.em-cena .acao,body.em-cena #faixa{visibility:hidden}
 #mini{width:var(--mw)}#missao{width:var(--mw)}
 @media (max-width:700px){:root{--mw:min(300px,calc(100vw - 150px - var(--sl) - var(--sr)))}#missao{width:var(--mw)}}
 @media (orientation:landscape) and (max-height:560px){:root{--mw:min(300px,38vw)}#missao{width:var(--mw)}}
+#mini{right:auto;left:calc(var(--sl) + 8px);top:calc(var(--st) + 112px);width:150px;height:84px;border:1px solid var(--linha);box-shadow:none}
+#missao{top:calc(var(--st) + 8px)}
+.atalhos{right:auto;left:calc(var(--sl) + 8px);top:calc(var(--st) + 204px)}
+#alerta{top:calc(var(--st) + 128px)}
+@media (max-width:700px){:root{--mw:min(300px,calc(100vw - 186px - var(--sl) - var(--sr)))}#alerta{top:calc(var(--st) + 252px)}}
+@media (orientation:landscape) and (max-height:560px){#mini{left:calc(var(--sl) + 174px);top:calc(var(--st) + 8px);width:120px;height:68px}.atalhos{left:calc(var(--sl) + 174px);top:calc(var(--st) + 84px)}#alerta{top:auto;bottom:calc(var(--sb) + 8px)}}
 </style>
 </head>
 <body>
@@ -308,13 +314,13 @@ function gen(){
   }
   for(j=REP.y-9;j<=REP.y+9;j++)for(i=REP.x-12;i<=REP.x+12;i++){
     if(Math.pow((i-REP.x)/11,2)+Math.pow((j-REP.y)/7.5,2)<1)setT(i,j,BA);
-    if(Math.pow((i-REP.x+1)/4,2)+Math.pow((j-REP.y-.5)/2.8,2)<1)setT(i,j,AG);}
+  }
   for(j=OLARIA.y-6;j<=OLARIA.y+6;j++)for(i=OLARIA.x-6;i<=OLARIA.x+6;i++)if(Math.hypot(i-OLARIA.x,j-OLARIA.y)<4+fbm(i/2,j/2)*1.5)setT(i,j,BA);
   for(j=60;j<WALLY-1;j++)for(i=FENCEX+3;i<MW;i++)if(fbm(i/5+20,j/5)>.52)setT(i,j,RU);
   for(i=44;i<113;i++)for(j=9;j<rioY(i)-6;j++)if(fbm(i/5+70,j/5)>.28)setT(i,j,RU);
   for(j=92;j<=118;j++)for(i=116;i<=138;i++)if(fbm(i/4+5,j/4)>.35)setT(i,j,RU);
   for(j=150;j<=163;j++)for(i=25;i<=48;i++)if(fbm(i/4+11,j/4+3)>.4)setT(i,j,RU);
-  for(j=OLHO.y;j<=REP.y;j++){var x=OLHO.x+5*Math.sin((j-OLHO.y)/11)-(j-OLHO.y)*.09,x0=Math.round(x);setT(x0,j,AG);if(j%3!==0)setT(x0+1,j,AG);}
+  for(j=OLHO.y;j<=REP.y-10;j++){var x=OLHO.x+5*Math.sin((j-OLHO.y)/11)-(j-OLHO.y)*.09,x0=Math.round(x);setT(x0,j,AG);if(j%3!==0)setT(x0+1,j,AG);}
   for(j=OLHO.y-3;j<=OLHO.y+3;j++)for(i=OLHO.x-3;i<=OLHO.x+3;i++)if(Math.hypot(i-OLHO.x,j-OLHO.y)<2.3)setT(i,j,AG);
   for(j=LAGO.y-7;j<=LAGO.y+7;j++)for(i=LAGO.x-7;i<=LAGO.x+7;i++)if(Math.hypot(i-LAGO.x,(j-LAGO.y)*1.2)<4.5+fbm(i/3,j/3)*2)setT(i,j,AG);
   corregos();
@@ -519,7 +525,7 @@ var LUG=[
  {id:'flo',nome:'floresta do noroeste paulista',sub:'a sudoeste, ao lado da aldeia modelo',x:22,y:132,txt:'A floresta estadual voltou a crescer em volta do antigo IPA. Dá madeira, cipó e sombra; as cobras voltaram com ela.'},
  {id:'bib',nome:'biblioteca enterrada',sub:'livros em caixas de adobe',x:HQ.biblioteca.x,y:HQ.biblioteca.y+2.5,txt:'Semienterrada em taludes de terra para ficar fresca. Guarda os estudos sobre a arquitetura vernacular.'},
  {id:'cte',nome:'casa de tebas',sub:'morada inteira com varanda',x:HQ.casaTebas.x,y:HQ.casaTebas.y+2,txt:'Esteios fincados, paredes grossas de terra, varanda em volta e uma horta de mandioca. Lá dentro, um volume redondo coberto por um pano.'},
- {id:'olh',nome:'olho d’água',sub:'nascente do córrego',x:OLHO.x,y:OLHO.y+2,txt:'Um fio de água limpa que desce até a represa. Bom para o barro da taipa.'},
+ {id:'olh',nome:'olho d’água',sub:'nascente do córrego',x:OLHO.x,y:OLHO.y+2,txt:'Um fio de água limpa que some na terra antes de alcançar a represa. Bom para o barro da taipa.'},
  {id:'rep',nome:'represa seca',sub:'seca desde 2039',x:REP.x,y:REP.y-2,txt:'Foi aqui que Lina desmaiou. A lama rachou em placas: barro com argila demais encolhe ao secar e racha.'},
  {id:'gal',nome:'galpões abandonados',sub:'antigo distrito industrial',x:128,y:104,txt:'Estruturas de aço e concreto caídas. O entulho vira pedra para alicerce.'},
  {id:'pos',nome:'posto da rodovia',sub:'sem combustível desde 2041',x:126,y:roadY(126)+5.5,txt:'Bombas secas e carros parados. Há pedra solta entre os escombros.'},
@@ -572,6 +578,7 @@ var ayo={x:start.x,y:start.y,face:-1,walk:0,moving:false,path:null,cb:null,act:0
 var tebas={type:'npc',who:'tebas',x:HQ.escola.x-2.2,y:HQ.escola.y+2.4,face:-1,fixed:1};
 var moema={type:'npc',who:'moema',x:HQ.enfermaria.x+1.6,y:HQ.enfermaria.y+2.4,face:1,fixed:1};
 var lis={type:'npc',who:'lis',x:HQ.escola.x+2.2,y:HQ.escola.y+1.6,hx:HQ.escola.x+2.2,hy:HQ.escola.y+1.6,face:-1,fixed:1,segue:false};
+var benedita={type:'npc',who:'benedita',x:HQ.portao.x-1.5,y:HQ.portao.y-1.9,face:1,fixed:1};
 var bravura={x:start.x+1,y:start.y+.6,on:false,face:1,f:0,mov:false,fica:false,wag:0};
 var NPCS=[tebas,moema,lis].concat(GENTE.map(function(p){return {type:'npc',who:'gente',id:p.id,nome:p.nome,x:p.x,y:p.y,c:p.c,falas:p.falas,i:0,face:-1,fixed:1};}));
 var fiscal={x:start.x,y:start.y+12,on:false,blink:0};
@@ -1065,14 +1072,24 @@ function portaoFinal(){
    ['tebas','(Pega o pilão.) Não cabem ainda. Mas a terra dá.'],
    ['dra. valéria','(Baixo, só para Tebas.) Fui eu que carimbei o seu relatório, Guilherme. Eu tinha 21 anos.'],
    ['lina','Minha avó. Benedita. Uma van branca da Aurora, em Nova Granada.'],
-   ['dra. valéria','(Demora a responder.) Benedita… Eu conheço esse nome.'],
+   ['dra. valéria','(Demora a responder. Depois dá um passo para o lado.) Foi ela que nos trouxe.'],
+   function(){som('late');NPCS.push(benedita);bravura.wag=4;},
+   ['portão','A multidão se abre. Uma senhora de turbante, as mãos rachadas de cal e cimento, vem andando devagar. Bravura dispara antes de todo mundo.'],
+   ['benedita','Eu escrevi para você procurar o homem do pilão, menina. Sabia que você ia achar.'],
+   ['lina','(Pela primeira vez, não conta os passos. Corre.) Vó!'],
+   ['benedita','Me levaram para remendar a cúpula. Concreto rachando de calor, e eles querendo que eu tapasse com massa. Eu tapei. E, de noite, ensinei a turma dos geradores a ler rachadura.'],
+   ['benedita','Quando a luz caiu, ninguém lá dentro sabia para onde ir. Eu sabia: para o lado de onde vinha o som do pilão. Abrimos a galeria de drenagem e viemos andando.'],
+   ['tebas','(Tira o chapéu.) Mestra.'],
+   ['benedita','Guilherme. Você ainda assina com o pilãozinho no canto. (Olha a Casa-Escola por cima do ombro dele.) E a menina aprendeu a socar.'],
+   ['lina','Aprendi a ler as listras, vó. Cada uma é um dia em que eu não desisti.'],
+   ['benedita','(Arregaça as mangas.) Três mil pares de mãos. Dá para levantar uma cidade. Quem nunca pisou barro aprende hoje.'],
    ['fiscal-7','Sem ordens da Aurora. Solicito recertificação pelo Aldeia Modelo UFSCar. Eu sempre digo a verdade.'],
    ['caderno de lina · última página','Toda tradição é uma parede que ainda está sendo socada. O saber não tem dono, tem herdeiro.']
   ],fim);
 }
 function fim(){
   st.fim=true;st.act=5;apagarSave();abrir('S',true);som('ok');
-  say('fim do volume 1',P_('Lina chegou medindo tudo para fugir. Fica medindo tudo para construir.')+'<ul><li><b>Fichas no caderno:</b> '+st.fichas.length+' de '+FICHAS.length+'</li><li><b>Debates acertados de primeira:</b> '+st.deb.ok+' de '+st.deb.total+'</li><li><b>Paredes que caíram e ensinaram:</b> '+st.quedas+'</li><li><b>Lugares mapeados:</b> '+st.places.length+' de '+LUG.length+'</li><li><b>Pessoas do território:</b> '+st.met.length+' de '+GENTE.length+'</li></ul>'+P_('No Volume 2: encontrar Benedita. O caderno completo, com a linha do tempo em seis camadas, está no menu (☰), na aba caderno.'),
+  say('fim do volume 1',P_('Lina chegou medindo tudo para fugir. Fica medindo tudo para construir, agora ao lado da avó.')+'<ul><li><b>Fichas no caderno:</b> '+st.fichas.length+' de '+FICHAS.length+'</li><li><b>Debates acertados de primeira:</b> '+st.deb.ok+' de '+st.deb.total+'</li><li><b>Paredes que caíram e ensinaram:</b> '+st.quedas+'</li><li><b>Lugares mapeados:</b> '+st.places.length+' de '+LUG.length+'</li><li><b>Pessoas do território:</b> '+st.met.length+' de '+GENTE.length+'</li></ul>'+P_('No Volume 2: três mil pessoas, uma cidade de terra para levantar e uma cúpula apagada para desmontar. O caderno completo, com a linha do tempo em seis camadas, está no menu (☰), na aba caderno.'),
     [{t:'Continuar explorando',fn:function(){}},{t:'Jogar de novo',claro:1,fn:function(){location.reload();}}],true);
 }
 var FALAS={moema:['A palha se troca junto, a aldeia inteira. A casa se renova e a gente também.','O cipó amarra como amarramos a gente: firme, mas deixando respirar.','Valéria chama a gente de Expostos. Nós já éramos expostos muito antes do calor.','Ninguém soca mais de vinte minutos seguidos. Cansado soca mal, e parede mal socada cai.','Não cabem ainda. Mas a gente sabe fazer caber.'],
@@ -1081,6 +1098,7 @@ function falar(n){
   if(n.who==='tebas'){(st.act===0?encontroTebas:dica)();return;}
   if(n.who==='moema'||n.who==='lis'){say(n.who,P_(FALAS[n.who][st.fim?4:clamp((st.cap||1)-1,0,3)]));return;}
   if(n.who==='valeria'){say('dra. valéria',P_('Eu acreditava que ordem e máquina salvavam vidas. Me ensinem a socar.'));return;}
+  if(n.who==='benedita'){say('benedita',P_(['Onde se constrói com o chão, se vive. Eu escrevi, o Guilherme desenhou, e você fez.','Lá dentro eu contava as rachaduras do concreto como você conta passos. Cada uma era um dia a menos para a cúpula.','Caderno bom é caderno sujo de barro. O seu já está quase no ponto.'][Math.floor(st.t/7)%3]));return;}
   if(n.who==='crianca'){say('criança',P_('Lina, a parede de terra é fria de tarde!'));return;}
   if(st.met.indexOf(n.id)<0){st.met.push(n.id);atualizaCaderno();}
   say(n.nome,P_(n.falas[n.i%n.falas.length]));n.i++;
@@ -1264,7 +1282,7 @@ function regiaoTravada(x,y){var i=clamp(Math.floor(x),0,MW-1),j=clamp(Math.floor
 function alvos(i0,j0,i1,j1){
   var L=[];
   noChunk(i0,j0,i1,j1,function(ob){if(ob.type==='no'&&!ob.taken&&SEEN[I(Math.floor(ob.x),Math.floor(ob.y))])L.push({no:ob,nome:ROT[ob.k],x:ob.x,y:ob.y,h:12,r:1.3,fn:function(){coletar(ob);}});});
-  NPCS.forEach(function(n){if(n.x<i0-2||n.x>i1+2||n.y<j0-2||n.y>j1+2)return;L.push({gente:1,nome:n.nome||({crianca:'criança',valeria:'dra. valéria'}[n.who]||n.who),x:n.x,y:n.y,h:10,r:1.6,fn:function(){falar(n);}});});
+  NPCS.forEach(function(n){if(n.x<i0-2||n.x>i1+2||n.y<j0-2||n.y>j1+2)return;L.push({gente:1,nome:n.nome||({crianca:'criança',valeria:'dra. valéria',benedita:'vó benedita'}[n.who]||n.who),x:n.x,y:n.y,h:10,r:1.6,fn:function(){falar(n);}});});
   ['A','B','C','D'].forEach(function(s){if(s==='D'&&st.act!==4)return;L.push({nome:SITE[s].nome,x:SITE[s].x,y:SITE[s].y,h:12,r:s==='D'?2.4:1.9,larg:s==='D'?1.5:.9,fn:function(){entregar(s);}});});
   if(bravura.on)L.push({gente:1,bravura:1,nome:'bravura',x:bravura.x,y:bravura.y,h:4,r:1.3,larg:-.5,fn:carinho});
   POSTOS.forEach(function(p){if(p.x>i0-2&&p.x<i1+2&&p.y>j0-2&&p.y<j1+2)L.push({posto:1,nome:p.nome,x:p.x,y:p.y,h:14,r:1.6,fn:function(){atender(p);}});});
@@ -2042,6 +2060,7 @@ function drawNpc(n){
     P(x+5.5,y-6,6,5,'#6E4E32');P(x+5.5,y-6,6,1,'#A8845A');P(x+8,y-18-lift,1.5,13,'#8C6A44');P(x+6.5,y-7-lift,4.5,2,'#5C4028');P(x+4,y-10-lift*.6,4,1.5,'#A06E4A');return;}
   if(n.who==='moema'){pessoa(x,y,{f:n.f||0,mov:n.mov,face:n.face,legs:'#52483C',top:'#8C4E32',skin:'#8E5A3A',hair:'#17110E',longHair:1});P(x-2,y-14,5,.5,'#E8E0CC');P(x-2,y-19,.5,1,'#B8382C');P(x-3,y-21.5,6,.5,'#C2603F');return;}
   if(n.who==='lis'){pessoa(x,y,{f:n.f||0,mov:n.mov,face:n.face,legs:'#4E5260',top:'#CFC6B4',skin:'#E0AE90',hair:'#B4522A',longHair:1});P(x-3,y-9,6.5,3,'#6E4E32');P(x-1,y-9,.5,3,'#C8C4BC');return;}
+  if(n.who==='benedita'){pessoa(x,y,{f:0,mov:0,face:n.face,legs:'#8A6A4A',top:'#D9C29A',skin:'#6E4430',hair:'#E8E4DC'});P(x-3.5,y-20.5,7,3.5,'#D9A03A');P(x-3.5,y-18,7,1,'#C2452F');P(x-2,y-21.5,4,1.5,'#E8B85A');P(x-1,y-20,1,1,'#C2452F');P(x+1.5,y-19.5,1,1,'#C2452F');return;}
   if(n.who==='valeria'){pessoa(x,y,{f:0,mov:0,face:n.face,legs:'#D6D1C7',top:'#E8EAE6',skin:'#CFA284',hair:'#9A9A98'});P(x-3,y-14,6.5,1,'#4F8FC0');P(x+1,y-12,1.5,1,'#4F8FC0');return;}
   if(n.who==='gente'){var c=n.c;pessoa(x,y,{f:0,mov:0,face:n.face,legs:c[0],top:c[1],skin:c[3],hair:c[4],longHair:c[5]});
     if(n.id==='valeria'){P(x-3,y-14,6.5,8,'#E8EAE6');P(x,y-14,.5,8,'#A8B0B0');P(x+1,y-12,1.5,1,'#4F8FC0');P(x-2,y-18.5,5,.5,'#4A5458');}
@@ -2410,6 +2429,13 @@ function retrato(cv,quem){
     P(38,72,24,10,'#F2EFE8');P(38,72,24,1,'#D6D1C7');P(34,80,32,3,'#4F8FC0');P(32,85,36,2,'#7FB2D8');P(30,80,4,20,'#4F8FC0');P(66,80,4,20,'#4F8FC0');P(48,90,4,4,'#C2383F');
     ell(50,25,22,11,'#8C867B');P(28,25,44,6,'#8C867B');P(28,30,5,20,'#8C867B');P(67,30,5,20,'#6E685E');ell(44,22,10,5,'#A9A49A');
     if(holo){for(j=0;j<100;j+=2)P(0,j,100,1,'rgba(79,143,192,.28)');P(0,0,100,100,'rgba(160,220,240,.2)');P(0,34,100,3,'rgba(255,255,255,.4)');P(0,71,100,1,'rgba(255,255,255,.4)');}
+  }else if(nm==='benedita'||nm==='vó benedita'){
+    P(0,0,100,100,'#F2D9A0');for(i=0;i<100;i+=9)P(0,i,100,4,i%18?'#E9C987':'#EFD294');
+    busto({top:'#D9C29A',topS:'#B89E72',skin:'#6E4430',skinS:'#4E2E1E',skinL:'#86583E',brow:'#E8E4DC',lip:'#3E2016',rugas:1,sorri:1});
+    P(30,36,4,10,'#E8E4DC');P(66,36,4,10,'#D2CEC4');
+    ell(50,20,25,15,'#D9A03A');P(27,22,46,11,'#D9A03A');ell(56,13,13,8,'#E8B85A');P(27,31,46,3,'#C2452F');P(27,34,46,1,'#9E3424');ell(74,24,6,9,'#C98A2E');
+    for(i=0;i<7;i++){disc(32+i*6,24+(i%2)*4,1,'#C2452F');disc(35+i*6,16+(i%2)*3,1,'#F6EBCB');}
+    disc(29,58,2,'#F2C46B');disc(71,58,2,'#F2C46B');P(40,78,20,2,'#B5784F');P(22,90,12,10,'#6E4430');P(23,91,10,2,'#C9A98A');P(25,95,7,1,'#C9A98A');
   }else if(nm==='bravura'){
     fundoR('#F2E3B8','#E5D0A9');ell(50,108,28,26,'#C98A4B');ell(46,108,22,24,'#D9A066');
     ell(26,42,9,16,'#8A5A2E');ell(74,42,9,16,'#7A4E26');ell(50,48,25,23,'#B77A3F');ell(48,47,22,21,'#C98A4B');ell(50,36,8,6,'#D9A066');
@@ -2596,7 +2622,7 @@ function desenharMini(cv){var cw2=Math.round(cv.clientWidth*2),ch2=Math.round(cv
   ABRIGOS.forEach(function(a){var i=Math.floor(a.x),j=Math.floor(a.y);if(inb(i,j)&&SEEN[I(i,j)]){c.fillStyle='#6EB4D8';c.fillRect(a.x-4,a.y-4,8,8);}});
   var ob=objetivo();if(ob){c.strokeStyle='#F2A03C';c.lineWidth=4;c.strokeRect(ob.x-9,ob.y-9,18,18);}
   c.fillStyle='#1A0E06';c.fillRect(ayo.x-8,ayo.y-8,16,16);c.fillStyle='#FF6A3C';c.fillRect(ayo.x-6,ayo.y-6,12,12);
-  c.setTransform(1,0,0,1,0,0);c.font='700 22px "Helvetica Neue",Arial,sans-serif';c.textAlign='right';c.fillStyle='#FFE0B0';c.fillText('N ↑',cv.width-8,24);}
+  c.setTransform(1,0,0,1,0,0);c.font='700 18px "Helvetica Neue",Arial,sans-serif';c.textAlign='right';c.fillStyle='#FFE0B0';c.fillText('N ↑',cv.width-6,20);}
 /* ---------- menu ---------- */
 var MENU={aberto:false,aba:'mochila',antes:null};
 function abrirMenuBase(aba){if(!MENU.aberto){MENU.aberto=true;MENU.antes=st.mode;st.mode='menu';ayo.path=null;JOY.x=JOY.y=0;el('menu').hidden=false;}
@@ -2616,7 +2642,7 @@ function ligarSom(){if(AU){if(AU.c.state==='suspended')AU.c.resume();return;}var
   AU={c:c,m:m,b:b,vento:faixa('bandpass',320,.8),chuva:faixa('highpass',1800,.5),passo:0,bicho:2,nota:5};}
 function tom(fr,dur,vol,tipo,quando){if(!AU||!SOM)return;var c=AU.c,t=c.currentTime+(quando||0),o2=c.createOscillator(),gn=c.createGain();o2.type=tipo||'sine';o2.frequency.value=fr;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+.012);gn.gain.exponentialRampToValueAtTime(.0004,t+dur);o2.connect(gn);gn.connect(AU.m);o2.start(t);o2.stop(t+dur+.02);}
 function ruido(fr,dur,vol){if(!AU||!SOM)return;var c=AU.c,t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),gn=c.createGain();s.buffer=AU.b;f.type='lowpass';f.frequency.value=fr;gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(.0004,t+dur);s.connect(f);f.connect(gn);gn.connect(AU.m);s.start(t,Math.random());s.stop(t+dur);}
-var VOZ={'tebas':130,'lina':310,'moema':260,'lis':340,'criança':430,'vó nena':220,'mestre zé':150,'dandara':290,'raíssa':250,'seu kaito':170,'dra. valéria':230,'fiscal-7':560,'caderno de benedita':200};
+var VOZ={'tebas':130,'lina':310,'moema':260,'lis':340,'criança':430,'vó nena':220,'mestre zé':150,'dandara':290,'raíssa':250,'seu kaito':170,'dra. valéria':230,'benedita':210,'vó benedita':210,'fiscal-7':560,'caderno de benedita':200};
 function blip(nm){if(VOZ[nm])tom(VOZ[nm]*(1+Math.random()*.08),.05,.025,nm==='fiscal-7'?'square':'triangle');}
 function somTick(dt){if(!AU)return;var w=st.w,t=AU.c.currentTime;AU.vento.g.setTargetAtTime(.025+w.wind*.2+w.soot*.05,t,.5);AU.vento.f.frequency.setTargetAtTime(260+Math.sin(st.t*.4)*110+w.wind*350,t,.4);AU.chuva.g.setTargetAtTime(w.rain*.13+w.hail*.07,t,.4);
   if((ayo.moving||ayo.path)&&st.mode==='play'){AU.passo-=dt*(JOY.corre?1.6:1);if(AU.passo<=0){AU.passo=.3;ruido(700+Math.random()*500,.09,.09);}}
@@ -3179,7 +3205,7 @@ atualizaCaderno();revelar();updHud();requestAnimationFrame(loop);
 })();
 
 /* ganchos de teste: só com ?teste na URL */
-if(/[?&]teste/.test(location.search))window.__tc={SPR:SPR,povo:povo,SEEN:SEEN,ir:function(n){restaurar({cap:n});},OBRAS:OBRAS,DRONES:DRONES,PLACA:PLACA,bravura:bravura,HQ:HQ,tebas:tebas,lis:lis,T:T,I:I,retrato:retrato,ilu:ilu,P_:P_,ILU:ILU,REP:REP,BAG:function(){return BAGMAX;},M:MARCOS,F:FAUNA,P:POSTOS,V:function(){return VIDAS},MAPA:MAPA,say:say,fechar:fechar,menu:abrirMenu,cena1:cena1,falar:falar,ABR:ABRIGOS,EV:EVENTOS,perto:abrigoPerto,st:st,ayo:ayo,OBJ:OBJ,SITE:SITE,LUG:LUG,Q:Q,abrir:abrir,NPCS:NPCS,BARR:BARR,rioY:rioY,FENCEX:FENCEX,WALLY:WALLY,
+if(/[?&]teste/.test(location.search))window.__tc={SPR:SPR,portaoFinal:portaoFinal,povo:povo,SEEN:SEEN,ir:function(n){restaurar({cap:n});},OBRAS:OBRAS,DRONES:DRONES,PLACA:PLACA,bravura:bravura,HQ:HQ,tebas:tebas,lis:lis,T:T,I:I,retrato:retrato,ilu:ilu,P_:P_,ILU:ILU,REP:REP,BAG:function(){return BAGMAX;},M:MARCOS,F:FAUNA,P:POSTOS,V:function(){return VIDAS},MAPA:MAPA,say:say,fechar:fechar,menu:abrirMenu,cena1:cena1,falar:falar,ABR:ABRIGOS,EV:EVENTOS,perto:abrigoPerto,st:st,ayo:ayo,OBJ:OBJ,SITE:SITE,LUG:LUG,Q:Q,abrir:abrir,NPCS:NPCS,BARR:BARR,rioY:rioY,FENCEX:FENCEX,WALLY:WALLY,
   tp:function(x,y){ayo.x=x;ayo.y=y;ayo.path=null;lastTile=-1;},give:function(k,n){st.bag[k]=(st.bag[k]||0)+n;},
   entregar:entregar,startStorm:startStorm,revealAll:function(){SEEN.fill(1);miniRefresh();},walk:walk,scr:scr,S:function(){return S;}};
 })();
